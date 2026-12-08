@@ -36,45 +36,42 @@ function renderRoutingSvg(g) {
   <svg viewBox="0 0 880 195" width="880" height="195" role="img" aria-label="Origin-to-edge HTTPS routing diagram for ${esc(g.name)}">
     <defs>
       <marker id="arr-guide" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74" stroke="#0A0A0A" stroke-width="1"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
       </marker>
     </defs>
     <!-- Node 1: Origin -->
-    <rect x="16" y="34" width="244" height="122" rx="14" fill="#0A0A0A"/>
-    <rect x="10" y="28" width="244" height="122" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="24" y="42" width="96" height="22" rx="6" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="72" y="57" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">${rightTag}</text>
-    <text x="132" y="92" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="${nameSize}" fill="#0A0A0A">${esc(g.name)}</text>
-    <text x="132" y="116" text-anchor="middle" font-family="Space Mono,monospace" font-size="${origSize}" fill="#00A85E">${esc(g.defaultOrigin)}</text>
-    <text x="132" y="136" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#525252">Your server or PaaS</text>
+    <rect x="10" y="28" width="244" height="122" rx="14" fill="#F1EEE6"/>
+    <rect x="24" y="42" width="96" height="22" rx="6" fill="#E7F8EF"/>
+    <text x="72" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">${rightTag}</text>
+    <text x="132" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="${nameSize}" fill="#0B1310">${esc(g.name)}</text>
+    <text x="132" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${origSize}" fill="#00995A">${esc(g.defaultOrigin)}</text>
+    <text x="132" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Your server or PaaS</text>
 
     <!-- Arrow 1 -->
-    <line x1="258" y1="89" x2="322" y2="89" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-guide)"/>
-    <rect x="260" y="58" width="60" height="20" rx="5" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="290" y="72" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">${g.mode === 'record' ? 'DNS A' : g.mode === 'forward' ? '302/301' : 'PROXY'}</text>
+    <line x1="258" y1="89" x2="322" y2="89" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-guide)"/>
+    <rect x="260" y="58" width="60" height="20" rx="5" fill="#E7F8EF"/>
+    <text x="290" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">${g.mode === 'record' ? 'DNS A' : g.mode === 'forward' ? '302/301' : 'PROXY'}</text>
 
     <!-- Node 2: AgentDomains Edge -->
-    <rect x="336" y="24" width="242" height="136" rx="14" fill="#0A0A0A"/>
-    <rect x="330" y="18" width="242" height="136" rx="14" fill="#00CC74" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="346" y="32" width="114" height="22" rx="6" fill="#0A0A0A"/>
-    <text x="403" y="47" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">AGENTDOMAINS</text>
-    <text x="451" y="82" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">${esc(midTitle)}</text>
-    <text x="451" y="106" text-anchor="middle" font-family="Space Mono,monospace" font-size="${fqdnSize}" fill="#0A0A0A">${esc(fqdn)}</text>
-    <text x="451" y="130" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#0A0A0A">${esc(midSub)}</text>
+    <rect x="330" y="18" width="242" height="136" rx="14" fill="#00CC74"/>
+    <rect x="346" y="32" width="114" height="22" rx="6" fill="#0B1310"/>
+    <text x="403" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">AGENTDOMAINS</text>
+    <text x="451" y="82" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">${esc(midTitle)}</text>
+    <text x="451" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${fqdnSize}" fill="#0B1310">${esc(fqdn)}</text>
+    <text x="451" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">${esc(midSub)}</text>
 
     <!-- Arrow 2 -->
-    <line x1="576" y1="89" x2="646" y2="89" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-guide)"/>
-    <rect x="578" y="58" width="66" height="20" rx="5" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="611" y="72" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">TLS 1.3</text>
+    <line x1="576" y1="89" x2="646" y2="89" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-guide)"/>
+    <rect x="578" y="58" width="66" height="20" rx="5" fill="#E7F8EF"/>
+    <text x="611" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">TLS 1.3</text>
 
     <!-- Node 3: Visitors / Webhooks -->
-    <rect x="660" y="34" width="210" height="122" rx="14" fill="#0A0A0A"/>
-    <rect x="654" y="28" width="210" height="122" rx="14" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="668" y="42" width="96" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="716" y="57" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">AUTO HTTPS</text>
-    <text x="759" y="92" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Users &amp; Agents</text>
-    <text x="759" y="116" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#00A85E">Port 443 · Valid Cert</text>
-    <text x="759" y="136" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#525252">Zero bandwidth caps</text>
+    <rect x="654" y="28" width="210" height="122" rx="14" fill="#E7F8EF"/>
+    <rect x="668" y="42" width="96" height="22" rx="6" fill="#00CC74"/>
+    <text x="716" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">AUTO HTTPS</text>
+    <text x="759" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Users &amp; Agents</text>
+    <text x="759" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">Port 443 · Valid Cert</text>
+    <text x="759" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Zero bandwidth caps</text>
   </svg>
   <p class="diagram-caption">Origin-to-edge flow for ${esc(g.name)}: connect ${esc(g.defaultOrigin)} to ${esc(fqdn)} with automatic HTTPS.</p>
 </div>`;
@@ -83,21 +80,19 @@ function renderRoutingSvg(g) {
 function renderHubRoutingSvg() {
   return `<div class="diagram-box">
   <svg viewBox="0 0 880 185" width="880" height="185" role="img" aria-label="Choose Edge Proxy for PaaS hostnames or A Record plus ACME DNS-01 for VPS servers">
-    <rect x="16" y="24" width="400" height="136" rx="14" fill="#00CC74"/>
-    <rect x="10" y="18" width="400" height="136" rx="14" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="26" y="32" width="124" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="88" y="47" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">PATH A · PAAS</text>
-    <text x="26" y="84" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="#0A0A0A">Edge HTTPS Proxy</text>
-    <text x="26" y="108" font-family="Space Mono,monospace" font-size="11" fill="#0A0A0A">Fly.io · Railway · Render · Cloud Run</text>
-    <text x="26" y="132" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#007A43">agentdomains proxy app my.fly.dev</text>
+    <rect x="10" y="18" width="400" height="136" rx="14" fill="#E7F8EF"/>
+    <rect x="26" y="32" width="124" height="22" rx="6" fill="#00CC74"/>
+    <text x="88" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">PATH A · PAAS</text>
+    <text x="26" y="84" font-family="Inter Tight,sans-serif" font-weight="800" font-size="18" fill="#0B1310">Edge HTTPS Proxy</text>
+    <text x="26" y="108" font-family="JetBrains Mono,monospace" font-size="11" fill="#0B1310">Fly.io · Railway · Render · Cloud Run</text>
+    <text x="26" y="132" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#007A43">agentdomains proxy app my.fly.dev</text>
 
-    <rect x="464" y="24" width="406" height="136" rx="14" fill="#0A0A0A"/>
-    <rect x="458" y="18" width="406" height="136" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="474" y="32" width="146" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="547" y="47" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">PATH B · BARE VPS</text>
-    <text x="474" y="84" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="#0A0A0A">A Record + ACME DNS-01</text>
-    <text x="474" y="108" font-family="Space Mono,monospace" font-size="11" fill="#0A0A0A">Hetzner · DigitalOcean · EC2 · Raspberry Pi</text>
-    <text x="474" y="132" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#007A43">agentdomains record app --type A --content IP</text>
+    <rect x="458" y="18" width="406" height="136" rx="14" fill="#F1EEE6"/>
+    <rect x="474" y="32" width="146" height="22" rx="6" fill="#00CC74"/>
+    <text x="547" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">PATH B · BARE VPS</text>
+    <text x="474" y="84" font-family="Inter Tight,sans-serif" font-weight="800" font-size="18" fill="#0B1310">A Record + ACME DNS-01</text>
+    <text x="474" y="108" font-family="JetBrains Mono,monospace" font-size="11" fill="#0B1310">Hetzner · DigitalOcean · EC2 · Raspberry Pi</text>
+    <text x="474" y="132" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#007A43">agentdomains record app --type A --content IP</text>
   </svg>
   <p class="diagram-caption">Pick Edge Proxy for any upstream hostname, or pick A Record + ACME DNS-01 for bare IPv4 servers.</p>
 </div>`;

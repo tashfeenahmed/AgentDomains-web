@@ -117,25 +117,25 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/seo.css">
 <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="agentdomains.co,www.agentdomains.co,makes.fyi,www.makes.fyi"></script>
 <script defer src="/monitoring.js"></script>
 </head>
 <body>
-<div class="dot-grid"></div>
 <nav class="site-nav">
   <div class="nav-inner">
     <a class="logo" href="/">agent<span class="dot">·</span>domains</a>
     <div class="nav-links">
       <a class="nav-secondary" href="https://docs.agentdomains.co">Docs</a>
       <a class="nav-secondary" href="/tools">Tools</a>
-      <a href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="seo-nav">Pricing</a>
+      <a class="nav-secondary" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="seo-nav">Pricing</a>
       <a class="nav-secondary" href="/manage">Manage</a>
       <details class="nav-more">
         <summary aria-label="More navigation">Menu</summary>
         <div class="nav-more-panel">
           <a href="https://docs.agentdomains.co">Docs</a>
+          <a href="/pricing">Pricing</a>
           <a href="/tools">Free Tools</a>
           <a href="/mcp">MCP Guides</a>
           <a href="/guides">Host Playbooks</a>
@@ -143,7 +143,7 @@
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="/?q=ext-api&domain=agentdomains.co#domain-input" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free</a>
+      <a class="nav-cta" href="/?q=ext-api&domain=agentdomains.co#domain-input" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
@@ -188,37 +188,34 @@
   <svg viewBox="0 0 880 156" width="880" height="156" role="img" aria-label="3-step live subdomain claim flow for Browser Extensions">
     <defs>
       <marker id="arr-nm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74" stroke="#0A0A0A" stroke-width="1"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
       </marker>
     </defs>
 
     <!-- Step 1 -->
-    <rect x="16" y="24" width="246" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="10" y="18" width="246" height="106" rx="14" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="24" y="30" width="64" height="20" rx="5" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="56" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">STEP 01</text>
-    <text x="24" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Check Live API</text>
-    <text x="24" y="100" font-family="Space Mono,monospace" font-size="10.5" fill="#00A85E">GET /v1/available?label=ext-api</text>
+    <rect x="10" y="18" width="246" height="106" rx="14" fill="#E7F8EF"/>
+    <rect x="24" y="30" width="64" height="20" rx="5" fill="#00CC74"/>
+    <text x="56" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">STEP 01</text>
+    <text x="24" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Check Live API</text>
+    <text x="24" y="100" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#00995A">GET /v1/available?label=ext-api</text>
 
-    <line x1="260" y1="71" x2="312" y2="71" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-nm)"/>
+    <line x1="260" y1="71" x2="312" y2="71" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-nm)"/>
 
     <!-- Step 2 -->
-    <rect x="322" y="24" width="246" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="316" y="18" width="246" height="106" rx="14" fill="#00CC74" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="330" y="30" width="64" height="20" rx="5" fill="#0A0A0A"/>
-    <text x="362" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">STEP 02</text>
-    <text x="330" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Claim in 1 Command</text>
-    <text x="330" y="100" font-family="Space Mono,monospace" font-size="10" fill="#0A0A0A">agentdomains claim ext-api</text>
+    <rect x="316" y="18" width="246" height="106" rx="14" fill="#00CC74"/>
+    <rect x="330" y="30" width="64" height="20" rx="5" fill="#0B1310"/>
+    <text x="362" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">STEP 02</text>
+    <text x="330" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Claim in 1 Command</text>
+    <text x="330" y="100" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">agentdomains claim ext-api</text>
 
-    <line x1="566" y1="71" x2="618" y2="71" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-nm)"/>
+    <line x1="566" y1="71" x2="618" y2="71" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-nm)"/>
 
     <!-- Step 3 -->
-    <rect x="628" y="24" width="242" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="622" y="18" width="242" height="106" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="636" y="30" width="64" height="20" rx="5" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="668" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">STEP 03</text>
-    <text x="636" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Live Edge HTTPS</text>
-    <text x="636" y="100" font-family="Space Mono,monospace" font-size="9.5" fill="#00A85E">https://ext-api.agentdomains.co</text>
+    <rect x="622" y="18" width="242" height="106" rx="14" fill="#F1EEE6"/>
+    <rect x="636" y="30" width="64" height="20" rx="5" fill="#00CC74"/>
+    <text x="668" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">STEP 03</text>
+    <text x="636" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Live Edge HTTPS</text>
+    <text x="636" y="100" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#00995A">https://ext-api.agentdomains.co</text>
   </svg>
   <p class="diagram-caption">Click any card below to check live availability and claim it in your browser or CLI.</p>
 </div>
@@ -260,7 +257,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-api --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-api&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -271,7 +268,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim tab-sync --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=tab-sync&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -282,7 +279,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim clip-ext --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=clip-ext&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -293,7 +290,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim web-ext --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=web-ext&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -304,7 +301,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-auth --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-auth&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -315,7 +312,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-hq --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-hq&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -326,7 +323,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim pop-app --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=pop-app&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -337,7 +334,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-sync --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-sync&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -348,7 +345,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim crx-api --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=crx-api&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -359,7 +356,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-demo --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-demo&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -370,7 +367,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-docs --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-docs&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -381,7 +378,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim page-ext --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=page-ext&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -392,7 +389,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-lab --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-lab&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -403,7 +400,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim save-ext --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=save-ext&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -414,7 +411,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-box --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-box&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -425,7 +422,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim read-ext --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=read-ext&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -436,7 +433,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-live --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-live&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -447,7 +444,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-hub --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-hub&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -458,7 +455,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim pin-ext --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=pin-ext&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -469,7 +466,7 @@
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ext-ops --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=ext-ops&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="/names/browser-extensions">CLAIM →</a>
               </div>
@@ -619,6 +616,7 @@
       </ul>
     </div>
   </div>
+  <p class="foot-analytics">Our self-hosted analytics count page categories and actions, and record technical errors. Claimed names, DNS records and account details are excluded. These reports honor Do Not Track and Global Privacy Control.</p>
 </footer>
 <script src="/assets/seo.js"></script>
 

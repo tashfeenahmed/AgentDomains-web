@@ -20,42 +20,38 @@ function renderDnsAnatomySvg(host, type, value, topicName) {
   const valSize = value.length > 28 ? 10.5 : 12;
   return `<div class="diagram-box">
   <svg viewBox="0 0 880 198" width="880" height="198" role="img" aria-label="DNS record anatomy diagram for ${esc(topicName)}: HOST ${esc(fullHost)}, TYPE ${esc(type)}, TTL 300s, TARGET ${esc(value)}">
-    <text x="16" y="28" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="${titleSize}" fill="#0A0A0A">DNS Record Anatomy — ${esc(topicName)}</text>
+    <text x="16" y="28" font-family="Inter Tight,sans-serif" font-weight="800" font-size="${titleSize}" fill="#0B1310">DNS Record Anatomy — ${esc(topicName)}</text>
 
     <!-- Field 1: HOST -->
-    <rect x="18" y="48" width="274" height="82" rx="12" fill="#0A0A0A"/>
-    <rect x="14" y="44" width="274" height="82" rx="12" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="26" y="54" width="60" height="20" rx="5" fill="#0A0A0A"/>
-    <text x="56" y="68" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">HOST</text>
-    <text x="26" y="96" font-family="Space Mono,monospace" font-weight="700" font-size="${hostSize}" fill="#0A0A0A">${esc(fullHost)}</text>
-    <text x="26" y="114" font-family="Space Mono,monospace" font-size="10" fill="#525252">Sub-label: ${esc(host)}</text>
+    <rect x="14" y="44" width="274" height="82" rx="12" fill="#E7F8EF"/>
+    <rect x="26" y="54" width="60" height="20" rx="5" fill="#0B1310"/>
+    <text x="56" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">HOST</text>
+    <text x="26" y="96" font-family="JetBrains Mono,monospace" font-weight="700" font-size="${hostSize}" fill="#0B1310">${esc(fullHost)}</text>
+    <text x="26" y="114" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Sub-label: ${esc(host)}</text>
 
     <!-- Field 2: TYPE -->
-    <rect x="304" y="48" width="112" height="82" rx="12" fill="#0A0A0A"/>
-    <rect x="300" y="44" width="112" height="82" rx="12" fill="#00CC74" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="312" y="54" width="58" height="20" rx="5" fill="#0A0A0A"/>
-    <text x="341" y="68" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#FFFFFF">TYPE</text>
-    <text x="356" y="102" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="24" fill="#0A0A0A">${esc(type)}</text>
+    <rect x="300" y="44" width="112" height="82" rx="12" fill="#00CC74"/>
+    <rect x="312" y="54" width="58" height="20" rx="5" fill="#0B1310"/>
+    <text x="341" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#FFFFFF">TYPE</text>
+    <text x="356" y="102" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="24" fill="#0B1310">${esc(type)}</text>
 
     <!-- Field 3: TTL -->
-    <rect x="430" y="48" width="106" height="82" rx="12" fill="#0A0A0A"/>
-    <rect x="426" y="44" width="106" height="82" rx="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="438" y="54" width="48" height="20" rx="5" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="1.5"/>
-    <text x="462" y="68" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">TTL</text>
-    <text x="479" y="100" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#00A85E">300s</text>
-    <text x="479" y="116" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5" fill="#525252">Auto cache</text>
+    <rect x="426" y="44" width="106" height="82" rx="12" fill="#F1EEE6"/>
+    <rect x="438" y="54" width="48" height="20" rx="5" fill="#E7F8EF"/>
+    <text x="462" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">TTL</text>
+    <text x="479" y="100" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="20" fill="#00995A">300s</text>
+    <text x="479" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5B6660">Auto cache</text>
 
     <!-- Field 4: TARGET / CONTENT -->
-    <rect x="550" y="48" width="318" height="82" rx="12" fill="#0A0A0A"/>
-    <rect x="546" y="44" width="318" height="82" rx="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="558" y="54" width="76" height="20" rx="5" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.5"/>
-    <text x="596" y="68" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">TARGET</text>
-    <text x="558" y="96" font-family="Space Mono,monospace" font-weight="700" font-size="${valSize}" fill="#0A0A0A">${esc(value)}</text>
-    <text x="558" y="114" font-family="Space Mono,monospace" font-size="10" fill="#525252">Returned by 1.1.1.1 &amp; 8.8.8.8</text>
+    <rect x="546" y="44" width="318" height="82" rx="12" fill="#F1EEE6"/>
+    <rect x="558" y="54" width="76" height="20" rx="5" fill="#00CC74"/>
+    <text x="596" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">TARGET</text>
+    <text x="558" y="96" font-family="JetBrains Mono,monospace" font-weight="700" font-size="${valSize}" fill="#0B1310">${esc(value)}</text>
+    <text x="558" y="114" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Returned by 1.1.1.1 &amp; 8.8.8.8</text>
 
     <!-- Callout Footer Bar -->
-    <rect x="14" y="146" width="850" height="36" rx="8" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="439" y="169" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#0A0A0A">Authoritative zone: Cloudflare Edge DNS · Manage via Go CLI, REST API, or MCP tool</text>
+    <rect x="14" y="146" width="850" height="36" rx="8" fill="#E7F8EF"/>
+    <text x="439" y="169" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0B1310">Authoritative zone: Cloudflare Edge DNS · Manage via Go CLI, REST API, or MCP tool</text>
   </svg>
   <p class="diagram-caption">Exact DNS wire fields: HOST identifies the label, TYPE picks the record format, TTL sets cache duration, TARGET holds the answer.</p>
 </div>`;

@@ -90,30 +90,27 @@ function renderCostBarSvg(r) {
   const adW = Math.max(24, Math.round((ad10 / maxVal) * maxBarW));
   const rivW = rival10 === 0 ? 18 : Math.max(24, Math.round((rival10 / maxVal) * maxBarW));
   const rivFill = rival10 === 0 ? '#E5E7EB' : '#FEE2E2';
-  const rivStroke = rival10 === 0 ? '#0A0A0A' : '#991B1B';
   const nameSize = r.name.length > 22 ? 11.5 : r.name.length > 17 ? 13 : 15;
   const domSize = r.domain.length > 20 ? 9 : 10;
   const lblSize = rivalLabel.length > 46 ? 10.5 : 12;
 
   return `<div class="diagram-box">
   <svg viewBox="0 0 880 185" width="880" height="185" role="img" aria-label="1-year cost bar chart for 10 hostnames: AgentDomains $10/yr versus ${esc(r.name)}">
-    <text x="20" y="30" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">1-Year Cost Comparison (10 Agent Hostnames)</text>
-    <rect x="646" y="12" width="214" height="24" rx="6" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="753" y="28" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#007A43">30-DAY TRIAL: $0 (NO CARD)</text>
+    <text x="20" y="30" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">1-Year Cost Comparison (10 Agent Hostnames)</text>
+    <rect x="646" y="12" width="214" height="24" rx="6" fill="#E7F8EF"/>
+    <text x="753" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#007A43">30-DAY TRIAL: $0 (NO CARD)</text>
 
     <!-- Row 1: AgentDomains -->
-    <text x="20" y="82" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#0A0A0A">AgentDomains Pro</text>
-    <text x="20" y="99" font-family="Space Mono,monospace" font-size="10" fill="#00A85E">Covers up to 100 names</text>
-    <rect x="204" y="64" width="${adW}" height="34" rx="8" fill="#0A0A0A"/>
-    <rect x="200" y="60" width="${adW}" height="34" rx="8" fill="#00CC74" stroke="#0A0A0A" stroke-width="2.5"/>
-    <text x="${214 + adW}" y="82" font-family="Space Mono,monospace" font-weight="700" font-size="13" fill="#0A0A0A">$10/yr (10 or 100 names)</text>
+    <text x="20" y="82" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">AgentDomains Pro</text>
+    <text x="20" y="99" font-family="JetBrains Mono,monospace" font-size="10" fill="#00995A">Covers up to 100 names</text>
+    <rect x="200" y="60" width="${adW}" height="34" rx="8" fill="#00CC74"/>
+    <text x="${214 + adW}" y="82" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0B1310">$10/yr (10 or 100 names)</text>
 
     <!-- Row 2: Rival -->
-    <text x="20" y="142" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="${nameSize}" fill="#0A0A0A">${esc(r.name)}</text>
-    <text x="20" y="159" font-family="Space Mono,monospace" font-size="${domSize}" fill="#525252">${esc(r.domain)}</text>
-    <rect x="204" y="124" width="${rivW}" height="34" rx="8" fill="#0A0A0A"/>
-    <rect x="200" y="120" width="${rivW}" height="34" rx="8" fill="${rivFill}" stroke="${rivStroke}" stroke-width="2.5"/>
-    <text x="${214 + rivW}" y="142" font-family="Space Mono,monospace" font-weight="700" font-size="${lblSize}" fill="#0A0A0A">${esc(rivalLabel)}</text>
+    <text x="20" y="142" font-family="Inter Tight,sans-serif" font-weight="800" font-size="${nameSize}" fill="#0B1310">${esc(r.name)}</text>
+    <text x="20" y="159" font-family="JetBrains Mono,monospace" font-size="${domSize}" fill="#5B6660">${esc(r.domain)}</text>
+    <rect x="200" y="120" width="${rivW}" height="34" rx="8" fill="${rivFill}"/>
+    <text x="${214 + rivW}" y="142" font-family="JetBrains Mono,monospace" font-weight="700" font-size="${lblSize}" fill="#0B1310">${esc(rivalLabel)}</text>
   </svg>
   <p class="diagram-caption">Estimated 1-year fee for 10 hostnames. AgentDomains Pro includes up to 100 managed subdomains for $10/yr total.</p>
 </div>`;
@@ -238,11 +235,11 @@ export function buildComparePages() {
         <div class="grid two" style="margin:.6rem 0">
           <div class="panel" style="margin:0">
             <div class="kicker">AgentDomains</div>
-            <div style="font-family:'Space Mono',monospace;font-weight:700" data-ad-cost></div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:700" data-ad-cost></div>
           </div>
           <div class="panel" style="margin:0">
             <div class="kicker">${esc(r.name)} (Est.)</div>
-            <div style="font-family:'Space Mono',monospace;font-weight:700" data-rival-cost></div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:700" data-rival-cost></div>
           </div>
         </div>
         <div class="status-line" data-diff-out></div>

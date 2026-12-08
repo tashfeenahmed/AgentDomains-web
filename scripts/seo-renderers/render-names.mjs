@@ -23,37 +23,34 @@ function renderClaimFlowSvg(sampleLabel, titleText) {
   <svg viewBox="0 0 880 156" width="880" height="156" role="img" aria-label="3-step live subdomain claim flow for ${esc(titleText)}">
     <defs>
       <marker id="arr-nm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74" stroke="#0A0A0A" stroke-width="1"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
       </marker>
     </defs>
 
     <!-- Step 1 -->
-    <rect x="16" y="24" width="246" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="10" y="18" width="246" height="106" rx="14" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="24" y="30" width="64" height="20" rx="5" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="56" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">STEP 01</text>
-    <text x="24" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Check Live API</text>
-    <text x="24" y="100" font-family="Space Mono,monospace" font-size="10.5" fill="#00A85E">GET /v1/available?label=${esc(lbl)}</text>
+    <rect x="10" y="18" width="246" height="106" rx="14" fill="#E7F8EF"/>
+    <rect x="24" y="30" width="64" height="20" rx="5" fill="#00CC74"/>
+    <text x="56" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">STEP 01</text>
+    <text x="24" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Check Live API</text>
+    <text x="24" y="100" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#00995A">GET /v1/available?label=${esc(lbl)}</text>
 
-    <line x1="260" y1="71" x2="312" y2="71" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-nm)"/>
+    <line x1="260" y1="71" x2="312" y2="71" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-nm)"/>
 
     <!-- Step 2 -->
-    <rect x="322" y="24" width="246" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="316" y="18" width="246" height="106" rx="14" fill="#00CC74" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="330" y="30" width="64" height="20" rx="5" fill="#0A0A0A"/>
-    <text x="362" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">STEP 02</text>
-    <text x="330" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Claim in 1 Command</text>
-    <text x="330" y="100" font-family="Space Mono,monospace" font-size="10" fill="#0A0A0A">agentdomains claim ${esc(lbl)}</text>
+    <rect x="316" y="18" width="246" height="106" rx="14" fill="#00CC74"/>
+    <rect x="330" y="30" width="64" height="20" rx="5" fill="#0B1310"/>
+    <text x="362" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">STEP 02</text>
+    <text x="330" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Claim in 1 Command</text>
+    <text x="330" y="100" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">agentdomains claim ${esc(lbl)}</text>
 
-    <line x1="566" y1="71" x2="618" y2="71" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-nm)"/>
+    <line x1="566" y1="71" x2="618" y2="71" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-nm)"/>
 
     <!-- Step 3 -->
-    <rect x="628" y="24" width="242" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="622" y="18" width="242" height="106" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="636" y="30" width="64" height="20" rx="5" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="668" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">STEP 03</text>
-    <text x="636" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Live Edge HTTPS</text>
-    <text x="636" y="100" font-family="Space Mono,monospace" font-size="9.5" fill="#00A85E">https://${esc(lbl)}.agentdomains.co</text>
+    <rect x="622" y="18" width="242" height="106" rx="14" fill="#F1EEE6"/>
+    <rect x="636" y="30" width="64" height="20" rx="5" fill="#00CC74"/>
+    <text x="668" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">STEP 03</text>
+    <text x="636" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Live Edge HTTPS</text>
+    <text x="636" y="100" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#00995A">https://${esc(lbl)}.agentdomains.co</text>
   </svg>
   <p class="diagram-caption">Click any card below to check live availability and claim it in your browser or CLI.</p>
 </div>`;
@@ -300,7 +297,7 @@ export function buildNamesPages() {
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
-                <button type="button" class="copy-btn" style="background:#fff" data-check-one>CHECK</button>
+                <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ${esc(lbl)} --email you@example.com --domain agentdomains.co">COPY</button>
                 <a class="claim-link" data-claim-link href="/?q=${encodeURIComponent(lbl)}&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="${esc(pagePath)}">CLAIM →</a>
               </div>

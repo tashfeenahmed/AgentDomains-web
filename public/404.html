@@ -3,126 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 — Page not found | AgentDomains</title>
+<title>404: Page not found | AgentDomains</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='8' fill='%230A0A0A'/><path d='M9 10 L16 16 L9 22' fill='none' stroke='%2300CC74' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><rect x='17.5' y='19.8' width='7.6' height='3.2' rx='1.6' fill='%2300CC74'/></svg>">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --energy:#00CC74;
-    --ink:#0A0A0A;
-    --canvas:#FFFFFF;
-    --mint:#EFFCF5;
-    --energy-d:#00A85E;
+    --energy:#00CC74; --energy-d:#00995A; --night:#04140E; --ink:#0B1310; --paper:#FAF8F3;
+    --card:#FFFFFF; --soft:#F1EEE6; --mute:#5B6660; --line:rgba(11,19,16,.08);
+    --shadow:0 1px 2px rgba(11,19,16,.05),0 8px 24px rgba(11,19,16,.06);
+    --mint:#E7F8EF; --red:#B3261E; --red-soft:#FCEDEB;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--canvas);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;
-    font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden;
-  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.02;letter-spacing:-.025em}
+  h1,h2,h3{font-family:'Inter Tight','Inter',system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+  code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 
-  .dot-grid{
-    background-image:radial-gradient(rgba(10,10,10,.13) 1.6px, transparent 1.6px);
-    background-size:38px 38px;background-position:-19px -19px;
-    position:fixed;inset:0;z-index:-1;pointer-events:none;
-  }
-
-  nav{display:flex;justify-content:space-between;padding:1rem 2rem;align-items:center;flex-wrap:wrap;gap:1rem;
-    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid rgba(10,10,10,.08)}
-  .logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  /* nav: the homepage nav, solid dark on inner pages */
+  nav{position:sticky;top:0;z-index:40;background:var(--night)}
+  .nav-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:18px clamp(16px,4vw,32px)}
+  .logo{font-family:'Inter Tight',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;color:#fff;white-space:nowrap}
   .logo .dot{color:var(--energy)}
-  .nav-links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;justify-content:flex-end;font-size:.92rem;font-weight:600}
-  .nav-links a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:.15s;white-space:nowrap}
-  .nav-links a:hover{border-bottom:2px solid var(--energy)}
-  .nav-links a.nav-cta{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:.48rem .95rem;border-radius:7px;border:2px solid var(--ink);font-weight:700;line-height:1}
-  .nav-links a.nav-cta:hover{background:var(--energy);color:var(--ink);border-color:var(--ink)}
+  .nav-links{display:flex;gap:clamp(.9rem,2.4vw,2.2rem);align-items:center;font-size:.98rem;font-weight:500;color:rgba(255,255,255,.9)}
+  .nav-links a{text-decoration:none;white-space:nowrap;transition:color .15s}
+  .nav-links a:hover{color:#fff}
+  .nav-links a[aria-current="page"]{color:var(--energy)}
+  .nav-links a.nav-cta{display:inline-flex;align-items:center;gap:.4rem;background:var(--energy);color:var(--night);padding:.62rem 1.15rem;border-radius:10px;font-weight:700}
+  .nav-links a.nav-cta:hover{background:#19dd86}
   .nav-more{display:none;position:relative}
-  .nav-more summary{list-style:none;cursor:pointer;font-family:'Space Mono',monospace;font-size:.8rem;font-weight:700;
-    padding:.32rem .6rem;border:2px solid var(--ink);border-radius:6px;background:#fff;white-space:nowrap}
+  .nav-more summary{list-style:none;cursor:pointer;font-weight:600;color:#fff;padding:.5rem .7rem;border-radius:8px;background:rgba(255,255,255,.12)}
   .nav-more summary::-webkit-details-marker{display:none}
-  .nav-more-panel{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:3px solid var(--ink);border-radius:10px;
-    box-shadow:5px 5px 0 var(--ink);padding:.5rem .75rem;display:flex;flex-direction:column;gap:.4rem;min-width:170px;z-index:60}
-  .nav-more-panel a{padding:.25rem .2rem;font-size:.9rem;font-weight:600}
+  .nav-more-panel{position:absolute;right:0;top:calc(100% + 10px);background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:.5rem;display:flex;flex-direction:column;min-width:190px;z-index:60}
+  .nav-more-panel a{padding:.55rem .75rem;border-radius:8px;font-size:.95rem;font-weight:500;text-decoration:none}
+  .nav-more-panel a:hover{background:var(--soft)}
 
-  main{flex:1;width:100%;padding:3rem 2rem 0;max-width:900px;margin:0 auto}
-  .metadata{font-family:'Space Mono',monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:#525252;margin:.4rem 0}
-  h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;text-transform:uppercase;margin:.3rem 0 1rem}
-  h1 .g{color:var(--energy)}
-  .lede{font-size:1.08rem;line-height:1.65;max-width:680px;padding:.95rem 1.2rem;border:3px solid var(--ink);
-    border-radius:12px;box-shadow:5px 5px 0 var(--ink);background:var(--mint);display:inline-block}
-  .btn-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
-  .btn{display:inline-block;padding:.8rem 1.6rem;background:var(--energy);color:var(--ink);text-decoration:none;
-    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1rem;border:3px solid var(--ink);
-    box-shadow:6px 6px 0 var(--ink);border-radius:8px;transition:.12s}
-  .btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
-  .btn.ghost{background:#fff}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--energy-d);margin-bottom:.9rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:0;cursor:pointer;background:var(--energy);color:var(--night);text-decoration:none;font:700 1rem 'Inter',sans-serif;padding:.9rem 1.4rem;border-radius:12px;white-space:nowrap;transition:background .15s}
+  .btn:hover{background:#19dd86}
+  .btn.ghost{background:var(--soft);color:var(--ink)}
+  .btn.ghost:hover{background:#e8e4d9}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
 
-  footer{width:100%;padding:3rem 2rem 2.75rem;border-top:4px solid var(--ink);margin-top:2.5rem;background:#fff}
-  .footer-inner{width:100%;display:grid;grid-template-columns:1.35fr repeat(4,minmax(145px,1fr));gap:2rem 1.6rem;align-items:start}
-  footer .foot-brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .75rem;line-height:.95;letter-spacing:-1px;max-width:none;font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;text-transform:uppercase}
+  footer{background:var(--night);color:rgba(255,255,255,.75);padding:clamp(48px,6vw,72px) clamp(16px,4vw,32px) 32px;margin-top:clamp(56px,7vw,96px)}
+  .footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:2rem 1.6rem}
+  footer .foot-brand{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;color:#fff;margin:0 0 .8rem}
   footer .foot-brand .g{color:var(--energy)}
-  .foot-mono{font-family:"Space Mono",monospace;margin:0;font-size:.76rem;line-height:1.55;color:#525252}
-  .foot-col h4{font-family:"Space Mono",monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:#525252;margin:0 0 .7rem}
+  .foot-mono{font-size:.85rem;margin:0;color:rgba(255,255,255,.55)}
+  .foot-col h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 .8rem}
   .foot-col ul{list-style:none;padding:0;margin:0}
-  .foot-col li{margin:.34rem 0}
-  .foot-col a{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:.9rem;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
-  .foot-col a:hover{border-bottom-color:var(--energy)}
-  @media(max-width:980px){.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand-col{grid-column:1 / -1}}
-  @media(max-width:520px){.footer-inner{grid-template-columns:1fr}}
-  @media(max-width:640px){
-    nav{padding:.55rem .75rem;flex-wrap:nowrap;gap:.35rem}
-    .logo{font-size:1.08rem;white-space:nowrap}
-    .nav-links{width:auto;flex-wrap:nowrap;gap:.4rem;justify-content:flex-end;font-size:.82rem}
-    .nav-links .nav-secondary{display:none}
-    .nav-more{display:inline-block}
-    .nav-more summary{padding:.26rem .48rem;font-size:.74rem}
-    .nav-links a.nav-cta{padding:.36rem .64rem;font-size:.78rem;white-space:nowrap}
-    main{padding:2rem 1rem 0}
-    footer{padding:2.2rem 1rem}
+  .foot-col li{margin:.4rem 0}
+  .foot-col a{font-size:.92rem;text-decoration:none}
+  .foot-col a:hover{color:#fff}
+  .foot-analytics{max-width:1180px;margin:2.4rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem;color:rgba(255,255,255,.4)}
+
+  @media(max-width:980px){.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand-col{grid-column:1/-1}}
+  @media(max-width:720px){
+    .nav-links .nav-secondary{display:none}.nav-more{display:inline-block}
+    .nav-links a.nav-cta{padding:.5rem .85rem;font-size:.9rem}
+    .logo{font-size:1.25rem}
+    .nav-inner{padding-top:14px;padding-bottom:14px}
   }
+  @media(max-width:520px){.footer-inner{grid-template-columns:minmax(0,1fr)}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+  body{min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1;width:100%;display:flex;align-items:center}
+  .nf{max-width:680px;margin:0 auto;text-align:center;padding:clamp(48px,8vw,110px) 0 0}
+  .nf .code{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--energy-d);background:var(--mint);border-radius:999px;padding:.35rem .8rem;margin-bottom:1.2rem}
+  .nf h1{font-size:clamp(2.4rem,5.4vw,4.2rem);margin:0 0 .8rem;text-wrap:balance}
+  .nf h1 .g{color:var(--energy-d)}
+  .nf p{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--mute);margin:0 auto 1.8rem;max-width:46ch}
+  .nf .btn-row{justify-content:center}
+  .nf .more{margin-top:1.4rem;font-size:.95rem;color:var(--mute)}
+  .nf .more a{color:var(--energy-d);font-weight:600;text-decoration:none;margin:0 .5rem}
+  .nf .more a:hover{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:520px){.nf .btn-row .btn{flex:1 1 100%}}
 </style>
 <script defer src="/monitoring.js"></script>
 </head>
 <body>
 
-<div class="dot-grid"></div>
-
-<nav>
-  <a class="logo" href="/">agent<span class="dot">·</span>domains</a>
-  <div class="nav-links">
-    <a class="nav-secondary" href="https://docs.agentdomains.co">Docs</a>
-    <a class="nav-secondary" href="/tools">Tools</a>
-    <a href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="nav">Pricing</a>
-    <a class="nav-secondary" href="/manage">Manage</a>
-    <details class="nav-more">
-      <summary aria-label="More navigation">Menu</summary>
-      <div class="nav-more-panel">
-        <a href="https://docs.agentdomains.co">Docs</a>
-        <a href="/tools">Free Tools</a>
-        <a href="/mcp">MCP Guides</a>
-        <a href="/guides">Host Playbooks</a>
-        <a href="/compare">Compare</a>
-        <a href="/manage">Manage Names</a>
-      </div>
-    </details>
-    <a class="nav-cta" href="/#domain-input" data-umami-event="signup_click" data-umami-event-location="nav">Claim free</a>
+<nav id="topnav">
+  <div class="nav-inner">
+    <a class="logo" href="/">agent<span class="dot">·</span>domains</a>
+    <div class="nav-links">
+      <a class="nav-secondary" href="https://docs.agentdomains.co">Docs</a>
+      <a class="nav-secondary" href="/tools">Tools</a>
+      <a class="nav-secondary" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="nav">Pricing</a>
+      <a class="nav-secondary" href="/manage">Manage</a>
+      <details class="nav-more">
+        <summary aria-label="More navigation">Menu</summary>
+        <div class="nav-more-panel">
+          <a href="https://docs.agentdomains.co">Docs</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/tools">Free Tools</a>
+          <a href="/mcp">MCP Guides</a>
+          <a href="/guides">Host Playbooks</a>
+          <a href="/compare">Compare</a>
+          <a href="/manage">Manage Names</a>
+        </div>
+      </details>
+      <a class="nav-cta" href="/#domain-input" data-umami-event="signup_click" data-umami-event-location="nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
   </div>
 </nav>
 
 <main>
-  <div class="metadata">// 404 NXDOMAIN</div>
-  <h1>Nothing lives <span class="g">here.</span></h1>
-  <p class="lede">This page does not exist on agentdomains.co. Check the URL, claim a domain on the homepage, or read the docs.</p>
-  <div class="btn-row">
-    <a href="/" class="btn">← BACK HOME</a>
-    <a href="https://docs.agentdomains.co" class="btn ghost">READ THE DOCS</a>
-    <a href="/pricing" class="btn ghost">PRICING</a>
+  <div class="wrap nf">
+    <div class="code">404 · NXDOMAIN</div>
+    <h1>Nothing lives <span class="g">here.</span></h1>
+    <p>This page does not exist. The name you want might still be free, though.</p>
+    <div class="btn-row">
+      <a href="/#domain-input" class="btn">Search a name →</a>
+      <a href="/" class="btn ghost">Back home</a>
+    </div>
+    <p class="more"><a href="https://docs.agentdomains.co">Docs</a><a href="/pricing">Pricing</a><a href="/manage">Manage names</a></p>
   </div>
 </main>
 
@@ -186,6 +187,7 @@
         </ul>
       </div>
     </div>
+    <p class="foot-analytics">Our self-hosted analytics count page categories and actions, and record technical errors. Claimed names, DNS records and account details are excluded. These reports honor Do Not Track and Global Privacy Control.</p>
   </footer>
 
 </body>

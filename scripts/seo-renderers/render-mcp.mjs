@@ -33,50 +33,47 @@ function renderMcpFlowSvg(clientName, transport) {
   <svg viewBox="0 0 880 210" width="880" height="210" role="img" aria-label="MCP handshake flow from ${esc(clientName)} to mcp.agentdomains.co and live HTTPS subdomains">
     <defs>
       <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74" stroke="#0A0A0A" stroke-width="1"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
       </marker>
     </defs>
     <!-- Shadow + Node 1: Client -->
-    <rect x="16" y="42" width="218" height="114" rx="14" fill="#0A0A0A"/>
-    <rect x="10" y="36" width="218" height="114" rx="14" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="24" y="50" width="76" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="62" y="65" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#0A0A0A">CLIENT</text>
-    <text x="119" y="100" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="${nameSize}" fill="#0A0A0A">${esc(clientName)}</text>
-    <text x="119" y="126" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#00A85E">${esc(tr)}</text>
+    <rect x="10" y="36" width="218" height="114" rx="14" fill="#E7F8EF"/>
+    <rect x="24" y="50" width="76" height="22" rx="6" fill="#00CC74"/>
+    <text x="62" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0B1310">CLIENT</text>
+    <text x="119" y="100" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="${nameSize}" fill="#0B1310">${esc(clientName)}</text>
+    <text x="119" y="126" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">${esc(tr)}</text>
 
     <!-- Arrow 1 -->
-    <line x1="232" y1="84" x2="314" y2="84" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-g)"/>
-    <rect x="237" y="54" width="74" height="20" rx="5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="274" y="68" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">JSON-RPC</text>
+    <line x1="232" y1="84" x2="314" y2="84" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-g)"/>
+    <rect x="237" y="54" width="74" height="20" rx="5" fill="#F1EEE6"/>
+    <text x="274" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">JSON-RPC</text>
 
     <!-- Shadow + Node 2: MCP Server -->
-    <rect x="330" y="28" width="242" height="142" rx="14" fill="#0A0A0A"/>
-    <rect x="324" y="22" width="242" height="142" rx="14" fill="#00CC74" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="340" y="36" width="96" height="22" rx="6" fill="#0A0A0A"/>
-    <text x="388" y="51" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">20 MCP TOOLS</text>
-    <text x="445" y="86" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="17" fill="#0A0A0A">mcp.agentdomains.co</text>
-    <text x="445" y="110" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#0A0A0A">Streamable HTTP or stdio</text>
-    <text x="445" y="132" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#0A0A0A">signup · claim · DNS · proxy</text>
-    <text x="445" y="152" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">Bearer adom_... auth</text>
+    <rect x="324" y="22" width="242" height="142" rx="14" fill="#00CC74"/>
+    <rect x="340" y="36" width="96" height="22" rx="6" fill="#0B1310"/>
+    <text x="388" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">20 MCP TOOLS</text>
+    <text x="445" y="86" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="17" fill="#0B1310">mcp.agentdomains.co</text>
+    <text x="445" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0B1310">Streamable HTTP or stdio</text>
+    <text x="445" y="132" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0B1310">signup · claim · DNS · proxy</text>
+    <text x="445" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">Bearer adom_... auth</text>
 
     <!-- Arrow 2 -->
-    <line x1="570" y1="84" x2="648" y2="84" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-g)"/>
-    <rect x="576" y="54" width="68" height="20" rx="5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="610" y="68" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">AUTO TLS</text>
+    <line x1="570" y1="84" x2="648" y2="84" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-g)"/>
+    <rect x="576" y="54" width="68" height="20" rx="5" fill="#F1EEE6"/>
+    <text x="610" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">AUTO TLS</text>
 
     <!-- Shadow + Node 3: Live Domain -->
-    <rect x="664" y="42" width="206" height="114" rx="14" fill="#0A0A0A"/>
-    <rect x="658" y="36" width="206" height="114" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="672" y="50" width="76" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="710" y="65" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#0A0A0A">LIVE URL</text>
-    <text x="761" y="100" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">*.agentdomains.co</text>
-    <text x="761" y="122" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#00A85E">or *.makes.fyi</text>
-    <text x="761" y="140" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#525252">200 OK · Edge HTTPS</text>
+    <rect x="658" y="36" width="206" height="114" rx="14" fill="#F1EEE6"/>
+    <rect x="672" y="50" width="76" height="22" rx="6" fill="#00CC74"/>
+    <text x="710" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0B1310">LIVE URL</text>
+    <text x="761" y="100" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">*.agentdomains.co</text>
+    <text x="761" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">or *.makes.fyi</text>
+    <text x="761" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">200 OK · Edge HTTPS</text>
 
     <!-- Return feedback bar -->
-    <path d="M 761 160 L 761 190 L 119 190 L 119 162" fill="none" stroke="#00A85E" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr-g)"/>
-    <rect x="330" y="178" width="230" height="22" rx="6" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="445" y="193" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">Returns live HTTPS URL to agent</text>
+    <path d="M 761 160 L 761 190 L 119 190 L 119 162" fill="none" stroke="#00995A" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr-g)"/>
+    <rect x="330" y="178" width="230" height="22" rx="6" fill="#E7F8EF"/>
+    <text x="445" y="193" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">Returns live HTTPS URL to agent</text>
   </svg>
   <p class="diagram-caption">MCP tool flow: ${esc(clientName)} sends JSON-RPC calls to mcp.agentdomains.co and receives a live HTTPS domain.</p>
 </div>`;
