@@ -27,56 +27,53 @@ function renderSequenceSvg(u) {
   <svg viewBox="0 0 880 285" width="880" height="285" role="img" aria-label="3-stage MCP sequence diagram for ${esc(u.name)}: AI Agent to AgentDomains to ${esc(u.origin)}">
     <defs>
       <marker id="seq-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74" stroke="#0A0A0A" stroke-width="1"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
       </marker>
     </defs>
 
     <!-- Lifelines -->
-    <line x1="140" y1="74" x2="140" y2="270" stroke="#0A0A0A" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <line x1="140" y1="74" x2="140" y2="270" stroke="#0B1310" stroke-width="2.5" stroke-dasharray="6 5"/>
     <line x1="440" y1="74" x2="440" y2="270" stroke="#00CC74" stroke-width="2.5" stroke-dasharray="6 5"/>
-    <line x1="740" y1="74" x2="740" y2="270" stroke="#0A0A0A" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <line x1="740" y1="74" x2="740" y2="270" stroke="#0B1310" stroke-width="2.5" stroke-dasharray="6 5"/>
 
     <!-- Actor 1 -->
-    <rect x="40" y="16" width="208" height="58" rx="12" fill="#0A0A0A"/>
-    <rect x="36" y="12" width="208" height="58" rx="12" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2.5"/>
-    <text x="140" y="38" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#0A0A0A">1. AI Agent / CI</text>
-    <text x="140" y="57" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#00A85E">MCP Client or CLI</text>
+    <rect x="36" y="12" width="208" height="58" rx="12" fill="#E7F8EF"/>
+    <text x="140" y="38" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">1. AI Agent / CI</text>
+    <text x="140" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#00995A">MCP Client or CLI</text>
 
     <!-- Actor 2 -->
-    <rect x="330" y="16" width="228" height="58" rx="12" fill="#0A0A0A"/>
-    <rect x="326" y="12" width="228" height="58" rx="12" fill="#00CC74" stroke="#0A0A0A" stroke-width="2.5"/>
-    <text x="440" y="38" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#0A0A0A">2. AgentDomains Edge</text>
-    <text x="440" y="57" text-anchor="middle" font-family="Space Mono,monospace" font-size="${fqdnSize}" fill="#0A0A0A">${esc(fqdn)}</text>
+    <rect x="326" y="12" width="228" height="58" rx="12" fill="#00CC74"/>
+    <text x="440" y="38" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">2. AgentDomains Edge</text>
+    <text x="440" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${fqdnSize}" fill="#0B1310">${esc(fqdn)}</text>
 
     <!-- Actor 3 -->
-    <rect x="640" y="16" width="208" height="58" rx="12" fill="#0A0A0A"/>
-    <rect x="636" y="12" width="208" height="58" rx="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
-    <text x="740" y="38" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#0A0A0A">3. Your Origin</text>
-    <text x="740" y="57" text-anchor="middle" font-family="Space Mono,monospace" font-size="${origSize}" fill="#00A85E">${esc(originTxt)}</text>
+    <rect x="636" y="12" width="208" height="58" rx="12" fill="#F1EEE6"/>
+    <text x="740" y="38" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">3. Your Origin</text>
+    <text x="740" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${origSize}" fill="#00995A">${esc(originTxt)}</text>
 
     <!-- Step 1 -->
-    <line x1="146" y1="108" x2="430" y2="108" stroke="#0A0A0A" stroke-width="2.5" marker-end="url(#seq-arr)"/>
-    <rect x="174" y="88" width="232" height="22" rx="6" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="290" y="103" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10.5" fill="#0A0A0A">1. check_availability → free</text>
+    <line x1="146" y1="108" x2="430" y2="108" stroke="#0B1310" stroke-width="2.5" marker-end="url(#seq-arr)"/>
+    <rect x="174" y="88" width="232" height="22" rx="6" fill="#F1EEE6"/>
+    <text x="290" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">1. check_availability → free</text>
 
     <!-- Step 2 -->
-    <line x1="146" y1="154" x2="430" y2="154" stroke="#0A0A0A" stroke-width="2.5" marker-end="url(#seq-arr)"/>
-    <rect x="174" y="134" width="232" height="22" rx="6" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="290" y="149" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10.5" fill="#0A0A0A">2. claim_domain → claimed</text>
+    <line x1="146" y1="154" x2="430" y2="154" stroke="#0B1310" stroke-width="2.5" marker-end="url(#seq-arr)"/>
+    <rect x="174" y="134" width="232" height="22" rx="6" fill="#E7F8EF"/>
+    <text x="290" y="149" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">2. claim_domain → claimed</text>
 
     <!-- Step 3 -->
-    <line x1="146" y1="200" x2="430" y2="200" stroke="#0A0A0A" stroke-width="2.5" marker-end="url(#seq-arr)"/>
-    <rect x="174" y="180" width="232" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="290" y="195" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10.5" fill="#0A0A0A">${esc(step3Name)}</text>
+    <line x1="146" y1="200" x2="430" y2="200" stroke="#0B1310" stroke-width="2.5" marker-end="url(#seq-arr)"/>
+    <rect x="174" y="180" width="232" height="22" rx="6" fill="#00CC74"/>
+    <text x="290" y="195" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">${esc(step3Name)}</text>
 
     <!-- Step 4: Live Traffic -->
-    <line x1="446" y1="224" x2="730" y2="224" stroke="#0A0A0A" stroke-width="2.5" marker-end="url(#seq-arr)"/>
-    <rect x="484" y="204" width="212" height="22" rx="6" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="590" y="219" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10.5" fill="#0A0A0A">Forward HTTPS / DNS traffic</text>
+    <line x1="446" y1="224" x2="730" y2="224" stroke="#0B1310" stroke-width="2.5" marker-end="url(#seq-arr)"/>
+    <rect x="484" y="204" width="212" height="22" rx="6" fill="#F1EEE6"/>
+    <text x="590" y="219" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">Forward HTTPS / DNS traffic</text>
 
-    <line x1="734" y1="256" x2="150" y2="256" stroke="#00A85E" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#seq-arr)"/>
-    <rect x="330" y="242" width="220" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="440" y="257" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10.5" fill="#0A0A0A">4. HTTP/2 200 OK · Valid TLS</text>
+    <line x1="734" y1="256" x2="150" y2="256" stroke="#00995A" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#seq-arr)"/>
+    <rect x="330" y="242" width="220" height="22" rx="6" fill="#00CC74"/>
+    <text x="440" y="257" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">4. HTTP/2 200 OK · Valid TLS</text>
   </svg>
   <p class="diagram-caption">3-stage sequence: AI agent claims ${esc(fqdn)}, maps it to ${esc(u.origin)}, and verifies HTTPS 200 OK.</p>
 </div>`;

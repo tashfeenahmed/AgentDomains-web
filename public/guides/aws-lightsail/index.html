@@ -139,25 +139,25 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/seo.css">
 <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="agentdomains.co,www.agentdomains.co,makes.fyi,www.makes.fyi"></script>
 <script defer src="/monitoring.js"></script>
 </head>
 <body>
-<div class="dot-grid"></div>
 <nav class="site-nav">
   <div class="nav-inner">
     <a class="logo" href="/">agent<span class="dot">·</span>domains</a>
     <div class="nav-links">
       <a class="nav-secondary" href="https://docs.agentdomains.co">Docs</a>
       <a class="nav-secondary" href="/tools">Tools</a>
-      <a href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="seo-nav">Pricing</a>
+      <a class="nav-secondary" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="seo-nav">Pricing</a>
       <a class="nav-secondary" href="/manage">Manage</a>
       <details class="nav-more">
         <summary aria-label="More navigation">Menu</summary>
         <div class="nav-more-panel">
           <a href="https://docs.agentdomains.co">Docs</a>
+          <a href="/pricing">Pricing</a>
           <a href="/tools">Free Tools</a>
           <a href="/mcp">MCP Guides</a>
           <a href="/guides">Host Playbooks</a>
@@ -165,7 +165,7 @@
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="/?q=lightsail-app&domain=agentdomains.co#domain-input" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free</a>
+      <a class="nav-cta" href="/?q=lightsail-app&domain=agentdomains.co#domain-input" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
@@ -210,45 +210,42 @@
   <svg viewBox="0 0 880 195" width="880" height="195" role="img" aria-label="Origin-to-edge HTTPS routing diagram for AWS Lightsail">
     <defs>
       <marker id="arr-guide" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74" stroke="#0A0A0A" stroke-width="1"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
       </marker>
     </defs>
     <!-- Node 1: Origin -->
-    <rect x="16" y="34" width="244" height="122" rx="14" fill="#0A0A0A"/>
-    <rect x="10" y="28" width="244" height="122" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="24" y="42" width="96" height="22" rx="6" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="72" y="57" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">ORIGIN IP</text>
-    <text x="132" y="92" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">AWS Lightsail</text>
-    <text x="132" y="116" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#00A85E">198.51.100.81</text>
-    <text x="132" y="136" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#525252">Your server or PaaS</text>
+    <rect x="10" y="28" width="244" height="122" rx="14" fill="#F1EEE6"/>
+    <rect x="24" y="42" width="96" height="22" rx="6" fill="#E7F8EF"/>
+    <text x="72" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">ORIGIN IP</text>
+    <text x="132" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">AWS Lightsail</text>
+    <text x="132" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">198.51.100.81</text>
+    <text x="132" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Your server or PaaS</text>
 
     <!-- Arrow 1 -->
-    <line x1="258" y1="89" x2="322" y2="89" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-guide)"/>
-    <rect x="260" y="58" width="60" height="20" rx="5" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="290" y="72" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">DNS A</text>
+    <line x1="258" y1="89" x2="322" y2="89" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-guide)"/>
+    <rect x="260" y="58" width="60" height="20" rx="5" fill="#E7F8EF"/>
+    <text x="290" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">DNS A</text>
 
     <!-- Node 2: AgentDomains Edge -->
-    <rect x="336" y="24" width="242" height="136" rx="14" fill="#0A0A0A"/>
-    <rect x="330" y="18" width="242" height="136" rx="14" fill="#00CC74" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="346" y="32" width="114" height="22" rx="6" fill="#0A0A0A"/>
-    <text x="403" y="47" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">AGENTDOMAINS</text>
-    <text x="451" y="82" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Authoritative A Record</text>
-    <text x="451" y="106" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#0A0A0A">lightsail-app.agentdomains.co</text>
-    <text x="451" y="130" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#0A0A0A">DNS-01 TXT + Caddy / Certbot</text>
+    <rect x="330" y="18" width="242" height="136" rx="14" fill="#00CC74"/>
+    <rect x="346" y="32" width="114" height="22" rx="6" fill="#0B1310"/>
+    <text x="403" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">AGENTDOMAINS</text>
+    <text x="451" y="82" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Authoritative A Record</text>
+    <text x="451" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">lightsail-app.agentdomains.co</text>
+    <text x="451" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">DNS-01 TXT + Caddy / Certbot</text>
 
     <!-- Arrow 2 -->
-    <line x1="576" y1="89" x2="646" y2="89" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-guide)"/>
-    <rect x="578" y="58" width="66" height="20" rx="5" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="611" y="72" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">TLS 1.3</text>
+    <line x1="576" y1="89" x2="646" y2="89" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-guide)"/>
+    <rect x="578" y="58" width="66" height="20" rx="5" fill="#E7F8EF"/>
+    <text x="611" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">TLS 1.3</text>
 
     <!-- Node 3: Visitors / Webhooks -->
-    <rect x="660" y="34" width="210" height="122" rx="14" fill="#0A0A0A"/>
-    <rect x="654" y="28" width="210" height="122" rx="14" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="3"/>
-    <rect x="668" y="42" width="96" height="22" rx="6" fill="#00CC74" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="716" y="57" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">AUTO HTTPS</text>
-    <text x="759" y="92" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">Users &amp; Agents</text>
-    <text x="759" y="116" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#00A85E">Port 443 · Valid Cert</text>
-    <text x="759" y="136" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#525252">Zero bandwidth caps</text>
+    <rect x="654" y="28" width="210" height="122" rx="14" fill="#E7F8EF"/>
+    <rect x="668" y="42" width="96" height="22" rx="6" fill="#00CC74"/>
+    <text x="716" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">AUTO HTTPS</text>
+    <text x="759" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Users &amp; Agents</text>
+    <text x="759" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">Port 443 · Valid Cert</text>
+    <text x="759" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Zero bandwidth caps</text>
   </svg>
   <p class="diagram-caption">Origin-to-edge flow for AWS Lightsail: connect 198.51.100.81 to lightsail-app.agentdomains.co with automatic HTTPS.</p>
 </div>
@@ -455,6 +452,7 @@ dig +short A lightsail-app.makes.fyi</code></pre>
       </ul>
     </div>
   </div>
+  <p class="foot-analytics">Our self-hosted analytics count page categories and actions, and record technical errors. Claimed names, DNS records and account details are excluded. These reports honor Do Not Track and Global Privacy Control.</p>
 </footer>
 <script src="/assets/seo.js"></script>
 

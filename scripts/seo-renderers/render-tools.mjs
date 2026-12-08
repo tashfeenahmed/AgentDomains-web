@@ -13,34 +13,31 @@ function renderToolFlowSvg(title, leftBox, midBox, rightBox, caption) {
   <svg viewBox="0 0 880 156" width="880" height="156" role="img" aria-label="${esc(title)}">
     <defs>
       <marker id="arr-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74" stroke="#0A0A0A" stroke-width="1"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
       </marker>
     </defs>
 
-    <rect x="16" y="24" width="246" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="10" y="18" width="246" height="106" rx="14" fill="#EFFCF5" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="24" y="30" width="74" height="20" rx="5" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="61" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">${esc(leftBox.tag)}</text>
-    <text x="24" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">${esc(leftBox.title)}</text>
-    <text x="24" y="100" font-family="Space Mono,monospace" font-size="10.5" fill="#00A85E">${esc(leftBox.sub)}</text>
+    <rect x="10" y="18" width="246" height="106" rx="14" fill="#E7F8EF"/>
+    <rect x="24" y="30" width="74" height="20" rx="5" fill="#00CC74"/>
+    <text x="61" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">${esc(leftBox.tag)}</text>
+    <text x="24" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">${esc(leftBox.title)}</text>
+    <text x="24" y="100" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#00995A">${esc(leftBox.sub)}</text>
 
-    <line x1="260" y1="71" x2="312" y2="71" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-tl)"/>
+    <line x1="260" y1="71" x2="312" y2="71" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-tl)"/>
 
-    <rect x="322" y="24" width="246" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="316" y="18" width="246" height="106" rx="14" fill="#00CC74" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="330" y="30" width="84" height="20" rx="5" fill="#0A0A0A"/>
-    <text x="372" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">${esc(midBox.tag)}</text>
-    <text x="330" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">${esc(midBox.title)}</text>
-    <text x="330" y="100" font-family="Space Mono,monospace" font-size="10.5" fill="#0A0A0A">${esc(midBox.sub)}</text>
+    <rect x="316" y="18" width="246" height="106" rx="14" fill="#00CC74"/>
+    <rect x="330" y="30" width="84" height="20" rx="5" fill="#0B1310"/>
+    <text x="372" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">${esc(midBox.tag)}</text>
+    <text x="330" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">${esc(midBox.title)}</text>
+    <text x="330" y="100" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#0B1310">${esc(midBox.sub)}</text>
 
-    <line x1="566" y1="71" x2="618" y2="71" stroke="#0A0A0A" stroke-width="3" marker-end="url(#arr-tl)"/>
+    <line x1="566" y1="71" x2="618" y2="71" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-tl)"/>
 
-    <rect x="628" y="24" width="242" height="106" rx="14" fill="#0A0A0A"/>
-    <rect x="622" y="18" width="242" height="106" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
-    <rect x="636" y="30" width="78" height="20" rx="5" fill="#00CC74" stroke="#0A0A0A" stroke-width="1.8"/>
-    <text x="675" y="44" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#0A0A0A">${esc(rightBox.tag)}</text>
-    <text x="636" y="76" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#0A0A0A">${esc(rightBox.title)}</text>
-    <text x="636" y="100" font-family="Space Mono,monospace" font-size="10.5" fill="#00A85E">${esc(rightBox.sub)}</text>
+    <rect x="622" y="18" width="242" height="106" rx="14" fill="#F1EEE6"/>
+    <rect x="636" y="30" width="78" height="20" rx="5" fill="#00CC74"/>
+    <text x="675" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">${esc(rightBox.tag)}</text>
+    <text x="636" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">${esc(rightBox.title)}</text>
+    <text x="636" y="100" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#00995A">${esc(rightBox.sub)}</text>
   </svg>
   <p class="diagram-caption">${esc(caption)}</p>
 </div>`;
@@ -250,7 +247,7 @@ export function buildToolPages() {
       </div>
     </div>
 
-    <div class="widget" style="background:#fff">
+    <div class="widget">
       <div class="widget-head">
         <strong>2. Live Browser Streamable HTTP Handshake Tester</strong>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
@@ -350,9 +347,9 @@ export function buildToolPages() {
         </div>
       </form>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem">
-        <button type="button" class="copy-btn" style="background:#fff" data-dc-sample="agentdomains.co">Try agentdomains.co</button>
-        <button type="button" class="copy-btn" style="background:#fff" data-dc-sample="mcp.agentdomains.co">Try mcp.agentdomains.co</button>
-        <button type="button" class="copy-btn" style="background:#fff" data-dc-sample="makes.fyi">Try makes.fyi</button>
+        <button type="button" class="copy-btn" data-dc-sample="agentdomains.co">Try agentdomains.co</button>
+        <button type="button" class="copy-btn" data-dc-sample="mcp.agentdomains.co">Try mcp.agentdomains.co</button>
+        <button type="button" class="copy-btn" data-dc-sample="makes.fyi">Try makes.fyi</button>
       </div>
       <div class="status-line status-dim" id="dc-status">Enter any domain or subdomain and click Run Live DoH Check.</div>
     </div>

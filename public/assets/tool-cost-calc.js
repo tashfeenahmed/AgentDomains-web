@@ -110,9 +110,9 @@
         const y = 20 + i * rowH;
         const w = Math.max(6, Math.round((r.cost / maxCost) * barW));
         return `<g>
-          <text x="165" y="${y + 20}" text-anchor="end" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="13" fill="#0A0A0A">${r.name}</text>
-          <rect x="178" y="${y + 4}" width="${w}" height="24" rx="6" fill="${r.color}" stroke="#0A0A0A" stroke-width="2"/>
-          <text x="${186 + w}" y="${y + 21}" font-family="Space Mono,monospace" font-weight="700" font-size="12" fill="#0A0A0A">$${r.cost.toFixed(2)}</text>
+          <text x="165" y="${y + 20}" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#0B1310">${r.name}</text>
+          <rect x="178" y="${y + 4}" width="${w}" height="24" rx="6" fill="${r.color}"/>
+          <text x="${186 + w}" y="${y + 21}" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0B1310">$${r.cost.toFixed(2)}</text>
         </g>`;
       })
       .join('');
@@ -125,7 +125,7 @@
       .map(
         (r) => `<tr>
         <td><strong>${r.name}</strong></td>
-        <td style="font-family:'Space Mono',monospace;font-weight:700">$${r.cost.toFixed(2)}</td>
+        <td style="font-family:'JetBrains Mono',monospace;font-weight:700">$${r.cost.toFixed(2)}</td>
         <td>${r.type}</td>
         <td>${r.note}</td>
       </tr>`

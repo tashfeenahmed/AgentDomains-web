@@ -122,7 +122,7 @@ export function renderPage({
   const navItems = [
     { href: 'https://docs.agentdomains.co', label: 'Docs', key: 'docs', secondary: true },
     { href: '/tools', label: 'Tools', key: 'tools', secondary: true },
-    { href: '/pricing', label: 'Pricing', key: 'pricing', secondary: false },
+    { href: '/pricing', label: 'Pricing', key: 'pricing', secondary: true },
     { href: '/manage', label: 'Manage', key: 'manage', secondary: true },
   ];
 
@@ -169,13 +169,12 @@ ${jsonLdStr}
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/seo.css">
 <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="agentdomains.co,www.agentdomains.co,makes.fyi,www.makes.fyi"></script>
 <script defer src="/monitoring.js"></script>
 </head>
 <body>
-<div class="dot-grid"></div>
 <nav class="site-nav">
   <div class="nav-inner">
     <a class="logo" href="/">agent<span class="dot">·</span>domains</a>
@@ -190,6 +189,7 @@ ${jsonLdStr}
         <summary aria-label="More navigation">Menu</summary>
         <div class="nav-more-panel">
           <a href="https://docs.agentdomains.co">Docs</a>
+          <a href="/pricing">Pricing</a>
           <a href="/tools">Free Tools</a>
           <a href="/mcp">MCP Guides</a>
           <a href="/guides">Host Playbooks</a>
@@ -197,7 +197,7 @@ ${jsonLdStr}
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="${ctaHref}" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free</a>
+      <a class="nav-cta" href="${ctaHref}" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
@@ -276,6 +276,7 @@ ${jsonLdStr}
       </ul>
     </div>
   </div>
+  <p class="foot-analytics">Our self-hosted analytics count page categories and actions, and record technical errors. Claimed names, DNS records and account details are excluded. These reports honor Do Not Track and Global Privacy Control.</p>
 </footer>
 <script src="/assets/seo.js"></script>
 ${extraScripts.map((src) => `<script src="${esc(src)}"></script>`).join('\n')}
