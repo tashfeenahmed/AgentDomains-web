@@ -175,328 +175,217 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/hero-night.webp" media="(min-width:721px)">
+<link rel="preload" as="image" href="/img/hero-night-1200.webp" media="(max-width:720px)">
 <style>
+  /* VOICE: calm, confident developer product. IDEA: a night city where every lit window is a live site.
+     PICTURE: the full-bleed night-city illustration behind the hero.
+     COLOUR and TYPE: deep night green, brand green #00CC74 accent, warm paper #FAF8F3 below; Inter Tight + Inter + JetBrains Mono.
+     LAYOUT: centred hero over the scene, then calm two-column sections on paper. */
   :root{
-    --energy:#00CC74;   /* brand green */
-    --ink:#0A0A0A;
-    --canvas:#FFFFFF;
-    --mint:#EFFCF5;
-    --energy-d:#00A85E;
+    --energy:#00CC74; --energy-d:#00995A; --night:#04140E; --ink:#0B1310; --paper:#FAF8F3;
+    --card:#FFFFFF; --soft:#F1EEE6; --mute:#5B6660; --line:rgba(11,19,16,.08);
+    --shadow:0 1px 2px rgba(11,19,16,.05),0 8px 24px rgba(11,19,16,.06);
+    --mint:#E7F8EF;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--canvas);color:var(--ink);
-    font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden;
-  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.02;letter-spacing:-.025em}
-  input{cursor:text}
+  h1,h2,h3{font-family:'Inter Tight','Inter',system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+  code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 
-  .dot-grid{
-    background-image:radial-gradient(rgba(10,10,10,.13) 1.6px, transparent 1.6px);
-    background-size:38px 38px;background-position:-19px -19px;
-    position:fixed;inset:0;z-index:-1;pointer-events:none;
-  }
-
-  nav{padding:0 2rem;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid rgba(10,10,10,.08)}
-  .nav-inner{max-width:1180px;margin:0 auto;width:100%;display:flex;justify-content:space-between;padding:1rem 0;align-items:center;flex-wrap:wrap;gap:1rem}
-  main{max-width:1180px;margin:0 auto;padding:0 2rem}
-  .logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  /* nav: transparent over the night sky, solid once scrolled */
+  nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .25s,box-shadow .25s}
+  nav.solid{background:rgba(4,20,14,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  .nav-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:18px clamp(16px,4vw,32px)}
+  .logo{font-family:'Inter Tight',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;color:#fff;white-space:nowrap}
   .logo .dot{color:var(--energy)}
-  .nav-links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;justify-content:flex-end;font-size:.92rem;font-weight:600}
-  .nav-links a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:.15s;white-space:nowrap}
-  .nav-links a:hover{border-bottom:2px solid var(--energy)}
-  .nav-links a.nav-cta{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:.48rem .95rem;border-radius:7px;border:2px solid var(--ink);font-weight:700;line-height:1}
-  .nav-links a.nav-cta:hover{background:var(--energy);color:var(--ink);border-color:var(--ink)}
+  .nav-links{display:flex;gap:clamp(.9rem,2.4vw,2.2rem);align-items:center;font-size:.98rem;font-weight:500;color:rgba(255,255,255,.9)}
+  .nav-links a{text-decoration:none;white-space:nowrap;transition:color .15s}
+  .nav-links a:hover{color:#fff}
+  .nav-links a.nav-cta{display:inline-flex;align-items:center;gap:.4rem;background:var(--energy);color:var(--night);padding:.62rem 1.15rem;border-radius:10px;font-weight:700}
+  .nav-links a.nav-cta:hover{background:#19dd86}
   .nav-more{display:none;position:relative}
-  .nav-more summary{list-style:none;cursor:pointer;font-family:'Space Mono',monospace;font-size:.8rem;font-weight:700;
-    padding:.32rem .6rem;border:2px solid var(--ink);border-radius:6px;background:#fff;white-space:nowrap}
+  .nav-more summary{list-style:none;cursor:pointer;font-weight:600;color:#fff;padding:.5rem .7rem;border-radius:8px;background:rgba(255,255,255,.12)}
   .nav-more summary::-webkit-details-marker{display:none}
-  .nav-more-panel{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:3px solid var(--ink);border-radius:10px;
-    box-shadow:5px 5px 0 var(--ink);padding:.5rem .75rem;display:flex;flex-direction:column;gap:.4rem;min-width:170px;z-index:60}
-  .nav-more-panel a{padding:.25rem .2rem;font-size:.9rem;font-weight:600}
+  .nav-more-panel{position:absolute;right:0;top:calc(100% + 10px);background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:.5rem;display:flex;flex-direction:column;min-width:190px;z-index:60}
+  .nav-more-panel a{padding:.55rem .75rem;border-radius:8px;font-size:.95rem;font-weight:500;text-decoration:none}
+  .nav-more-panel a:hover{background:var(--soft)}
 
-  .hero{width:100%;padding:2rem 0 2.4rem;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:2.2rem}
-  .hero-title{font-size:clamp(2.3rem,5.2vw,4.3rem);font-weight:800;text-transform:uppercase;margin-bottom:1rem}
+  /* hero */
+  .hero{position:relative;background:var(--night) url('/img/hero-night.webp') center bottom/cover no-repeat;color:#fff;
+    width:100%;height:max(600px,calc(100vw * 830 / 1894));padding:clamp(104px,9.6vw,150px) 0 40px;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 30%,rgba(4,20,14,.55),transparent 70%);pointer-events:none}
+  .hero > .wrap{position:relative}
+  .hero-title{font-size:clamp(2.6rem,5.4vw,5.4rem);margin:0 auto .7rem;max-width:20ch;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
   .hero-title .g{color:var(--energy)}
-  .hero-subtitle{font-size:1.05rem;line-height:1.6;max-width:660px;padding:.9rem 1.15rem;border:3px solid var(--ink);
-    border-radius:12px;box-shadow:5px 5px 0 var(--ink);background:var(--mint);display:inline-block;margin:0}
-  .hero-subtitle b{color:var(--energy-d)}
+  .hero-subtitle{font-size:clamp(1.05rem,1.6vw,1.45rem);color:rgba(255,255,255,.92);margin:0 auto clamp(1.4rem,2.6vw,2.4rem);max-width:58ch;text-wrap:balance}
+  .domain-search{max-width:820px;margin:0 auto}
+  .input-wrapper{display:flex;align-items:center;gap:.5rem;background:#fff;border-radius:18px;padding:10px 10px 10px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .input-wrapper > svg{flex:none;color:#7b8580}
+  .input-wrapper input{border:0;outline:0;flex:1;font:500 clamp(1.05rem,1.8vw,1.35rem)/1.2 'Inter',sans-serif;color:var(--ink);background:transparent;padding:.75rem .25rem;min-width:0}
+  .input-wrapper input::placeholder{color:#a3aaa6}
+  .suffix{display:inline-flex;align-items:center;gap:.35rem;flex:none;border:0;background:transparent;cursor:pointer;font:500 1rem 'Inter',sans-serif;color:var(--ink);padding:.7rem .9rem;border-left:1px solid var(--line);white-space:nowrap}
+  .suffix::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-left:.35rem}
+  .suffix:hover{color:var(--energy-d)}
+  .check-go{display:inline-flex;align-items:center;gap:.45rem;flex:none;border:0;cursor:pointer;background:var(--energy);color:var(--night);font:700 1.05rem 'Inter',sans-serif;padding:.9rem 1.3rem;border-radius:12px;white-space:nowrap;transition:background .15s}
+  .check-go:hover{background:#19dd86}
+  .search-note{margin:1.1rem 0 0;font-size:1rem;color:rgba(255,255,255,.88)}
+  .search-note span{opacity:.55;padding:0 .45rem}
+  .check{margin:1rem auto 0;max-width:820px;font-size:1.02rem;min-height:1.6rem}
+  .check:not(:empty){background:rgba(4,20,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:.85rem 1.1rem}
+  .check .ok{color:#3ff0a0;font-weight:700}.check .no{color:#ff8a80;font-weight:700}.check .dim{opacity:.7}
+  .check .cmd{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.9rem;background:rgba(255,255,255,.1);color:#3ff0a0;border-radius:8px;padding:.35rem .65rem;margin-top:.45rem;border:0;cursor:pointer}
+  #claimed{max-width:820px;margin:0 auto;text-align:left;color:var(--ink)}
 
-  .domain-search{margin-top:1.5rem}
-  .metadata{font-family:'Space Mono',monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;color:#525252}
-  .input-wrapper{display:flex;align-items:center;gap:.45rem;background:#fff;border:3px solid var(--ink);padding:.5rem .6rem .5rem .85rem;
-    border-radius:12px;box-shadow:7px 7px 0 var(--energy);max-width:740px;transition:transform .15s}
-  .input-wrapper input{border:none;outline:none;font-family:'Space Mono',monospace;font-size:clamp(.95rem,1.9vw,1.25rem);width:100%;min-width:0;flex:1;color:var(--ink);background:transparent}
-  .suffix{display:inline-flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:clamp(.78rem,1.4vw,.95rem);background:var(--ink);color:#fff;cursor:pointer;
-    padding:.44rem .68rem;border-radius:6px;white-space:nowrap;flex-shrink:0;border:2px solid var(--ink);line-height:1.1}
-  .suffix:hover{background:var(--energy);color:var(--ink)}
-  .check-go{display:inline-flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.9rem;background:var(--energy);color:var(--ink);
-    border:2px solid var(--ink);border-radius:6px;padding:.46rem .85rem;cursor:pointer;white-space:nowrap;flex-shrink:0;line-height:1.1}
-  .check-go:hover{background:#09dc80}
-  .search-note{font-size:.94rem;margin-top:.55rem;color:#525252}
-  .check{margin-top:.8rem;font-size:1rem;min-height:1.6rem;max-width:740px}
-  .check .ok{color:var(--energy-d);font-weight:700}
-  .check .no{color:#c0392b;font-weight:700}
-  .check .dim{opacity:.55}
-  .check .cmd{display:inline-block;font-family:'Space Mono',monospace;font-size:.92rem;background:var(--ink);color:var(--energy);
-    border:2px solid var(--ink);border-radius:8px;padding:.3rem .6rem;margin-top:.45rem;box-shadow:3px 3px 0 var(--energy)}
-  .check .cmd:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--energy)}
-
-  /* claim-in-the-browser: the same ink border + hard shadow as the search box,
-     a size down, so it reads as the next step of the checker, not a new widget */
-  .claim-form{margin-top:.9rem;padding:.8rem .9rem;background:var(--mint);border:3px solid var(--ink);border-radius:12px;
-    box-shadow:5px 5px 0 var(--ink);max-width:680px}
-  .claim-form .metadata{margin-bottom:.4rem;opacity:.75}
-  .claim-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:stretch}
-  .claim-row input{flex:1 1 220px;min-width:0;font-family:'Space Mono',monospace;font-size:1rem;padding:.55rem .7rem;
-    border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);outline:none}
-  .claim-row input:focus{box-shadow:3px 3px 0 var(--energy)}
-  .mini-btn{display:inline-flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.95rem;padding:.55rem 1.1rem;cursor:pointer;line-height:1.1;
-    background:var(--energy);color:var(--ink);border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);transition:.12s;white-space:nowrap}
-  .mini-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-  .mini-btn:disabled{opacity:.6;cursor:wait}
-  .mini-btn.ghost{background:#fff}
-  .fine{font-size:1rem;margin:.45rem 0 0;opacity:.75}
-  .claim-err{color:#c0392b;font-weight:700;margin-top:.45rem;font-size:1.05rem}
-  .claim-err:empty{display:none}
-  /* three-choice picker: same segmented toggle as the pricing page interval */
-  .point-form{margin-top:.45rem}
-  .pick{display:inline-flex;flex-wrap:wrap;border:3px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:.5rem;max-width:100%}
-  .pick label{font-family:'Space Mono',monospace;font-size:.8rem;padding:.45rem .7rem;cursor:pointer;background:#fff}
-  .pick label + label{border-left:3px solid var(--ink)}
+  /* claim-in-the-browser, injected by the checker */
+  .claim-form,.claimed{background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:1.1rem 1.25rem;margin-top:.9rem;text-align:left}
+  .claim-form .metadata,.claimed .metadata{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--energy-d);margin-bottom:.5rem}
+  .claim-row{display:flex;gap:.6rem;flex-wrap:wrap}
+  .claim-row input{flex:1 1 220px;font:500 1rem 'Inter',sans-serif;padding:.75rem .9rem;border:0;border-radius:10px;background:var(--soft);outline:none;color:var(--ink)}
+  .claim-row input:focus{box-shadow:0 0 0 3px rgba(0,204,116,.35)}
+  .mini-btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--energy);color:var(--night);font:700 .98rem 'Inter',sans-serif;padding:.75rem 1.2rem;border-radius:10px;white-space:nowrap}
+  .mini-btn:hover{background:#19dd86}.mini-btn:disabled{opacity:.6;cursor:wait}
+  .mini-btn.ghost{background:var(--soft);color:var(--ink)}
+  .fine{font-size:.95rem;margin:.5rem 0 0;color:var(--mute)}
+  .claim-err{color:#c0392b;font-weight:600;margin-top:.5rem}.claim-err:empty{display:none}
+  .point-form{margin-top:.5rem}
+  .pick{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:10px;padding:4px;margin-bottom:.6rem}
+  .pick label{font-size:.85rem;font-weight:600;padding:.45rem .8rem;border-radius:8px;cursor:pointer}
   .pick input{position:absolute;opacity:0;pointer-events:none}
-  .pick label:has(input:checked){background:var(--energy);font-weight:700}
-  .pick label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:-5px}
+  .pick label:has(input:checked){background:#fff;box-shadow:var(--shadow);color:var(--energy-d)}
+  .pick label:has(input:focus-visible){outline:2px solid var(--energy)}
   .point-ok:empty{display:none}
-
-  .claimed{margin-top:1rem;padding:1rem 1.1rem;background:#fff;border:3px solid var(--ink);border-radius:12px;
-    box-shadow:8px 8px 0 var(--energy);max-width:640px}
-  .claimed h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.45rem;font-weight:800;margin:.1rem 0 .5rem;line-height:1.05;overflow-wrap:anywhere}
-  .claimed h3 .g{color:var(--energy-d)}
+  .claimed h3{font-size:1.5rem;margin:.1rem 0 .5rem;overflow-wrap:anywhere}
+  .claimed h3 .g,.claimed .step b,.claimed .ok{color:var(--energy-d)}
   .claimed .step{margin:.85rem 0 0}
-  .claimed .step b{color:var(--energy-d)}
-  .keybox{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.35rem}
-  .keybox code{flex:1 1 260px;min-width:0;font-family:'Space Mono',monospace;font-size:.85rem;background:var(--ink);color:var(--energy);
-    border:2px solid var(--ink);border-radius:8px;padding:.45rem .6rem;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
-  .warnbox{margin-top:.5rem;padding:.45rem .7rem;border:2px solid var(--ink);border-left:8px solid var(--energy);border-radius:8px;background:var(--mint);font-size:1.05rem}
-  .claimed pre{margin:.4rem 0 0;background:var(--ink);color:#ECECEC;border:3px solid var(--ink);border-radius:10px;
-    padding:.75rem .9rem;font-family:'Space Mono',monospace;font-size:.76rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-  .claimed pre .c{color:#8a8a8a}
-  .claimed .ok{color:var(--energy-d);font-weight:700}
-  .warnbox code{font-family:'Space Mono',monospace;font-size:.8rem;background:var(--mint);border:1.5px solid var(--ink);border-radius:5px;padding:0 5px;overflow-wrap:anywhere}
+  .keybox{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}
+  .keybox code{flex:1 1 260px;font-size:.85rem;background:var(--night);color:#3ff0a0;border-radius:10px;padding:.6rem .75rem;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+  .warnbox{margin-top:.6rem;padding:.6rem .85rem;border-radius:10px;background:var(--mint);font-size:.98rem}
+  .warnbox code{font-size:.82rem;background:#fff;border-radius:5px;padding:0 5px}
+  .claimed pre{margin:.45rem 0 0;background:var(--night);color:#E6EEE9;border-radius:12px;padding:.85rem 1rem;font-size:.8rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+  .claimed pre .c{color:#7d8b84}
   .claimed a{text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.48rem;padding:.82rem 1.55rem;background:var(--energy);color:var(--ink);text-decoration:none;
-    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1rem;line-height:1.1;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
-    border-radius:8px;transition:.12s;margin-top:1.25rem}
-  .btn svg{flex-shrink:0}
-  .btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
-  .btn.ghost{background:#fff}
-  .btn-row{display:flex;gap:1rem;flex-wrap:wrap}
 
-  /* Hero live CLI / MCP preview card */
-  .hero-demo{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:9px 9px 0 var(--energy);overflow:hidden}
-  .demo-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.75rem 1rem;background:var(--mint);border-bottom:3px solid var(--ink);flex-wrap:wrap}
-  .demo-tabs{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
-  .demo-tab{font-family:'Space Mono',monospace;font-size:.76rem;font-weight:700;padding:.34rem .72rem;border:0;background:transparent;cursor:pointer;color:var(--ink)}
-  .demo-tab + .demo-tab{border-left:2px solid var(--ink)}
-  .demo-tab.active{background:var(--ink);color:#fff}
-  .demo-badge{font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;background:var(--energy);border:2px solid var(--ink);border-radius:999px;padding:.18rem .58rem}
-  .demo-body{padding:1rem}
-  .demo-code{background:var(--ink);color:#ECECEC;border:2.5px solid var(--ink);border-radius:10px;padding:.85rem .95rem;font-family:'Space Mono',monospace;font-size:.72rem;line-height:1.62;white-space:pre-wrap;overflow-wrap:break-word;margin:0}
-  .demo-code .p{color:var(--energy);font-weight:700}
-  .demo-code .c{color:#9CA3AF}
-  .demo-code .k{color:var(--energy)}
-  .demo-result{margin-top:.85rem;padding:.72rem .9rem;background:var(--mint);border:2.5px solid var(--ink);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
-  .demo-url{font-family:'Space Mono',monospace;font-size:.82rem;font-weight:700;color:var(--ink);word-break:break-all}
-  .demo-status{font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;background:var(--energy);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:.16rem .5rem;white-space:nowrap}
-  .demo-foot{margin-top:.75rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.84rem;color:#374151}
-  .demo-copy{font-family:'Space Mono',monospace;font-size:.74rem;font-weight:700;background:var(--energy);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:.24rem .62rem;cursor:pointer}
-  .demo-copy:hover{background:#09dc80}
+  /* sections on paper */
+  main{display:block}
+  .band{padding:clamp(56px,7vw,96px) 0}
+  .band.alt{background:#fff}
+  .metadata,.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--energy-d);margin-bottom:.9rem}
+  .section-head h2,.limits h2,.mcp h2,.gallery-wrap h2{font-size:clamp(2rem,4vw,3.1rem);margin:0 0 .8rem;text-wrap:balance}
+  .section-head h2 .g,.limits h2 .g,.mcp h2 .g{color:var(--energy-d)}
+  .lede{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--mute);max-width:56ch;margin:0}
+  .lede code,.section-head code{font-size:.88em;background:var(--soft);border-radius:6px;padding:1px 6px}
+  .lede a{text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px}
 
-  /* terminal band */
-  .term{margin:.85rem 0 0;background:var(--ink);color:#ECECEC;border:3px solid var(--ink);border-radius:14px;
-    box-shadow:7px 7px 0 var(--energy);padding:1rem 1.25rem;font-family:'Space Mono',monospace;font-size:.84rem;overflow-x:auto;line-height:1.68}
-  .term .c{color:#8a8a8a}.term .g{color:var(--energy)}.term .p{color:var(--energy)}
+  .qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+  .qs-install{margin-top:1.4rem;font-size:.95rem;color:var(--mute)}
+  .qs-install code{display:block;margin-top:.45rem;background:var(--soft);border-radius:10px;padding:.65rem .85rem;font-size:.78rem;color:var(--ink);white-space:nowrap;overflow-x:auto}
+  .qs-install a{color:var(--energy-d);font-weight:600;text-decoration:none}
+  .term-card{background:var(--night);border-radius:18px;box-shadow:0 24px 60px rgba(4,20,14,.25);padding:6px 22px 22px;color:#E6EEE9}
+  .term-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:18px}
+  .demo-tabs{display:flex;gap:8px}
+  .demo-tab{background:transparent;border:0;color:rgba(255,255,255,.65);font:600 1.02rem 'Inter',sans-serif;padding:16px 18px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .demo-tab.active{color:#fff;border-bottom-color:var(--energy)}
+  .demo-copy{background:transparent;border:0;color:rgba(255,255,255,.7);cursor:pointer;padding:8px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font:600 .82rem 'Inter',sans-serif}
+  .demo-copy:hover{background:rgba(255,255,255,.08);color:#fff}
+  .demo-code{margin:0;font-size:clamp(.82rem,1.3vw,.98rem);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+  .demo-code .p,.demo-code .k{color:var(--energy)}.demo-code .c{color:#7d8b84}
+  .demo-url{display:block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#3ff0a0}
 
-  /* MCP block — same ink-border-and-hard-shadow language as the terminal band. */
-  .mcp{margin:2.4rem 0 0;background:#fff;border:3px solid var(--ink);border-radius:14px;
-    box-shadow:8px 8px 0 var(--energy);padding:1.35rem 1.5rem}
-  .mcp h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;
-    font-size:clamp(1.4rem,3.4vw,2rem);margin:.2rem 0 .6rem}
-  .mcp h2 .g{color:var(--energy)}
-  .mcp p{margin:.5rem 0;max-width:860px}
-  .mcp a{text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px}
-  .mcp .endpoint{font-family:'Space Mono',monospace;font-size:.95rem;background:var(--ink);color:var(--energy);
-    border:2px solid var(--ink);border-radius:8px;padding:.2rem .6rem;display:inline-block;white-space:nowrap}
-  .mcp .inline{font-family:'Space Mono',monospace;font-size:.85rem;background:var(--mint);
-    border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
-  .mcp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.1rem;margin-top:1rem}
-  .mcp-grid > div{display:flex;flex-direction:column}
-  /* pre-wrap, not overflow-x: at this column width the hosted `claude mcp add`
-     line is wider than the box, and a command you have to scroll to finish
-     reading is a command nobody copies correctly. Indentation survives. */
-  .mcp pre{flex:1;margin:.3rem 0 0;background:var(--ink);color:#ECECEC;border:3px solid var(--ink);border-radius:10px;
-    padding:.85rem 1rem;font-family:'Space Mono',monospace;font-size:.78rem;line-height:1.65;
-    white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+  .mcp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px;margin-top:1.6rem}
+  .mcp-grid .metadata{color:var(--mute);letter-spacing:.06em;margin-bottom:.5rem}
+  .mcp pre{margin:0;background:var(--night);color:#E6EEE9;border-radius:14px;padding:1rem 1.15rem;font-size:.82rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+  .mcp p{margin:.5rem 0;max-width:62ch;color:var(--mute);font-size:1.1rem}
+  .mcp p b{color:var(--ink)}
+  .mcp .endpoint{font-family:'JetBrains Mono',monospace;font-size:.92rem;background:var(--mint);color:var(--energy-d);border-radius:8px;padding:.15rem .5rem;white-space:nowrap}
+  .mcp-links,.limits-links{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.5rem;font-weight:600}
+  .mcp-links a,.limits-links a,.feature-link{color:var(--energy-d);text-decoration:none}
+  .mcp-links a:hover,.limits-links a:hover,.feature-link:hover{text-decoration:underline;text-underline-offset:4px}
 
-  /* shared section-head language: same uppercase Bricolage beat as .mcp h2, so
-     the new headings read as part of the page, not as bolted-on SEO furniture. */
-  .section-head{padding:2.5rem 0 0;scroll-margin-top:1rem}
-  .section-head h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;
-    font-size:clamp(1.4rem,3.4vw,2rem);margin:.2rem 0 .6rem}
-  .section-head h2 .g{color:var(--energy)}
-  .section-head .lede{max-width:860px;margin:.5rem 0 0}
-  .quickstart .term{margin:.85rem 0 0}
+  .features,.limits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;margin-top:2rem}
+  .feature-card,.limit-card{background:var(--card);border-radius:18px;padding:1.6rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+  .band.alt .feature-card,.band.alt .limit-card{background:var(--paper);box-shadow:none}
+  .feature-card:hover,.limit-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(11,19,16,.05),0 18px 40px rgba(11,19,16,.1)}
+  .feature-card .metadata,.limit-card .metadata{font-size:.72rem;color:var(--mute);margin-bottom:.8rem}
+  .feature-card h3,.limit-card h3{font-size:1.3rem;margin-bottom:.55rem;letter-spacing:-.02em}
+  .feature-card p,.limit-card p{margin:0;color:var(--mute)}
+  .feature-card code,.limit-card code{font-size:.82em;background:var(--soft);border-radius:5px;padding:1px 5px;color:var(--ink)}
+  .feature-link{display:inline-block;margin-top:.9rem;font-size:.92rem;font-weight:600}
 
-  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;padding:1.3rem 0 1.4rem}
-  /* homepage image gallery — hand-drawn SVG illustrations in the same
-     ink-border + hard-shadow language as the cards. */
-  .gallery-wrap{padding:2.2rem 0 0}
-  .gallery-wrap h2{font-size:clamp(1.4rem,3.4vw,2rem);text-transform:uppercase;margin:.2rem 0 .6rem}
-  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;padding:1.1rem 0 .8rem}
-  .shot{margin:0;border:3px solid var(--ink);background:#fff;padding:1rem;transition:.25s}
-  .shot:nth-child(1){border-radius:40px 14px 30px 18px;transform:rotate(-.7deg)}
-  .shot:nth-child(2){border-radius:14px 44px 18px 34px;transform:rotate(.6deg);background:var(--mint)}
-  .shot:nth-child(3){border-radius:26px 18px 44px 14px;transform:rotate(-.4deg)}
-  .shot:hover{transform:scale(1.02) rotate(0);box-shadow:12px 12px 0 var(--energy)}
-  .shot img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:10px;background:#fff}
-  .shot figcaption{font-family:'Space Mono',monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-top:.7rem;opacity:.7}
-  .shot .metadata{margin-bottom:.6rem}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:2rem}
+  .shot{margin:0;background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+  .shot img{display:block;width:100%;height:auto;border-radius:12px}
+  .shot figcaption{font-weight:600;margin:.8rem .3rem .2rem}
 
-  .feature-card{border:3px solid var(--ink);padding:1.8rem;background:#fff;transition:.25s;position:relative}
-
-  /* extra section-head rules for the use-cases and FAQ bands */
-  .section-head code{font-family:'Space Mono',monospace;font-size:.85rem;background:var(--mint);
-    border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
-  .section-head a{text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px}
-
-  .usecases{padding:0 2rem 1rem}
-  .usecases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.6rem;margin-top:1.4rem}
-  .usecase-card{border:3px solid var(--ink);padding:1.5rem 1.6rem;background:#fff;transition:.25s}
-  .usecase-card:nth-child(1){border-radius:40px 12px 30px 18px;transform:rotate(-.7deg)}
-  .usecase-card:nth-child(2){border-radius:14px 45px 18px 36px;transform:rotate(.7deg);background:var(--mint)}
-  .usecase-card:nth-child(3){border-radius:24px 18px 42px 14px;transform:rotate(-.4deg)}
-  .usecase-card:nth-child(4){border-radius:18px 30px 16px 44px;transform:rotate(.5deg)}
-  .usecase-card:hover{transform:scale(1.02) rotate(0);box-shadow:10px 10px 0 var(--energy)}
-  .usecase-card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;
-    font-size:1.2rem;margin-bottom:.6rem;color:var(--energy-d)}
-  .usecase-card p{margin:.4rem 0;font-size:1.08rem}
-  .usecase-card code{font-family:'Space Mono',monospace;font-size:.85rem;background:var(--mint);
-    border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
-  .usecase-card:nth-child(2) code{background:#fff}
-
-  .faq{padding:0 0 1rem}
-  .faq-list{margin-top:1.1rem;display:grid;gap:.75rem}
-  .faq-item{border:3px solid var(--ink);border-radius:12px;background:#fff;padding:.95rem 1.25rem}
-  .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+  .faq-list{margin-top:1.8rem;display:grid;gap:12px;max-width:860px}
+  .faq-item{background:var(--card);border-radius:14px;padding:1.1rem 1.35rem;box-shadow:var(--shadow)}
+  .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:700;font-size:1.08rem}
   .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:'+';font-family:'Space Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--energy-d);flex-shrink:0}
+  .faq-item summary::after{content:'+';font-size:1.4rem;font-weight:400;color:var(--energy-d);flex:none}
   .faq-item[open] summary::after{content:'−'}
-  .faq-item p{margin:.65rem 0 0;font-size:.98rem;color:#262626}
-  .faq-item code{font-family:'Space Mono',monospace;font-size:.82rem;background:var(--mint);
-    border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
-  .faq-item a{text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px}
+  .faq-item p{margin:.7rem 0 0;color:var(--mute)}
+  .faq-item code{font-size:.85em;background:var(--soft);border-radius:5px;padding:1px 5px;color:var(--ink)}
+  .faq-item a{color:var(--energy-d)}
 
-  .feature-link{display:inline-block;margin-top:.55rem;font-family:'Space Mono',monospace;font-size:.78rem;font-weight:700;
-    text-decoration:none;border-bottom:2px solid var(--energy);padding-bottom:1px}
-  .feature-card:nth-child(2) .feature-link{color:var(--energy);border-bottom-color:var(--energy)}
-  .mcp-links{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem;margin-top:1rem;font-size:.94rem;font-weight:600}
-  .limits-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1.15rem;font-size:.95rem;font-weight:600}
-  .limits-links a{text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px}
+  .cta-band{background:var(--night);color:#fff;text-align:center;border-radius:24px;padding:clamp(40px,6vw,72px) 24px;margin:0 auto}
+  .cta-band h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.7rem}
+  .cta-band h2 .g{color:var(--energy)}
+  .cta-band p{color:rgba(255,255,255,.75);margin:0 0 1.6rem;font-size:1.1rem}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--energy);color:var(--night);text-decoration:none;font-weight:700;padding:.9rem 1.4rem;border-radius:12px}
+  .btn:hover{background:#19dd86}
+  .btn.ghost{background:rgba(255,255,255,.1);color:#fff}
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-  /* limits band — same card language as .features, but one beat of its own so
-     the quota/expiry answers are on the homepage, not only in the README. */
-  .limits{padding:2.2rem 0 .8rem;scroll-margin-top:1rem}
-  .limits h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;
-    font-size:clamp(1.4rem,3.4vw,2rem);margin:.2rem 0 .6rem}
-  .limits h2 .g{color:var(--energy)}
-  .limits .lede{max-width:860px;margin:.5rem 0 0}
-  .limits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem;margin-top:1.4rem}
-  .limit-card{border:3px solid var(--ink);padding:1.5rem 1.6rem;background:#fff;transition:.25s}
-  .limit-card:nth-child(1){border-radius:40px 12px 30px 18px;transform:rotate(-.7deg)}
-  .limit-card:nth-child(2){border-radius:14px 45px 18px 36px;transform:rotate(.7deg);background:var(--mint)}
-  .limit-card:nth-child(3){border-radius:24px 18px 42px 14px;transform:rotate(-.4deg)}
-  .limit-card:hover{transform:scale(1.02) rotate(0);box-shadow:10px 10px 0 var(--energy)}
-  .limit-card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;font-size:1.2rem;margin-bottom:.6rem;color:var(--energy-d)}
-  .limit-card code{font-family:'Space Mono',monospace;font-size:.85rem;background:var(--mint);border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
-  .feature-card:nth-child(1){border-radius:50px 10px 40px 20px;transform:rotate(-1deg)}
-  .feature-card:nth-child(2){border-radius:15px 55px 20px 45px;transform:rotate(1deg);background:var(--ink);color:#fff}
-  .feature-card:nth-child(3){border-radius:30px 20px 50px 15px;transform:rotate(-.5deg)}
-  .feature-card:nth-child(4){border-radius:20px 45px 15px 50px;transform:rotate(.8deg)}
-  .feature-card:hover{transform:scale(1.02) rotate(0);box-shadow:12px 12px 0 var(--energy)}
-  .feature-card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;font-size:1.35rem;margin-bottom:.7rem;color:var(--energy-d)}
-  .feature-card:nth-child(2) h3{color:var(--energy)}
-  .feature-card code{font-family:'Space Mono',monospace;font-size:.85rem;background:var(--mint);border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
-  .feature-card:nth-child(2) code{background:#1c1c1c;color:var(--energy);border-color:#333}
-
-  /* record grid — same hard-border doodle language as .mcp-grid, plain columns. */
-  .records{padding:0 2rem 1rem}
-  .records-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem;margin-top:1.2rem}
-  .record-card{border:3px solid var(--ink);border-radius:12px;padding:1.2rem 1.3rem;background:#fff}
-  .record-card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;
-    font-size:1.1rem;margin-bottom:.5rem;color:var(--energy-d)}
-  .record-card p{margin:.4rem 0;font-size:1.08rem}
-  .record-card code{font-family:'Space Mono',monospace;font-size:.85rem;background:var(--mint);border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
-
-  footer{width:100%;padding:3rem 2rem 2.25rem;border-top:4px solid var(--ink);margin-top:2.5rem;background:#fff}
-  .footer-inner{width:100%;display:grid;grid-template-columns:1.35fr repeat(4,minmax(145px,1fr));gap:2rem 1.6rem;align-items:start}
-  footer .foot-brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .75rem;line-height:.95;letter-spacing:-1px;max-width:none;font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;text-transform:uppercase}
+  footer{background:var(--night);color:rgba(255,255,255,.75);padding:clamp(48px,6vw,72px) clamp(16px,4vw,32px) 32px;margin-top:clamp(56px,7vw,96px)}
+  .footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:2rem 1.6rem}
+  footer .foot-brand{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;color:#fff;margin:0 0 .8rem}
   footer .foot-brand .g{color:var(--energy)}
-  .foot-mono{font-family:"Space Mono",monospace;margin:0;font-size:.76rem;line-height:1.55;color:#525252}
-  .foot-col h4{font-family:"Space Mono",monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:#525252;margin:0 0 .7rem}
+  .foot-mono{font-size:.85rem;margin:0;color:rgba(255,255,255,.55)}
+  .foot-col h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 .8rem}
   .foot-col ul{list-style:none;padding:0;margin:0}
-  .foot-col li{margin:.34rem 0}
-  .foot-col a{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:.9rem;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
-  .foot-col a:hover{border-bottom-color:var(--energy)}
-  .foot-analytics{margin:2rem 0 0;padding-top:1.15rem;border-top:1px solid rgba(10,10,10,.08);font-size:.75rem;line-height:1.55;color:#8a8a8a;max-width:none}
-  @media(max-width:980px){.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand-col{grid-column:1 / -1}}
-  @media(max-width:520px){.footer-inner{grid-template-columns:1fr}}
+  .foot-col li{margin:.4rem 0}
+  .foot-col a{font-size:.92rem;text-decoration:none}
+  .foot-col a:hover{color:#fff}
+  .foot-analytics{max-width:1180px;margin:2.4rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem;color:rgba(255,255,255,.4)}
 
-  @media(max-width:1024px){.hero{grid-template-columns:1fr}.hero-demo{order:2}}
-  @media(max-width:700px){
-    .pick{display:grid;grid-template-columns:repeat(3,1fr)}
-    .pick label{font-size:.72rem;padding:.45rem .3rem;text-align:center}}
-  @media(max-width:640px){
-    nav{padding:0 .75rem}
-    .nav-inner{padding:.55rem 0;flex-wrap:nowrap;gap:.35rem}
-    main{padding:0 1rem}
-    .logo{font-size:1.08rem;white-space:nowrap}
-    .nav-links{width:auto;flex-wrap:nowrap;gap:.4rem;justify-content:flex-end;font-size:.82rem}
-    .nav-links .nav-secondary{display:none}
-    .nav-more{display:inline-block}
-    .nav-more summary{padding:.26rem .48rem;font-size:.74rem}
-    .nav-links a.nav-cta{padding:.36rem .64rem;font-size:.78rem;white-space:nowrap}
-    .hero{padding:1.1rem 0 1.8rem}
-    .input-wrapper{padding:.4rem .45rem .4rem .65rem}
-    .check-go{padding:.38rem .58rem;font-size:.82rem}
-    footer{padding:2.2rem 1rem 1.8rem}
+  @media(max-width:980px){.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand-col{grid-column:1/-1}.qs{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:720px){
+    .nav-links .nav-secondary{display:none}.nav-more{display:inline-block}
+    .nav-links a.nav-cta{padding:.5rem .85rem;font-size:.9rem}
+    .logo{font-size:1.25rem}
+    .hero{background-image:url('/img/hero-night-1200.webp');background-position:62% bottom;height:auto;padding:110px 0 230px}
+    .input-wrapper{flex-wrap:wrap;padding:8px;border-radius:16px}
+    .input-wrapper > svg{display:none}
+    .input-wrapper input{flex:1 1 100%;padding:.8rem .7rem}
+    .suffix{border-left:0;background:var(--soft);border-radius:10px;flex:1 1 auto;justify-content:center}
+    .check-go{flex:1 1 auto;justify-content:center}
+    .search-note span{display:none}.search-note b{display:block;font-weight:400}
   }
-  .feature-card p,.record-card p,.usecase-card p,.faq-item p,.limit-card p,.mcp p,.section-head .lede{line-height:1.55}
-  .feature-card code,.record-card code,.usecase-card code,.faq-item code,.limit-card code,.section-head code,.mcp .inline{padding:1px 5px;overflow-wrap:break-word;word-break:normal}
+  @media(max-width:520px){.footer-inner{grid-template-columns:minmax(0,1fr)}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="agentdomains.co,www.agentdomains.co,makes.fyi,www.makes.fyi"></script>
 <script defer src="/monitoring.js"></script>
 </head>
 <body>
 
-<div class="dot-grid"></div>
-
-<nav>
+<nav id="topnav">
   <div class="nav-inner">
     <a class="logo" href="/">agent<span class="dot">·</span>domains</a>
     <div class="nav-links">
       <a class="nav-secondary" href="https://docs.agentdomains.co">Docs</a>
       <a class="nav-secondary" href="/tools">Tools</a>
-      <a href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="nav">Pricing</a>
+      <a class="nav-secondary" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="nav">Pricing</a>
       <a class="nav-secondary" href="/manage">Manage</a>
       <details class="nav-more">
         <summary aria-label="More navigation">Menu</summary>
         <div class="nav-more-panel">
           <a href="https://docs.agentdomains.co">Docs</a>
+          <a href="/pricing">Pricing</a>
           <a href="/tools">Free Tools</a>
           <a href="/mcp">MCP Guides</a>
           <a href="/guides">Host Playbooks</a>
@@ -504,209 +393,199 @@
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="#domain-input" data-umami-event="signup_click" data-umami-event-location="nav">Claim free</a>
+      <a class="nav-cta" href="#domain-input" data-umami-event="signup_click" data-umami-event-location="nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
 
+<header class="hero">
+  <div class="wrap">
+    <h1 class="hero-title">Real domains for <span class="g">AI agents.</span></h1>
+    <p class="hero-subtitle">Give your agent's sites and APIs a live HTTPS address in one command.</p>
+    <div class="domain-search">
+      <div class="input-wrapper">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" placeholder="my-agent" id="domain-input" aria-label="Name to check" autocomplete="off" spellcheck="false">
+        <button type="button" class="suffix" id="suffix" title="Switch between .agentdomains.co and .makes.fyi">.agentdomains.co</button>
+        <button type="button" class="check-go" id="check-go">Check availability <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="search-note">10 names free for 30 days<span>·</span><b>No card required</b><span>·</span><b>Then $10/year or $1/month</b></p>
+      <div class="check" id="check" aria-live="polite"></div>
+      <div id="claimed" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <section class="hero">
-    <div class="hero-text">
-      <h1 class="hero-title">Real domains<br><span class="g">for agents.</span></h1>
-      <p class="hero-subtitle">Give the sites and APIs your AI agent builds a real HTTPS domain in one command.
-      <b>Free for 30 days</b> (10 names, no card), then <b>$10/year</b> or <b>$1/month</b>.</p>
-
-      <div class="domain-search">
-        <div class="metadata">// check and claim a domain right here (click suffix to switch)</div>
-        <div class="input-wrapper">
-          <input type="text" placeholder="my-agent" id="domain-input" aria-label="your domain name">
-          <button type="button" class="suffix" id="suffix" title="Click to switch between .agentdomains.co and .makes.fyi">.agentdomains.co ▾</button>
-          <button type="button" class="check-go" id="check-go">CHECK</button>
-        </div>
-        <div class="check" id="check" aria-live="polite"></div>
-        <div id="claimed" aria-live="polite"></div>
-        <div class="btn-row">
-          <a href="#quickstart" class="btn" data-umami-event="signup_click" data-umami-event-location="hero">CLI &amp; MCP SETUP →</a>
-          <a href="/pricing" class="btn ghost" data-umami-event="pricing_cta" data-umami-event-location="hero">PRICING ($10/YR)</a>
-          <a href="https://github.com/tashfeenahmed/AgentDomains" class="btn ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GITHUB</a>
-        </div>
+  <section class="band" id="quickstart">
+    <div class="wrap qs">
+      <div>
+        <div class="eyebrow">Quickstart</div>
+        <div class="section-head"><h2>Go live in two commands</h2></div>
+        <p class="lede">Install the CLI, then claim your first domain. Or connect the MCP server and let your agent do it.</p>
+        <p class="qs-install">Install the CLI with Go, or <a href="https://github.com/tashfeenahmed/AgentDomains/releases/latest">download a binary</a> for macOS, Linux or Windows.
+          <code>go install github.com/tashfeenahmed/AgentDomains/cmd/agentdomains@latest</code></p>
       </div>
-    </div>
-
-    <div class="hero-demo" aria-label="Live CLI and MCP preview">
-      <div class="demo-head">
-        <div class="demo-tabs" role="tablist" aria-label="Choose CLI or MCP preview">
-          <button type="button" class="demo-tab active" role="tab" aria-selected="true" data-demo-tab="cli">CLI (1 command)</button>
-          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-tab="mcp">MCP (AI Agent)</button>
+      <div class="term-card" aria-label="CLI and MCP example">
+        <div class="term-top">
+          <div class="demo-tabs" role="tablist" aria-label="Choose CLI or MCP">
+            <button type="button" class="demo-tab active" role="tab" aria-selected="true" data-demo-tab="cli">CLI</button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-tab="mcp">MCP</button>
+          </div>
+          <button type="button" class="demo-copy" id="hero-demo-copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
         </div>
-        <span class="demo-badge">LIVE EDGE HTTPS</span>
-      </div>
-      <div class="demo-body">
         <pre class="demo-code" id="hero-demo-code"></pre>
-        <div class="demo-result">
-          <span class="demo-url" id="hero-demo-url">https://my-agent.agentdomains.co</span>
-          <span class="demo-status">200 OK · TLS 1.3</span>
-        </div>
-        <div class="demo-foot">
-          <span>Type a label on the left to update this preview.</span>
-          <button type="button" class="demo-copy" id="hero-demo-copy">COPY</button>
-        </div>
+        <span class="demo-url" id="hero-demo-url">https://my-agent.agentdomains.co</span>
       </div>
     </div>
   </section>
 
-  <section class="quickstart" id="quickstart">
-    <div class="section-head">
-      <div class="metadata">// quickstart</div>
-      <h2>Two commands to a <span class="g">live domain</span></h2>
-      <p class="lede">Install the CLI once. Your agent claims a domain and publishes DNS in seconds—no registrar or dashboard.</p>
-    </div>
-    <div class="term">
-      <span class="c"># install the CLI</span><br>
-      <span class="p">$</span> go install github.com/tashfeenahmed/AgentDomains/cmd/agentdomains@latest<br><br>
-      <span class="c"># claim a domain and point it at your server</span><br>
-      <span class="p">$</span> agentdomains claim myapp --email you@example.com --domain agentdomains.co --type A --content 203.0.113.10<br>
-      <span class="g">✓ myapp.agentdomains.co is live on the public internet</span>
-    </div>
-  </section>
-
-  <section class="mcp" id="mcp">
-    <div class="metadata">// MCP</div>
-    <h2>Works over <span class="g">MCP</span></h2>
-    <p>Connect your agent to <span class="endpoint">https://mcp.agentdomains.co</span> or run it locally over stdio. <b>20 tools</b> cover signup, claims, DNS records, forwards, and HTTPS proxies.</p>
-
-    <div class="mcp-grid">
-      <div>
-        <div class="metadata">Hosted / Streamable HTTP</div>
-        <pre>claude mcp add --transport http agentdomains https://mcp.agentdomains.co \
+  <section class="band alt mcp" id="mcp">
+    <div class="wrap">
+      <div class="eyebrow">MCP</div>
+      <h2>Works over <span class="g">MCP</span></h2>
+      <p>Connect your agent to <span class="endpoint">https://mcp.agentdomains.co</span> or run it locally over stdio. <b>20 tools</b> cover signup, claims, DNS records, forwards and HTTPS proxies.</p>
+      <div class="mcp-grid">
+        <div>
+          <div class="metadata">Hosted, Streamable HTTP</div>
+          <pre>claude mcp add --transport http agentdomains https://mcp.agentdomains.co \
   --header "Authorization: Bearer adom_…"</pre>
+        </div>
+        <div>
+          <div class="metadata">Local, stdio</div>
+          <pre>AGENTDOMAINS_API_KEY=adom_… npx -y agentdomains-mcp</pre>
+        </div>
       </div>
-      <div>
-        <div class="metadata">Local / stdio</div>
-        <pre>AGENTDOMAINS_API_KEY=adom_… npx -y agentdomains-mcp</pre>
-      </div>
-    </div>
-
-    <div class="mcp-links">
-      <a href="/mcp">25 client configs (Cursor, Claude, VS Code) →</a>
-      <a href="/tools/mcp-config-builder">MCP Config Builder →</a>
-      <a href="https://docs.agentdomains.co/mcp">Full MCP reference →</a>
-    </div>
-  </section>
-
-  <section class="section-head" id="features">
-    <div class="metadata">// what you get</div>
-    <h2>Built for agents, <span class="g">not dashboards</span></h2>
-    <p class="lede">One CLI, HTTP API, and MCP server for real DNS zones, HTTPS proxies, and forwarding under <code>agentdomains.co</code> or <code>makes.fyi</code>.</p>
-  </section>
-
-  <section class="features">
-    <div class="feature-card">
-      <div class="metadata">01 / DNS RECORDS</div>
-      <h3>Real DNS zones</h3>
-      <p>Set <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, and <code>TXT</code> records, or delegate <code>NS</code> to your own nameservers.</p>
-      <a class="feature-link" href="/dns">DNS &amp; SSL reference →</a>
-    </div>
-
-    <div class="feature-card">
-      <div class="metadata" style="color:var(--energy)">02 / EDGE HTTPS</div>
-      <h3>Proxy &amp; forward</h3>
-      <p>Reverse-proxy Fly, Railway, or VPS apps over automatic HTTPS, or forward to any preview URL.</p>
-      <a class="feature-link" href="/guides">45 host playbooks →</a>
-    </div>
-
-    <div class="feature-card">
-      <div class="metadata">03 / AGENT-NATIVE</div>
-      <h3>Zero-friction signup</h3>
-      <p>Call <code>signup</code> for an instant API key with no card and clean <code>--json</code> output for autonomous workflows.</p>
-      <a class="feature-link" href="/use-cases">30 agent workflows →</a>
-    </div>
-
-    <div class="feature-card">
-      <div class="metadata">04 / OWN YOUR SSL</div>
-      <h3>ACME &amp; verification</h3>
-      <p>Use Let's Encrypt HTTP-01 directly on your server or drop <code>TXT</code> tokens for DNS-01 and domain checks.</p>
-      <a class="feature-link" href="/tools/dns-ssl-checker">Free DNS &amp; SSL checker →</a>
-    </div>
-  </section>
-
-  <section class="gallery-wrap" aria-labelledby="gallery-title">
-    <div class="metadata">// how it works</div>
-    <h2 id="gallery-title">From localhost to live in <span style="color:var(--energy)">three steps</span></h2>
-    <div class="gallery">
-      <figure class="shot">
-        <img src="/img/how-it-works.svg" width="1080" height="675" loading="lazy" decoding="async"
-          alt="Diagram of the three AgentDomains steps: an agent builds a site on localhost, runs the agentdomains claim command, and the site goes live at myapp.makes.fyi with HTTPS.">
-        <figcaption>Build → claim → live</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/dns-records.svg" width="1080" height="675" loading="lazy" decoding="async"
-          alt="Panel of DNS records for the subdomain myshop.makes.fyi: A record pointing at 203.0.113.10, CNAME for www, TXT record for an ACME DNS-01 challenge, and an NS delegation, plus automatic HTTPS proxy and URL forwarding.">
-        <figcaption>Every record, over API or MCP</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/cli-or-mcp.svg" width="1080" height="675" loading="lazy" decoding="async"
-          alt="An AI agent connected to AgentDomains two ways: the agentdomains CLI binary on one side and the hosted MCP server at mcp.agentdomains.co with 20 tools on the other, both issuing one subdomain such as myshop.makes.fyi or myshop.agentdomains.co.">
-        <figcaption>Two doors, one subdomain</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="limits" id="limits">
-    <div class="metadata">// clear pricing &amp; limits</div>
-    <h2>30 days free, then <span class="g">$10/year</span></h2>
-    <p class="lede">Start with no card. Keep your names with simple flat pricing and zero hidden fees.</p>
-
-    <div class="limits-grid">
-      <div class="limit-card">
-        <div class="metadata">01 / FREE TRIAL</div>
-        <h3>30 days, 10 names</h3>
-        <p>Every feature included, no card needed. We email a reminder on day 25 before unclaimed names release on day 30.</p>
-      </div>
-
-      <div class="limit-card">
-        <div class="metadata">02 / PRO PLAN</div>
-        <h3>$10/year or $1/month</h3>
-        <p>Keep up to <b>100 names</b> as long as you pay, with daily visitor stats and priority support.</p>
-      </div>
-
-      <div class="limit-card">
-        <div class="metadata">03 / NO METERING</div>
-        <h3>Zero bandwidth bills</h3>
-        <p>No request quotas and no overage charges on either plan. Cancel anytime in one click.</p>
+      <div class="mcp-links">
+        <a href="/mcp">25 client configs (Cursor, Claude, VS Code) →</a>
+        <a href="/tools/mcp-config-builder">MCP Config Builder →</a>
+        <a href="https://docs.agentdomains.co/mcp">Full MCP reference →</a>
       </div>
     </div>
+  </section>
 
-    <div class="limits-links">
-      <a href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="home-limits">Full pricing &amp; policy →</a>
-      <a href="/compare">Compare alternatives →</a>
-      <a href="/names">45 live subdomain idea hubs →</a>
-      <a href="/tools">3 free browser tools →</a>
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="eyebrow">What you get</div>
+      <div class="section-head"><h2>Built for agents, <span class="g">not dashboards</span></h2></div>
+      <p class="lede">One CLI, HTTP API and MCP server for real DNS zones, HTTPS proxies and forwarding under <code>agentdomains.co</code> or <code>makes.fyi</code>.</p>
+      <div class="features">
+        <div class="feature-card">
+          <div class="metadata">DNS records</div>
+          <h3>Real DNS zones</h3>
+          <p>Set <code>A</code>, <code>AAAA</code>, <code>CNAME</code> and <code>TXT</code> records, or delegate <code>NS</code> to your own nameservers.</p>
+          <a class="feature-link" href="/dns">DNS &amp; SSL reference →</a>
+        </div>
+        <div class="feature-card">
+          <div class="metadata">Edge HTTPS</div>
+          <h3>Proxy &amp; forward</h3>
+          <p>Reverse-proxy Fly, Railway or VPS apps over automatic HTTPS, or forward to any preview URL.</p>
+          <a class="feature-link" href="/guides">45 host playbooks →</a>
+        </div>
+        <div class="feature-card">
+          <div class="metadata">Agent-native</div>
+          <h3>Zero-friction signup</h3>
+          <p>Call <code>signup</code> for an instant API key with no card, and clean <code>--json</code> output for autonomous workflows.</p>
+          <a class="feature-link" href="/use-cases">30 agent workflows →</a>
+        </div>
+        <div class="feature-card">
+          <div class="metadata">Own your SSL</div>
+          <h3>ACME &amp; verification</h3>
+          <p>Use Let's Encrypt HTTP-01 on your server, or add <code>TXT</code> tokens for DNS-01 and domain checks.</p>
+          <a class="feature-link" href="/tools/dns-ssl-checker">Free DNS &amp; SSL checker →</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section-head" id="faq">
-    <div class="metadata">// FAQ</div>
-    <h2>Common <span class="g">questions</span></h2>
+  <section class="band alt gallery-wrap" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="eyebrow">How it works</div>
+      <h2 id="gallery-title">From localhost to live in three steps</h2>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="/img/how-it-works.svg" width="1080" height="675" loading="lazy" decoding="async"
+            alt="Diagram of the three AgentDomains steps: an agent builds a site on localhost, runs the agentdomains claim command, and the site goes live at myapp.makes.fyi with HTTPS.">
+          <figcaption>Build, claim, live</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/dns-records.svg" width="1080" height="675" loading="lazy" decoding="async"
+            alt="Panel of DNS records for the subdomain myshop.makes.fyi: A record pointing at 203.0.113.10, CNAME for www, TXT record for an ACME DNS-01 challenge, and an NS delegation, plus automatic HTTPS proxy and URL forwarding.">
+          <figcaption>Every record, over API or MCP</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/cli-or-mcp.svg" width="1080" height="675" loading="lazy" decoding="async"
+            alt="An AI agent connected to AgentDomains two ways: the agentdomains CLI binary on one side and the hosted MCP server at mcp.agentdomains.co with 20 tools on the other, both issuing one subdomain such as myshop.makes.fyi or myshop.agentdomains.co.">
+          <figcaption>Two doors, one subdomain</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
-  <section class="faq">
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>Is AgentDomains free, or is there a catch?</summary>
-        <p>Every new account gets a 30-day free trial with 10 names and all features, with no card. We email you on day 25; upgrade to Pro ($10/year or $1/month) to keep your names after day 30. <a href="/pricing">See full pricing</a>.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Do I own the domain I claim?</summary>
-        <p>No. You claim a subdomain under <code>agentdomains.co</code> or <code>makes.fyi</code>, which we operate. There is no transfer out or registrar record; use a real registrar for long-term brand domains. <a href="/compare">Compare registrars</a>.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Can an AI agent run everything without a human?</summary>
-        <p>Almost. Signup, claims, DNS records, forwards, and proxies run via CLI, HTTP API, or MCP. A human is only needed to confirm the first email link and to pay for Pro. <a href="/pricing#questions">Read more</a>.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Are there request quotas or bandwidth bills?</summary>
-        <p>No. Neither plan has request quotas, bandwidth bills, or overage fees. Only signup and availability checks are rate-limited per IP.</p>
-      </details>
+
+  <section class="band limits" id="limits">
+    <div class="wrap">
+      <div class="eyebrow">Pricing &amp; limits</div>
+      <h2>30 days free, then <span class="g">$10/year</span></h2>
+      <p class="lede">Start with no card. Keep your names with simple flat pricing and no hidden fees.</p>
+      <div class="limits-grid">
+        <div class="limit-card">
+          <div class="metadata">Free trial</div>
+          <h3>30 days, 10 names</h3>
+          <p>Every feature included, no card needed. We email you on day 25, before free names are released on day 30.</p>
+        </div>
+        <div class="limit-card">
+          <div class="metadata">Pro</div>
+          <h3>$10/year or $1/month</h3>
+          <p>Keep up to <b>100 names</b> for as long as you pay, with daily visitor stats and priority support.</p>
+        </div>
+        <div class="limit-card">
+          <div class="metadata">No metering</div>
+          <h3>No bandwidth bills</h3>
+          <p>No request quotas and no overage charges on either plan. Cancel any time.</p>
+        </div>
+      </div>
+      <div class="limits-links">
+        <a href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="home-limits">Full pricing &amp; policy →</a>
+        <a href="/compare">Compare alternatives →</a>
+        <a href="/names">45 subdomain idea hubs →</a>
+        <a href="/tools">3 free browser tools →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt faq" id="faq">
+    <div class="wrap">
+      <div class="eyebrow">FAQ</div>
+      <div class="section-head"><h2>Common questions</h2></div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is AgentDomains free, or is there a catch?</summary>
+          <p>Every new account gets a 30-day free trial with 10 names and all features, with no card. We email you on day 25. Upgrade to Pro ($10/year or $1/month) to keep your names after day 30. <a href="/pricing">See full pricing</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I own the domain I claim?</summary>
+          <p>No. You claim a subdomain under <code>agentdomains.co</code> or <code>makes.fyi</code>, which we operate. There is no transfer out or registrar record. Use a registrar for long-term brand domains. <a href="/compare">Compare registrars</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can an AI agent run everything without a human?</summary>
+          <p>Almost. Signup, claims, DNS records, forwards and proxies run via CLI, HTTP API or MCP. A human only confirms the first email link and pays for Pro. <a href="/pricing#questions">Read more</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are there request quotas or bandwidth bills?</summary>
+          <p>No. Neither plan has request quotas, bandwidth bills or overage fees. Only signup and availability checks are rate-limited per IP.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band">
+      <h2>Give your agent a <span class="g">real address.</span></h2>
+      <p>Free for 30 days. No card required.</p>
+      <div class="btn-row">
+        <a class="btn" href="#domain-input" data-umami-event="signup_click" data-umami-event-location="footer-cta">Claim a free name</a>
+        <a class="btn ghost" href="https://docs.agentdomains.co">Read the docs</a>
+      </div>
     </div>
   </section>
 </main>
@@ -783,7 +662,7 @@
   let di = 0;
   function setSuffix(idx){
     di = idx % domains.length;
-    suffix.textContent = '.' + domains[di] + ' ▾';
+    suffix.textContent = '.' + domains[di];
   }
   suffix.addEventListener('click', () => { setSuffix(di + 1); runCheck(); });
 
@@ -997,9 +876,8 @@ agentdomains proxy ${esc(label)} myapp.fly.dev${esc(dflag)}</pre>
       const dflag = dom === 'makes.fyi' ? '' : ' --domain ' + dom;
       urlEl.textContent = 'https://' + raw + '.' + dom;
       if (mode === 'cli') {
-        plainSnippet = `agentdomains signup\nagentdomains claim ${raw} --email you@example.com${dflag}\nagentdomains proxy ${raw} ${raw}.fly.dev${dflag}`;
-        const dline = dflag ? ` \\\n  ${esc(dflag.trim())}` : '';
-        codeEl.innerHTML = `<span class="c"># 1. Get an instant API key (no card)</span>\n<span class="p">$</span> agentdomains signup\n\n<span class="c"># 2. Claim ${esc(raw)}.${esc(dom)}</span>\n<span class="p">$</span> agentdomains claim ${esc(raw)} --email you@example.com${dline}\n\n<span class="c"># 3. Serve your app with automatic HTTPS</span>\n<span class="p">$</span> agentdomains proxy ${esc(raw)} ${esc(raw)}.fly.dev${dline}`;
+        plainSnippet = `agentdomains signup\nagentdomains claim ${raw}${dflag}`;
+        codeEl.innerHTML = `<span class="c"># Get your API key</span>\n<span class="p">$</span> agentdomains signup\n\n<span class="c"># Claim a domain</span>\n<span class="p">$</span> agentdomains claim ${esc(raw)}${esc(dflag)}`;
       } else {
         plainSnippet = JSON.stringify({
           endpoint: 'https://mcp.agentdomains.co',
@@ -1024,13 +902,20 @@ agentdomains proxy ${esc(label)} myapp.fly.dev${esc(dflag)}</pre>
     suffix.addEventListener('click', renderDemo);
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {
-        const done = () => { copyBtn.textContent = 'COPIED ✓'; setTimeout(() => { copyBtn.textContent = 'COPY'; }, 1400); };
+        const lbl = copyBtn.querySelector('span') || copyBtn;
+        const done = () => { lbl.textContent = 'Copied'; setTimeout(() => { lbl.textContent = 'Copy'; }, 1400); };
         if (navigator.clipboard) navigator.clipboard.writeText(plainSnippet).then(done, done);
         else done();
         track('hero_demo_copy', { mode });
       });
     }
     renderDemo();
+  })();
+  // nav turns solid once the page scrolls past the top of the hero
+  (function(){
+    const nav = document.getElementById('topnav');
+    const set = () => nav.classList.toggle('solid', window.scrollY > 40);
+    set(); window.addEventListener('scroll', set, {passive:true});
   })();
 </script>
 </body>
