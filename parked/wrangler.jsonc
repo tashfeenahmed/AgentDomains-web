@@ -1,0 +1,17 @@
+// agentdns-parked: the page for names nobody has set up (see worker.js).
+//
+// DEPLOY ORDER MATTERS: run ../scripts/parked-routes.sh first. It adds
+// Worker-less routes for hosts on these zones that are proxied to a real origin
+// (the i99 tunnel names), so this catch-all never captures them.
+// Never add an agentdomains.co catch-all here: api./docs./mcp./www. there are
+// Worker custom domains and a `*.agentdomains.co/*` route once took them down.
+{
+  "name": "agentdns-parked",
+  "main": "worker.js",
+  "compatibility_date": "2024-11-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "*.makes.fyi/*", "zone_name": "makes.fyi" },
+    { "pattern": "*.fa.fyi/*", "zone_name": "fa.fyi" }
+  ]
+}
