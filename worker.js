@@ -15,7 +15,7 @@
 
 // www.agentdomains.co had no DNS record until 2026-10-15 and failed to connect;
 // it is now a custom domain on this Worker and 301s to the apex like makes.fyi.
-const REDIRECT_HOSTS = new Set(["makes.fyi", "www.makes.fyi", "www.agentdomains.co"]);
+const REDIRECT_HOSTS = new Set(["makes.fyi", "www.makes.fyi", "www.agentdomains.co", "fa.fyi"]);
 const CANONICAL_HOST = "agentdomains.co";
 
 export default {

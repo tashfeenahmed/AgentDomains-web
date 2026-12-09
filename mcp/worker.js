@@ -82,7 +82,7 @@ const domainProp = {
   domain: {
     type: "string",
     description:
-      "Which domain to act under: 'makes.fyi' (the default) or 'agentdomains.co'. " +
+      "Which domain to act under: 'makes.fyi' (the default), 'agentdomains.co' or 'fa.fyi'. " +
       "The same label can exist under each, so pass this whenever you are not using the default.",
   },
 };
@@ -196,7 +196,7 @@ const TOOLS = [
   {
     name: "claim_domain",
     description:
-      "Register a subdomain (label.makes.fyi or label.agentdomains.co) on this account, optionally creating its " +
+      "Register a subdomain (label.makes.fyi, label.agentdomains.co or label.fa.fyi) on this account, optionally creating its " +
       "first DNS record in the same call. An email is required the first time an account registers a name: pass " +
       "'email' here or call attach_email first; the name is reaped if that email is not confirmed within 30 days. " +
       "On the 30-day free trial, names last until the trial ends ('trial_ends_at' in the response) unless the " +
@@ -706,7 +706,7 @@ export default {
         return json({
           serverInfo: { ...SERVER_INFO, title: "AgentDomains" },
           description:
-            "Free subdomains under makes.fyi or agentdomains.co for the sites and APIs AI agents build: " +
+            "Free subdomains under makes.fyi, agentdomains.co or fa.fyi for the sites and APIs AI agents build: " +
             "claim a name, set DNS records, forward to a URL, or reverse-proxy over HTTPS.",
           homepage: "https://agentdomains.co",
           documentation: "https://docs.agentdomains.co/mcp",

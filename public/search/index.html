@@ -280,7 +280,7 @@
         <div id="exact"></div>
       </section>
       <section class="s-sec" id="sec-other" hidden>
-        <p class="s-label">Same name, other domain</p>
+        <p class="s-label">Same name, other domains</p>
         <div id="other"></div>
       </section>
       <section class="s-sec" id="sec-ideas" hidden>
@@ -490,7 +490,7 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
   async function search(pushUrl) {
     const label = clean(input.value);
     const domain = picker.get();
-    const other = ADPicker.DOMAINS.find(d => d !== domain);
+    const others = ADPicker.DOMAINS.filter(d => d !== domain);
     if (input.value !== label) input.value = label;
     const url = '/search' + (label ? `?q=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}` : '');
     history[pushUrl ? 'pushState' : 'replaceState'](null, '', url);
@@ -507,17 +507,17 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
     }
     exactEl.innerHTML = rowHTML(label, domain, 'wait', true);
     $('sec-other').hidden = false;
-    $('other').innerHTML = rowHTML(label, other, 'wait');
+    $('other').innerHTML = others.map(o => rowHTML(label, o, 'wait')).join('');
     $('sec-ideas').hidden = false;
     $('ideas').innerHTML = '<div class="r-skel"></div><div class="r-skel"></div><div class="r-skel"></div>';
     track('search', { domain });
 
     const one = async (l, d) => { try { const r = await check(l, d); return { l, d, state: r.reason === 'available' ? 'ok' : r.reason === 'taken' ? 'taken' : 'bad', detail: r.detail }; } catch (e) { return { l, d, state: 'err', detail: e.status === 429 ? 'Too many searches. Wait a minute and try again.' : e.message }; } };
-    const [a, b] = await Promise.all([one(label, domain), one(label, other)]);
+    const [a, ...bs] = await Promise.all([one(label, domain), ...others.map(o => one(label, o))]);
     if (id !== runId) return;
     exactEl.innerHTML = rowHTML(a.l, a.d, a.state, true, a.detail);
     if (a.state === 'bad') { $('sec-other').hidden = $('sec-ideas').hidden = true; return; }
-    $('other').innerHTML = rowHTML(b.l, b.d, b.state, false, b.detail);
+    $('other').innerHTML = bs.map(b => rowHTML(b.l, b.d, b.state, false, b.detail)).join('');
 
     const ideas = await Promise.all(ideasFor(label).map(l => one(l, domain)));
     if (id !== runId) return;
