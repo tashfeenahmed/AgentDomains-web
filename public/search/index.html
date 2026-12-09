@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/domain-picker.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI agents">
 <style>
   :root{
     --energy:#00CC74; --energy-d:#00995A; --night:#04140E; --ink:#0B1310; --paper:#FAF8F3;
@@ -211,6 +212,21 @@
     .r-price{text-align:left;flex:1}
   }
   .s-grid[hidden],.s-top[hidden]{display:none}
+  /* for AI agents */
+  .agents[hidden]{display:none}
+  .agents{padding-top:clamp(36px,4.4vw,56px)}
+  .agents-card{background:var(--night);color:#E6EEE9;border-radius:22px;padding:clamp(1.3rem,2.6vw,2rem)}
+  .agents-card h2{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 .4rem}
+  .agents-card .s-label{color:var(--energy)}
+  .agents-card p{color:rgba(255,255,255,.78);margin:.2rem 0}
+  .agents-card a{color:var(--energy)}
+  .agents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.1rem 0 .6rem}
+  .agents-h{font-weight:700;color:#fff!important;margin:0 0 .4rem!important;font-size:.95rem}
+  .agents-card pre{margin:0;background:rgba(255,255,255,.06);border-radius:12px;padding:.8rem .9rem;font-size:.78rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:#E6EEE9}
+  .agents-card code{font-size:.82rem;color:#3ff0a0}
+  .agents-card .fine{color:rgba(255,255,255,.6)}
+  @media(max-width:720px){.agents-grid{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="agentdomains.co,www.agentdomains.co,makes.fyi,www.makes.fyi"></script>
 <script defer src="/monitoring.js"></script>
@@ -245,11 +261,12 @@
 <main>
   <section class="s-top">
     <div class="wrap">
-      <form class="domain-search" id="search-form" role="search" novalidate>
+      <form class="domain-search" id="search-form" role="search" action="/search" method="get" novalidate>
         <div class="input-wrapper">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="text" placeholder="my-agent" id="domain-input" aria-label="Name to search" autocomplete="off" spellcheck="false" autocapitalize="off">
+          <input type="text" name="q" placeholder="my-agent" id="domain-input" aria-label="Name to search" autocomplete="off" spellcheck="false" autocapitalize="off">
           <button type="button" class="suffix" id="suffix">.agentdomains.co</button>
+          <input type="hidden" name="domain" id="domain-val" value="agentdomains.co">
           <button type="submit" class="check-go">Search</button>
         </div>
       </form>
@@ -279,12 +296,12 @@
 
       <p class="s-label">Choose a plan</p>
       <div class="terms" role="radiogroup" aria-label="Plan">
-        <label class="term"><input type="radio" name="term" value="trial" checked><span class="dot"></span>
-          <span class="t"><b>Free trial</b><small>30 days, no card</small></span><span class="p">$0</span></label>
+        <label class="term"><input type="radio" name="term" value="year" checked><span class="dot"></span>
+          <span class="t"><b>Yearly <span class="save">Save 17%</span></b><small>12 months for the price of 10</small></span><span class="p">$10/yr</span></label>
         <label class="term"><input type="radio" name="term" value="month"><span class="dot"></span>
           <span class="t"><b>Monthly</b><small>Billed every month</small></span><span class="p">$1/mo</span></label>
-        <label class="term"><input type="radio" name="term" value="year"><span class="dot"></span>
-          <span class="t"><b>Yearly <span class="save">Save 17%</span></b><small>12 months for the price of 10</small></span><span class="p">$10/yr</span></label>
+        <label class="term"><input type="radio" name="term" value="trial"><span class="dot"></span>
+          <span class="t"><b>Free trial</b><small>30 days, no card</small></span><span class="p">$0</span></label>
       </div>
       <p class="cart-note" id="cart-note">One price covers every name on your account, up to 100.</p>
 
@@ -306,6 +323,34 @@
   </div>
 
   <section class="wrap done" id="done" hidden aria-live="polite"></section>
+
+  <section class="wrap agents" id="for-agents" aria-labelledby="agents-title">
+    <div class="agents-card">
+      <p class="s-label">For AI agents</p>
+      <h2 id="agents-title">Doing this from an agent?</h2>
+      <p>Skip this page. Use the HTTP API, the MCP server or the CLI. The full guide is at <a href="/llms.txt">agentdomains.co/llms.txt</a>.</p>
+      <div class="agents-grid">
+        <div><p class="agents-h">1. Check a name (no key)</p>
+<pre data-agent-snip="check">GET https://api.agentdomains.co/v1/available?label=my-agent&amp;domain=agentdomains.co
+# {"reason":"available"} or {"reason":"taken"}</pre></div>
+        <div><p class="agents-h">2. MCP server</p>
+<pre>https://mcp.agentdomains.co   (Streamable HTTP)
+npx -y agentdomains-mcp       (stdio)
+# tools: check_availability, signup, claim_domain,
+# set_forward, set_proxy, upgrade_to_pro and 14 more</pre></div>
+        <div><p class="agents-h">3. HTTP, no install</p>
+<pre data-agent-snip="http">POST https://api.agentdomains.co/v1/signup
+# returns {"api_key":"adom_..."}
+POST https://api.agentdomains.co/v1/subdomains
+Authorization: Bearer adom_...
+{"label":"my-agent","domain":"agentdomains.co","email":"you@example.com"}</pre></div>
+        <div><p class="agents-h">4. CLI</p>
+<pre data-agent-snip="cli">agentdomains signup
+agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pre></div>
+      </div>
+      <p class="fine">Pay with <code>POST /v1/billing/checkout {"interval":"year"}</code> or the <code>upgrade_to_pro</code> tool. A person opens the Stripe link it returns.</p>
+    </div>
+  </section>
 </main>
 
 
@@ -383,7 +428,8 @@
   const clean = s => String(s || '').trim().toLowerCase().replace(/\.(agentdomains\.co|makes\.fyi)$/, '').replace(/[^a-z0-9-]/g, '');
 
   const input = $('domain-input');
-  const picker = ADPicker.attach($('suffix'), { onChange: () => search() });
+  const termVal = () => (document.querySelector('input[name=term]:checked') || {}).value || 'year';
+  const picker = ADPicker.attach($('suffix'), { onChange: d => { $('domain-val').value = d; search(); } });
   const cart = []; // [{label, domain}]
   const key = (l, d) => l + '.' + d;
   const inCart = (l, d) => cart.some(c => c.label === l && c.domain === d);
@@ -406,8 +452,17 @@
   }
   const check = (label, domain) => api('GET', `/v1/available?label=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}`);
 
+  function fillAgentSnips(l, d) {
+    const snip = k => document.querySelector(`[data-agent-snip="${k}"]`);
+    snip('check').textContent = `GET https://api.agentdomains.co/v1/available?label=${l}&domain=${d}\n# {"reason":"available"} or {"reason":"taken"}`;
+    snip('http').textContent = `POST https://api.agentdomains.co/v1/signup\n# returns {"api_key":"adom_..."}\nPOST https://api.agentdomains.co/v1/subdomains\nAuthorization: Bearer adom_...\n{"label":"${l}","domain":"${d}","email":"you@example.com"}`;
+    snip('cli').textContent = `agentdomains signup\nagentdomains claim ${l} --email you@example.com` + (d === 'makes.fyi' ? '' : ` --domain ${d}`);
+  }
+
   // ---------- results ----------
-  function priceHTML() { return '<div class="r-price"><b>$0</b><span>30 days, then $1/mo</span></div>'; }
+  const PRICE = { year: ['$10/yr', 'one plan, all your names'], month: ['$1/mo', 'one plan, all your names'], trial: ['$0', '30 days, then $1/mo'] };
+  function priceInner() { const [b, s] = PRICE[termVal()] || PRICE.year; return `<b>${b}</b><span>${s}</span>`; }
+  function priceHTML() { return `<div class="r-price">${priceInner()}</div>`; }
   function rowHTML(label, domain, state, exact, detail) {
     const name = `${esc(label)}<span class="d">.${esc(domain)}</span>`;
     let status, right = '';
@@ -440,6 +495,8 @@
     const url = '/search' + (label ? `?q=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}` : '');
     history[pushUrl ? 'pushState' : 'replaceState'](null, '', url);
     document.title = label ? `${label}.${domain}: availability | AgentDomains` : 'Search names | AgentDomains';
+    $('domain-val').value = domain;
+    fillAgentSnips(label || 'my-agent', domain);
     const id = ++runId;
     const exactEl = $('exact');
     if (!label) {
@@ -483,7 +540,6 @@
   });
 
   // ---------- cart ----------
-  const termVal = () => (document.querySelector('input[name=term]:checked') || {}).value || 'trial';
   function renderCart() {
     $('claim-err').textContent = '';
     $('cart-empty').hidden = cart.length > 0;
@@ -494,6 +550,7 @@
     });
     const t = termVal(), n = cart.length;
     document.querySelectorAll('.term').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+    document.querySelectorAll('.r-price').forEach(el => { el.innerHTML = priceInner(); });
     $('total').textContent = t === 'year' ? '$10' : t === 'month' ? '$1' : '$0';
     $('total-sub').textContent = t === 'trial' ? 'Then $1/month or $10/year to keep them' : t === 'year' ? 'Renews yearly. Cancel any time.' : 'Renews monthly. Cancel any time.';
     const go = $('go');
@@ -561,6 +618,7 @@
     const d0 = got[0];
     const dflag = d0.domain === 'makes.fyi' ? '' : ' --domain ' + d0.domain;
     $('results').hidden = true;
+    $('for-agents').hidden = true;
     document.querySelector('.s-top').hidden = true;
     const done = $('done');
     done.hidden = false;

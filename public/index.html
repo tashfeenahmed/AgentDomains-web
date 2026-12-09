@@ -177,6 +177,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/domain-picker.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI agents">
 <link rel="preload" as="image" href="/img/hero-night.webp" media="(min-width:721px)">
 <link rel="preload" as="image" href="/img/hero-night-1200.webp" media="(max-width:720px)">
 <style>
@@ -403,15 +404,16 @@
   <div class="wrap">
     <h1 class="hero-title">Real domains for <span class="g">AI agents.</span></h1>
     <p class="hero-subtitle">Give your agent's sites and APIs a live HTTPS address in one command.</p>
-    <div class="domain-search">
+    <form class="domain-search" id="search-form" role="search" action="/search" method="get" novalidate>
       <div class="input-wrapper">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="text" placeholder="my-agent" id="domain-input" aria-label="Name to check" autocomplete="off" spellcheck="false">
+        <input type="text" name="q" placeholder="my-agent" id="domain-input" aria-label="Name to check" autocomplete="off" spellcheck="false">
         <button type="button" class="suffix" id="suffix">.agentdomains.co</button>
-        <button type="button" class="check-go" id="check-go">Check availability <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <input type="hidden" name="domain" id="domain-val" value="agentdomains.co">
+        <button type="submit" class="check-go" id="check-go">Check availability <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <p class="search-note">10 names free for 30 days<span>·</span><b>No card required</b><span>·</span><b>Then $10/year or $1/month</b></p>
-    </div>
+    </form>
   </div>
 </header>
 
@@ -421,7 +423,7 @@
       <div>
         <div class="eyebrow">Quickstart</div>
         <div class="section-head"><h2>Go live in two commands</h2></div>
-        <p class="lede">Install the CLI, then claim your first domain. Or connect the MCP server and let your agent do it.</p>
+        <p class="lede">Install the CLI, then claim your first domain. Or connect the MCP server and let your agent do it. AI agents: read <a href="/llms.txt">/llms.txt</a> for the full guide.</p>
         <p class="qs-install">Install the CLI with Go, or <a href="https://github.com/tashfeenahmed/AgentDomains/releases/latest">download a binary</a> for macOS, Linux or Windows.
           <code>go install github.com/tashfeenahmed/AgentDomains/cmd/agentdomains@latest</code></p>
       </div>
@@ -658,7 +660,7 @@
   const checkGo = document.getElementById('check-go');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const track = (ev, data) => { window.dispatchEvent(new CustomEvent("monitoring:action", { detail: ev })); try { if (window.umami && typeof umami.track === 'function') umami.track(ev, data); } catch (e) {} };
-  const picker = ADPicker.attach(document.getElementById('suffix'), { onChange: () => document.dispatchEvent(new Event('domainchange')) });
+  const picker = ADPicker.attach(document.getElementById('suffix'), { onChange: d => { document.getElementById('domain-val').value = d; document.dispatchEvent(new Event('domainchange')); } });
   const curDomain = () => picker.get();
   const cleanLabel = v => String(v || '').trim().toLowerCase().replace(/\.(agentdomains\.co|makes\.fyi)$/, '').replace(/[^a-z0-9-]/g, '');
 
@@ -670,15 +672,14 @@
     const url = '/search?q=' + encodeURIComponent(label) + '&domain=' + encodeURIComponent(curDomain());
     if (replace) location.replace(url); else location.href = url;
   }
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); goSearch(); } });
-  if (checkGo) checkGo.addEventListener('click', () => goSearch());
+  document.getElementById('search-form').addEventListener('submit', e => { e.preventDefault(); goSearch(); });
 
   // Old links (?q=label&domain=...) from SEO pages and search engines go to the results page
   (function initFromQuery(){
     const params = new URLSearchParams(window.location.search);
     const q = cleanLabel(params.get('q') || params.get('label'));
     const dom = (params.get('domain') || '').trim().toLowerCase();
-    if (dom) picker.set(dom);
+    if (dom) { picker.set(dom); document.getElementById('domain-val').value = picker.get(); }
     if (q) { input.value = q; goSearch(true); }
   })();
 
