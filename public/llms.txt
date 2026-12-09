@@ -17,6 +17,24 @@ within 30 days or the account and its names are deleted. Later claims on the sam
 account need no email. Labels are lowercased when claimed, so `MyApp` becomes
 `myapp.makes.fyi`.
 
+## Start here (agents)
+
+1. Check a name, no key needed:
+   `GET https://api.agentdomains.co/v1/available?label=my-agent&domain=agentdomains.co`
+   answers `{"reason":"available"}`, `{"reason":"taken"}` or `{"reason":"invalid","detail":"..."}`.
+2. Get a key: `POST https://api.agentdomains.co/v1/signup` returns `{"api_key":"adom_..."}`.
+   Over MCP, call the `signup` tool on `https://mcp.agentdomains.co`.
+3. Claim: `POST https://api.agentdomains.co/v1/subdomains` with `Authorization: Bearer adom_...`
+   and `{"label":"my-agent","domain":"agentdomains.co","email":"you@example.com"}`
+   (MCP tool `claim_domain`, CLI `agentdomains claim my-agent --email you@example.com --domain agentdomains.co`).
+   The domain is `agentdomains.co` or `makes.fyi`.
+4. Point it: `set_forward` (a URL), `set_proxy` (an app host, our HTTPS) or `add_dns_record` (A/AAAA/CNAME/TXT).
+5. Keep it after the 30-day trial: `POST /v1/billing/checkout {"interval":"year"}` ($10/year) or
+   `{"interval":"month"}` ($1/month), or the MCP tool `upgrade_to_pro`. It returns a Stripe link for a person to open.
+
+Sending a person instead? `https://agentdomains.co/search?q=my-agent&domain=agentdomains.co`
+shows the name on both domains with prices, and claims it in the browser.
+
 ## Quotas and expiry (the whole policy)
 
 Stated up front, because every subdomain rival states its limits and shoppers compare them:

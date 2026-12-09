@@ -299,7 +299,7 @@ export function buildNamesPages() {
               <div class="name-actions">
                 <button type="button" class="copy-btn" data-check-one>CHECK</button>
                 <button type="button" class="copy-btn" data-copy="agentdomains claim ${esc(lbl)} --email you@example.com --domain agentdomains.co">COPY</button>
-                <a class="claim-link" data-claim-link href="/?q=${encodeURIComponent(lbl)}&amp;domain=agentdomains.co#domain-input" data-umami-event="claim_from_seo" data-umami-event-location="${esc(pagePath)}">CLAIM →</a>
+                <a class="claim-link" data-claim-link href="/search?q=${encodeURIComponent(lbl)}&amp;domain=agentdomains.co" data-umami-event="claim_from_seo" data-umami-event-location="${esc(pagePath)}">CLAIM →</a>
               </div>
             </div>
           </div>`

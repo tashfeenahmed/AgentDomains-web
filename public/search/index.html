@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search names | AgentDomains</title>
+<meta name="description" content="Check if a name is free on agentdomains.co and makes.fyi, pick your names and claim them. Free for 30 days, then $1/month or $10/year.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://agentdomains.co/search">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='8' fill='%230A0A0A'/><path d='M9 10 L16 16 L9 22' fill='none' stroke='%2300CC74' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><rect x='17.5' y='19.8' width='7.6' height='3.2' rx='1.6' fill='%2300CC74'/></svg>">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/domain-picker.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI agents">
+<style>
+  :root{
+    --energy:#00CC74; --energy-d:#00995A; --night:#04140E; --ink:#0B1310; --paper:#FAF8F3;
+    --card:#FFFFFF; --soft:#F1EEE6; --mute:#5B6660; --line:rgba(11,19,16,.08);
+    --shadow:0 1px 2px rgba(11,19,16,.05),0 8px 24px rgba(11,19,16,.06);
+    --mint:#E7F8EF; --red:#B3261E; --red-soft:#FCEDEB;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  h1,h2,h3{font-family:'Inter Tight','Inter',system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+  code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+  /* nav: the homepage nav, solid dark on inner pages */
+  nav{position:sticky;top:0;z-index:40;background:var(--night)}
+  .nav-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:18px clamp(16px,4vw,32px)}
+  .logo{font-family:'Inter Tight',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;color:#fff;white-space:nowrap}
+  .logo .dot{color:var(--energy)}
+  .nav-links{display:flex;gap:clamp(.9rem,2.4vw,2.2rem);align-items:center;font-size:.98rem;font-weight:500;color:rgba(255,255,255,.9)}
+  .nav-links a{text-decoration:none;white-space:nowrap;transition:color .15s}
+  .nav-links a:hover{color:#fff}
+  .nav-links a[aria-current="page"]{color:var(--energy)}
+  .nav-links a.nav-cta{display:inline-flex;align-items:center;gap:.4rem;background:var(--energy);color:var(--night);padding:.62rem 1.15rem;border-radius:10px;font-weight:700}
+  .nav-links a.nav-cta:hover{background:#19dd86}
+  .nav-more{display:none;position:relative}
+  .nav-more summary{list-style:none;cursor:pointer;font-weight:600;color:#fff;padding:.5rem .7rem;border-radius:8px;background:rgba(255,255,255,.12)}
+  .nav-more summary::-webkit-details-marker{display:none}
+  .nav-more-panel{position:absolute;right:0;top:calc(100% + 10px);background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:.5rem;display:flex;flex-direction:column;min-width:190px;z-index:60}
+  .nav-more-panel a{padding:.55rem .75rem;border-radius:8px;font-size:.95rem;font-weight:500;text-decoration:none}
+  .nav-more-panel a:hover{background:var(--soft)}
+
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--energy-d);margin-bottom:.9rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:0;cursor:pointer;background:var(--energy);color:var(--night);text-decoration:none;font:700 1rem 'Inter',sans-serif;padding:.9rem 1.4rem;border-radius:12px;white-space:nowrap;transition:background .15s}
+  .btn:hover{background:#19dd86}
+  .btn.ghost{background:var(--soft);color:var(--ink)}
+  .btn.ghost:hover{background:#e8e4d9}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+
+  footer{background:var(--night);color:rgba(255,255,255,.75);padding:clamp(48px,6vw,72px) clamp(16px,4vw,32px) 32px;margin-top:clamp(56px,7vw,96px)}
+  .footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:2rem 1.6rem}
+  footer .foot-brand{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;color:#fff;margin:0 0 .8rem}
+  footer .foot-brand .g{color:var(--energy)}
+  .foot-mono{font-size:.85rem;margin:0;color:rgba(255,255,255,.55)}
+  .foot-col h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 .8rem}
+  .foot-col ul{list-style:none;padding:0;margin:0}
+  .foot-col li{margin:.4rem 0}
+  .foot-col a{font-size:.92rem;text-decoration:none}
+  .foot-col a:hover{color:#fff}
+  .foot-analytics{max-width:1180px;margin:2.4rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem;color:rgba(255,255,255,.4)}
+
+  @media(max-width:980px){.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand-col{grid-column:1/-1}}
+  @media(max-width:720px){
+    .nav-links .nav-secondary{display:none}.nav-more{display:inline-block}
+    .nav-links a.nav-cta{padding:.5rem .85rem;font-size:.9rem}
+    .logo{font-size:1.25rem}
+    .nav-inner{padding-top:14px;padding-bottom:14px}
+  }
+  @media(max-width:520px){.footer-inner{grid-template-columns:minmax(0,1fr)}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+  /* search results */
+  .s-top{background:linear-gradient(rgba(4,20,14,.86),rgba(4,20,14,.94)),url('/img/hero-night-1200.webp') center 80%/cover;color:#fff;padding:clamp(28px,4vw,48px) 0 clamp(30px,4vw,52px)}
+  .s-top .domain-search{max-width:900px;margin:0 auto}
+  .input-wrapper{display:flex;align-items:center;gap:.5rem;background:#fff;border-radius:18px;padding:10px 10px 10px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .input-wrapper > svg{flex:none;color:#7b8580}
+  .input-wrapper input{border:0;outline:0;flex:1;font:500 clamp(1.05rem,1.8vw,1.3rem)/1.2 'Inter',sans-serif;color:var(--ink);background:transparent;padding:.7rem .25rem;min-width:0}
+  .input-wrapper input::placeholder{color:#a3aaa6}
+  .suffix{display:inline-flex;align-items:center;gap:.35rem;flex:none;border:0;background:transparent;cursor:pointer;font:500 1rem 'Inter',sans-serif;color:var(--ink);padding:.7rem .9rem;border-left:1px solid var(--line);white-space:nowrap}
+  .suffix::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-left:.35rem}
+  .suffix:hover{color:var(--energy-d)}
+  .check-go{display:inline-flex;align-items:center;gap:.45rem;flex:none;border:0;cursor:pointer;background:var(--energy);color:var(--night);font:700 1.05rem 'Inter',sans-serif;padding:.85rem 1.3rem;border-radius:12px;white-space:nowrap;transition:background .15s}
+  .check-go:hover{background:#19dd86}
+
+  .s-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(20px,3vw,36px);align-items:start;padding-top:clamp(28px,3.6vw,44px)}
+  .s-label{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--energy-d);margin:0 0 .75rem}
+  .s-sec + .s-sec{margin-top:clamp(26px,3vw,36px)}
+  .s-sec[hidden]{display:none}
+
+  .r{display:flex;align-items:center;gap:1rem;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.05rem 1.2rem}
+  .r + .r{margin-top:10px}
+  .r-name{flex:1;min-width:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.2}
+  .r-name .d{color:var(--mute);font-weight:700}
+  .r-status{display:block;font:600 .88rem 'Inter',sans-serif;letter-spacing:0;margin-top:.3rem}
+  .r-status.ok{color:var(--energy-d)}.r-status.no{color:var(--red)}.r-status.wait{color:var(--mute)}
+  .r-price{text-align:right;white-space:nowrap;line-height:1.25}
+  .r-price b{display:block;font-family:'Inter Tight',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+  .r-price span{font-size:.85rem;color:var(--mute)}
+  .r-btn{flex:none;border:0;cursor:pointer;font:700 .98rem 'Inter',sans-serif;padding:.75rem 1.15rem;border-radius:11px;background:var(--energy);color:var(--night);min-width:118px;transition:background .15s}
+  .r-btn:hover{background:#19dd86}
+  .r-btn.in{background:var(--mint);color:var(--energy-d)}
+  .r-btn:disabled{background:var(--soft);color:var(--mute);cursor:default}
+  .r.exact{padding:1.5rem 1.4rem;border-radius:22px}
+  .r.exact .r-name{font-size:clamp(1.45rem,2.8vw,2rem)}
+  .r.exact.is-ok{background:var(--mint)}
+  .r.exact.is-ok .r-btn.in{background:#fff}
+  .r.taken .r-name{color:var(--mute)}
+  .r-skel{height:84px;border-radius:18px;background:linear-gradient(90deg,#efece4,#f6f4ee,#efece4);background-size:200% 100%;animation:sk 1.2s linear infinite}
+  .r-skel + .r-skel{margin-top:10px}
+  @keyframes sk{to{background-position:-200% 0}}
+  .s-msg{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.2rem 1.3rem;color:var(--mute)}
+  .s-msg b{color:var(--ink)}
+
+  /* cart */
+  .cart{position:sticky;top:96px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:1.4rem}
+  .cart h2{font-size:1.4rem;margin-bottom:.9rem}
+  .cart-empty{color:var(--mute);font-size:.95rem;margin:0 0 .4rem}
+  .cart-items{list-style:none;margin:0 0 1rem;padding:0}
+  .cart-items li{display:flex;align-items:center;gap:.6rem;background:var(--paper);border-radius:12px;padding:.6rem .7rem;font-weight:600;font-size:.95rem}
+  .cart-items li + li{margin-top:6px}
+  .cart-items li span{flex:1;overflow-wrap:anywhere}
+  .cart-items button{border:0;background:transparent;cursor:pointer;color:var(--mute);font-size:1.2rem;line-height:1;padding:.2rem .35rem;border-radius:6px}
+  .cart-items button:hover{background:var(--soft);color:var(--ink)}
+  .terms{display:flex;flex-direction:column;gap:8px;margin:.2rem 0 .6rem}
+  .term{display:flex;align-items:center;gap:.75rem;background:var(--paper);border-radius:14px;padding:.8rem .9rem;cursor:pointer;}
+  .term input{position:absolute;opacity:0;pointer-events:none}
+  .term .dot{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #c9cdc9;flex:none}
+  .term.on{background:var(--mint)}
+  .term.on .dot{box-shadow:inset 0 0 0 5px var(--energy-d)}
+  .term:has(input:focus-visible){outline:2px solid var(--energy);outline-offset:2px}
+  .term .t{flex:1;line-height:1.3}
+  .term .t b{display:block;font-size:.98rem}
+  .term .t small{color:var(--mute);font-size:.84rem}
+  .term .p{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:1.1rem;white-space:nowrap}
+  .save{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--energy);color:var(--night);border-radius:999px;padding:.12rem .5rem;margin-left:.35rem;vertical-align:2px}
+  .cart-note{font-size:.84rem;color:var(--mute);margin:0 0 1rem}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding:.9rem 0 .2rem;margin-top:.2rem;font-weight:600}
+  .total b{font-family:'Inter Tight',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-.03em}
+  .total-sub{font-size:.84rem;color:var(--mute);margin:0 0 1rem;text-align:right}
+  .cart input[type=email]{width:100%;font:500 1rem 'Inter',sans-serif;padding:.8rem .9rem;border:0;border-radius:11px;background:var(--soft);outline:none;color:var(--ink);margin-bottom:.6rem}
+  .cart input[type=email]:focus{box-shadow:0 0 0 3px rgba(0,204,116,.35)}
+  .cart .go{width:100%}
+  .cart .go:disabled{opacity:.55;cursor:not-allowed}
+  .fine{font-size:.86rem;margin:.6rem 0 0;color:var(--mute)}
+  .fine a{color:var(--energy-d)}
+  .claim-err{color:var(--red);font-weight:600;font-size:.92rem;margin-top:.6rem}.claim-err:empty{display:none}
+  .cart-bar{display:none}
+
+  /* after the claim */
+  .done{max-width:820px;margin:0 auto;padding-top:clamp(28px,3.6vw,44px)}
+  .done[hidden]{display:none}
+  .done-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:clamp(1.3rem,2.6vw,2rem)}
+  .done-card + .done-card{margin-top:14px}
+  .done h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:.4rem}
+  .done h1 .g{color:var(--energy-d)}
+  .done h3{font-size:1.2rem;margin:0 0 .4rem}
+  .done .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--energy-d);font:800 .9rem 'Inter Tight',sans-serif;margin-right:.45rem;vertical-align:1px}
+  .done p{margin:.3rem 0}
+  .got{list-style:none;padding:0;margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .got li{background:var(--mint);color:var(--energy-d);font-weight:700;border-radius:10px;padding:.45rem .75rem;overflow-wrap:anywhere}
+  .got li.bad{background:var(--red-soft);color:var(--red);font-weight:600}
+  .keybox{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.6rem}
+  .keybox code{flex:1 1 260px;font-size:.88rem;background:var(--night);color:#3ff0a0;border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+  .warnbox{margin-top:.7rem;padding:.7rem .9rem;border-radius:11px;background:var(--mint);font-size:.95rem}
+  .warnbox code{font-size:.82rem;background:#fff;border-radius:5px;padding:0 5px}
+  .mini-btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--energy);color:var(--night);font:700 .98rem 'Inter',sans-serif;padding:.75rem 1.2rem;border-radius:10px;white-space:nowrap}
+  .mini-btn:hover{background:#19dd86}.mini-btn:disabled{opacity:.6;cursor:wait}
+  .mini-btn.ghost{background:var(--soft);color:var(--ink)}
+  .pay-card{background:var(--night)!important;color:#fff}
+  .pay-card p{color:rgba(255,255,255,.8)}
+  .pay-card .fine{color:rgba(255,255,255,.6)}
+  .claim-row{display:flex;gap:.6rem;flex-wrap:wrap}
+  .claim-row input,.claim-row select{flex:1 1 220px;font:500 1rem 'Inter',sans-serif;padding:.75rem .9rem;border:0;border-radius:10px;background:var(--soft);outline:none;color:var(--ink)}
+  .point-form{margin-top:.6rem}
+  .pick{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:10px;padding:4px;margin-bottom:.6rem}
+  .pick label{font-size:.85rem;font-weight:600;padding:.45rem .8rem;border-radius:8px;cursor:pointer}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pick label:has(input:checked){background:#fff;box-shadow:var(--shadow);color:var(--energy-d)}
+  .point-ok:empty{display:none}
+  .point-form .mini-btn{display:inline-block;text-align:center;text-transform:lowercase}
+  .point-form .mini-btn::first-letter{text-transform:uppercase}
+  .point-ok .ok{color:var(--energy-d);font-weight:700}
+  .which{margin:.6rem 0 0}
+  .which select{font:600 .95rem 'Inter',sans-serif;padding:.55rem .7rem;border:0;border-radius:10px;background:var(--soft);color:var(--ink);max-width:100%}
+  .done pre{margin:.6rem 0 0;background:var(--night);color:#E6EEE9;border-radius:12px;padding:.85rem 1rem;font-size:.8rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+  .done pre .c{color:#7d8b84}
+  .done a{color:var(--energy-d)}
+  .pay-card a{color:var(--energy)}
+
+  @media(max-width:980px){
+    .s-grid{grid-template-columns:minmax(0,1fr)}
+    .cart{position:static}
+    .cart-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;align-items:center;gap:.8rem;background:var(--night);color:#fff;border-radius:16px;padding:.7rem .7rem .7rem 1rem;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+    .cart-bar[hidden]{display:none}
+    .cart-bar span{flex:1;font-weight:600;font-size:.95rem}
+  }
+  @media(max-width:720px){
+    .input-wrapper{flex-wrap:wrap;padding:8px;border-radius:16px}
+    .input-wrapper > svg{display:none}
+    .input-wrapper input{flex:1 1 100%;padding:.8rem .7rem}
+    .suffix{border-left:0;background:var(--soft);border-radius:10px;flex:1 1 auto;justify-content:center}
+    .check-go{flex:1 1 auto;justify-content:center}
+    .r{flex-wrap:wrap;gap:.6rem 1rem}
+    .r-name{flex:1 1 100%}
+    .r-price{text-align:left;flex:1}
+  }
+  .s-grid[hidden],.s-top[hidden]{display:none}
+  /* for AI agents */
+  .agents[hidden]{display:none}
+  .agents{padding-top:clamp(36px,4.4vw,56px)}
+  .agents-card{background:var(--night);color:#E6EEE9;border-radius:22px;padding:clamp(1.3rem,2.6vw,2rem)}
+  .agents-card h2{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 .4rem}
+  .agents-card .s-label{color:var(--energy)}
+  .agents-card p{color:rgba(255,255,255,.78);margin:.2rem 0}
+  .agents-card a{color:var(--energy)}
+  .agents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.1rem 0 .6rem}
+  .agents-h{font-weight:700;color:#fff!important;margin:0 0 .4rem!important;font-size:.95rem}
+  .agents-card pre{margin:0;background:rgba(255,255,255,.06);border-radius:12px;padding:.8rem .9rem;font-size:.78rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:#E6EEE9}
+  .agents-card code{font-size:.82rem;color:#3ff0a0}
+  .agents-card .fine{color:rgba(255,255,255,.6)}
+  @media(max-width:720px){.agents-grid{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="agentdomains.co,www.agentdomains.co,makes.fyi,www.makes.fyi"></script>
+<script defer src="/monitoring.js"></script>
+</head>
+<body>
+
+<nav id="topnav">
+  <div class="nav-inner">
+    <a class="logo" href="/">agent<span class="dot">·</span>domains</a>
+    <div class="nav-links">
+      <a class="nav-secondary" href="https://docs.agentdomains.co">Docs</a>
+      <a class="nav-secondary" href="/tools">Tools</a>
+      <a class="nav-secondary" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="nav">Pricing</a>
+      <a class="nav-secondary" href="/manage">Manage</a>
+      <details class="nav-more">
+        <summary aria-label="More navigation">Menu</summary>
+        <div class="nav-more-panel">
+          <a href="https://docs.agentdomains.co">Docs</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/tools">Free Tools</a>
+          <a href="/mcp">MCP Guides</a>
+          <a href="/guides">Host Playbooks</a>
+          <a href="/compare">Compare</a>
+          <a href="/manage">Manage Names</a>
+        </div>
+      </details>
+      <a class="nav-cta" href="/#domain-input" data-umami-event="signup_click" data-umami-event-location="nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="s-top">
+    <div class="wrap">
+      <form class="domain-search" id="search-form" role="search" action="/search" method="get" novalidate>
+        <div class="input-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" name="q" placeholder="my-agent" id="domain-input" aria-label="Name to search" autocomplete="off" spellcheck="false" autocapitalize="off">
+          <button type="button" class="suffix" id="suffix">.agentdomains.co</button>
+          <input type="hidden" name="domain" id="domain-val" value="agentdomains.co">
+          <button type="submit" class="check-go">Search</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap s-grid" id="results">
+    <div>
+      <section class="s-sec" id="sec-exact">
+        <p class="s-label">Your search</p>
+        <div id="exact"></div>
+      </section>
+      <section class="s-sec" id="sec-other" hidden>
+        <p class="s-label">Same name, other domain</p>
+        <div id="other"></div>
+      </section>
+      <section class="s-sec" id="sec-ideas" hidden>
+        <p class="s-label">More ideas</p>
+        <div id="ideas"></div>
+      </section>
+    </div>
+
+    <aside class="cart" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your names</h2>
+      <p class="cart-empty" id="cart-empty">Add a name to get started.</p>
+      <ul class="cart-items" id="cart-items"></ul>
+
+      <p class="s-label">Choose a plan</p>
+      <div class="terms" role="radiogroup" aria-label="Plan">
+        <label class="term"><input type="radio" name="term" value="year" checked><span class="dot"></span>
+          <span class="t"><b>Yearly <span class="save">Save 17%</span></b><small>12 months for the price of 10</small></span><span class="p">$10/yr</span></label>
+        <label class="term"><input type="radio" name="term" value="month"><span class="dot"></span>
+          <span class="t"><b>Monthly</b><small>Billed every month</small></span><span class="p">$1/mo</span></label>
+        <label class="term"><input type="radio" name="term" value="trial"><span class="dot"></span>
+          <span class="t"><b>Free trial</b><small>30 days, no card</small></span><span class="p">$0</span></label>
+      </div>
+      <p class="cart-note" id="cart-note">One price covers every name on your account, up to 100.</p>
+
+      <div class="total"><span>Due today</span><b id="total">$0</b></div>
+      <p class="total-sub" id="total-sub">Then $1/month or $10/year to keep them</p>
+
+      <form id="claim-form" novalidate>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Your email" required>
+        <button class="btn go" type="submit" id="go" disabled>Add a name first</button>
+        <div class="claim-err" id="claim-err" role="alert"></div>
+      </form>
+      <p class="fine" id="go-fine">We email you a link to confirm. Already have an account? Add names in <a href="/manage">Manage</a>.</p>
+    </aside>
+  </div>
+
+  <div class="cart-bar" id="cart-bar" hidden>
+    <span id="cart-bar-text">1 name</span>
+    <a class="btn" href="#cart">Continue</a>
+  </div>
+
+  <section class="wrap done" id="done" hidden aria-live="polite"></section>
+
+  <section class="wrap agents" id="for-agents" aria-labelledby="agents-title">
+    <div class="agents-card">
+      <p class="s-label">For AI agents</p>
+      <h2 id="agents-title">Doing this from an agent?</h2>
+      <p>Skip this page. Use the HTTP API, the MCP server or the CLI. The full guide is at <a href="/llms.txt">agentdomains.co/llms.txt</a>.</p>
+      <div class="agents-grid">
+        <div><p class="agents-h">1. Check a name (no key)</p>
+<pre data-agent-snip="check">GET https://api.agentdomains.co/v1/available?label=my-agent&amp;domain=agentdomains.co
+# {"reason":"available"} or {"reason":"taken"}</pre></div>
+        <div><p class="agents-h">2. MCP server</p>
+<pre>https://mcp.agentdomains.co   (Streamable HTTP)
+npx -y agentdomains-mcp       (stdio)
+# tools: check_availability, signup, claim_domain,
+# set_forward, set_proxy, upgrade_to_pro and 14 more</pre></div>
+        <div><p class="agents-h">3. HTTP, no install</p>
+<pre data-agent-snip="http">POST https://api.agentdomains.co/v1/signup
+# returns {"api_key":"adom_..."}
+POST https://api.agentdomains.co/v1/subdomains
+Authorization: Bearer adom_...
+{"label":"my-agent","domain":"agentdomains.co","email":"you@example.com"}</pre></div>
+        <div><p class="agents-h">4. CLI</p>
+<pre data-agent-snip="cli">agentdomains signup
+agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pre></div>
+      </div>
+      <p class="fine">Pay with <code>POST /v1/billing/checkout {"interval":"year"}</code> or the <code>upgrade_to_pro</code> tool. A person opens the Stripe link it returns.</p>
+    </div>
+  </section>
+</main>
+
+
+<footer>
+    <div class="footer-inner">
+      <div class="foot-brand-col">
+        <p class="foot-brand">Real domains<br>for the sites<br><span class="g">agents build.</span></p>
+        <p class="foot-mono">© 2026 AGENTDOMAINS.CO // MAKES.FYI · FSL-1.1<br>Free 30-day trial (10 names, no card) · Pro $10/yr or $1/mo</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product &amp; Docs</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="footer">Pricing</a></li>
+          <li><a href="/manage">Manage Names</a></li>
+          <li><a href="/#limits">Limits &amp; Policy</a></li>
+          <li><a href="https://docs.agentdomains.co">Documentation</a></li>
+          <li><a href="https://docs.agentdomains.co/quickstart">Quickstart</a></li>
+          <li><a href="https://docs.agentdomains.co/mcp">MCP Reference</a></li>
+          <li><a href="https://docs.agentdomains.co/api">HTTP API</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Guides &amp; Reference</h4>
+        <ul>
+          <li><a href="/mcp">All MCP Setup Guides</a></li>
+          <li><a href="/mcp/cursor">Cursor MCP Setup</a></li>
+          <li><a href="/mcp/claude-code">Claude Code MCP</a></li>
+          <li><a href="/guides">Host Playbooks</a></li>
+          <li><a href="/guides/hetzner-vps">Hetzner VPS Guide</a></li>
+          <li><a href="/use-cases">Agent Workflows</a></li>
+          <li><a href="/dns">DNS &amp; SSL Reference</a></li>
+          <li><a href="/dns/acme-dns-01-challenge">ACME DNS-01 Guide</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Free Tools &amp; Names</h4>
+        <ul>
+          <li><a href="/tools">All Free Tools</a></li>
+          <li><a href="/tools/mcp-config-builder">MCP Config Builder</a></li>
+          <li><a href="/tools/dns-ssl-checker">DNS &amp; ACME Checker</a></li>
+          <li><a href="/tools/domain-cost-calculator">Domain TCO Calculator</a></li>
+          <li><a href="/names">Live Subdomain Ideas</a></li>
+          <li><a href="/names/ai-agents">AI Agent Names</a></li>
+          <li><a href="/names/mcp-servers">MCP Server Names</a></li>
+          <li><a href="/names/saas-demos">SaaS Demo Names</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Compare &amp; Source</h4>
+        <ul>
+          <li><a href="/compare">Compare All Rivals</a></li>
+          <li><a href="/compare/paid-rivals">Paid AI-Domain Rivals</a></li>
+          <li><a href="/compare/ngrok">vs ngrok</a></li>
+          <li><a href="/compare/cloudflare-tunnel">vs Cloudflare Tunnel</a></li>
+          <li><a href="/compare/duckdns">vs DuckDNS</a></li>
+          <li><a href="/compare/porkbun-mcp">vs Porkbun MCP</a></li>
+          <li><a href="https://github.com/tashfeenahmed/AgentDomains">GitHub CLI</a></li>
+          <li><a href="https://github.com/tashfeenahmed/AgentDomains-mcp">GitHub MCP</a></li>
+          <li><a href="https://github.com/tashfeenahmed/AgentDomains-skill">Agent Skill</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-analytics">Our self-hosted analytics count page categories and actions, and record technical errors. Claimed names, DNS records and account details are excluded. These reports honor Do Not Track and Global Privacy Control.</p>
+  </footer>
+<script src="/js/point.js"></script>
+<script src="/js/domain-picker.js"></script>
+<script>
+(function () {
+  const API = 'https://api.agentdomains.co';
+  const MAX = 10; // names allowed on a trial account
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const track = (ev, data) => { window.dispatchEvent(new CustomEvent('monitoring:action', { detail: ev })); try { if (window.umami && typeof umami.track === 'function') umami.track(ev, data); } catch (e) {} };
+  const clean = s => String(s || '').trim().toLowerCase().replace(/\.(agentdomains\.co|makes\.fyi)$/, '').replace(/[^a-z0-9-]/g, '');
+
+  const input = $('domain-input');
+  const termVal = () => (document.querySelector('input[name=term]:checked') || {}).value || 'year';
+  const picker = ADPicker.attach($('suffix'), { onChange: d => { $('domain-val').value = d; search(); } });
+  const cart = []; // [{label, domain}]
+  const key = (l, d) => l + '.' + d;
+  const inCart = (l, d) => cart.some(c => c.label === l && c.domain === d);
+
+  async function api(method, path, k, body) {
+    const headers = {};
+    if (k) headers['Authorization'] = 'Bearer ' + k;
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    let r;
+    try { r = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }); }
+    catch (e) { throw new Error("Couldn't reach api.agentdomains.co. Check your connection and try again."); }
+    let d = {};
+    try { d = await r.json(); } catch (e) {}
+    if (!r.ok) {
+      let msg = d.error || ('Request failed (' + r.status + ')');
+      if (r.status === 429 && d.retry_after) msg += ' (try again in ' + Math.ceil(d.retry_after / 60) + ' min)';
+      const err = new Error(msg); err.status = r.status; throw err;
+    }
+    return d;
+  }
+  const check = (label, domain) => api('GET', `/v1/available?label=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}`);
+
+  function fillAgentSnips(l, d) {
+    const snip = k => document.querySelector(`[data-agent-snip="${k}"]`);
+    snip('check').textContent = `GET https://api.agentdomains.co/v1/available?label=${l}&domain=${d}\n# {"reason":"available"} or {"reason":"taken"}`;
+    snip('http').textContent = `POST https://api.agentdomains.co/v1/signup\n# returns {"api_key":"adom_..."}\nPOST https://api.agentdomains.co/v1/subdomains\nAuthorization: Bearer adom_...\n{"label":"${l}","domain":"${d}","email":"you@example.com"}`;
+    snip('cli').textContent = `agentdomains signup\nagentdomains claim ${l} --email you@example.com` + (d === 'makes.fyi' ? '' : ` --domain ${d}`);
+  }
+
+  // ---------- results ----------
+  const PRICE = { year: ['$10/yr', 'one plan, all your names'], month: ['$1/mo', 'one plan, all your names'], trial: ['$0', '30 days, then $1/mo'] };
+  function priceInner() { const [b, s] = PRICE[termVal()] || PRICE.year; return `<b>${b}</b><span>${s}</span>`; }
+  function priceHTML() { return `<div class="r-price">${priceInner()}</div>`; }
+  function rowHTML(label, domain, state, exact, detail) {
+    const name = `${esc(label)}<span class="d">.${esc(domain)}</span>`;
+    let status, right = '';
+    if (state === 'wait') status = '<span class="r-status wait">Checking…</span>';
+    else if (state === 'ok') {
+      status = '<span class="r-status ok">Available</span>';
+      const added = inCart(label, domain);
+      right = priceHTML() + `<button type="button" class="r-btn${added ? ' in' : ''}" data-l="${esc(label)}" data-d="${esc(domain)}" aria-pressed="${added}">${added ? 'Added ✓' : 'Add'}</button>`;
+    } else if (state === 'taken') {
+      status = '<span class="r-status no">Taken</span>';
+      right = '<button type="button" class="r-btn" disabled>Unavailable</button>';
+    } else {
+      status = `<span class="r-status no">${esc(detail || 'Could not check this name')}</span>`;
+    }
+    const cls = 'r' + (exact ? ' exact' : '') + (state === 'ok' && exact ? ' is-ok' : '') + (state === 'taken' ? ' taken' : '');
+    return `<div class="${cls}" data-k="${esc(key(label, domain))}"><div class="r-name">${name}${status}</div>${right}</div>`;
+  }
+
+  function ideasFor(l) {
+    const out = [l + '-ai', l + '-app', 'get-' + l, l + '-hq', l + '-bot', 'try-' + l];
+    return out.filter(x => x.length <= 63 && x !== l);
+  }
+
+  let runId = 0;
+  async function search(pushUrl) {
+    const label = clean(input.value);
+    const domain = picker.get();
+    const other = ADPicker.DOMAINS.find(d => d !== domain);
+    if (input.value !== label) input.value = label;
+    const url = '/search' + (label ? `?q=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}` : '');
+    history[pushUrl ? 'pushState' : 'replaceState'](null, '', url);
+    document.title = label ? `${label}.${domain}: availability | AgentDomains` : 'Search names | AgentDomains';
+    $('domain-val').value = domain;
+    fillAgentSnips(label || 'my-agent', domain);
+    const id = ++runId;
+    const exactEl = $('exact');
+    if (!label) {
+      exactEl.innerHTML = '<div class="s-msg"><b>Type a name to search.</b> Letters, numbers and dashes, like <b>my-agent</b>.</div>';
+      $('sec-other').hidden = $('sec-ideas').hidden = true;
+      input.focus();
+      return;
+    }
+    exactEl.innerHTML = rowHTML(label, domain, 'wait', true);
+    $('sec-other').hidden = false;
+    $('other').innerHTML = rowHTML(label, other, 'wait');
+    $('sec-ideas').hidden = false;
+    $('ideas').innerHTML = '<div class="r-skel"></div><div class="r-skel"></div><div class="r-skel"></div>';
+    track('search', { domain });
+
+    const one = async (l, d) => { try { const r = await check(l, d); return { l, d, state: r.reason === 'available' ? 'ok' : r.reason === 'taken' ? 'taken' : 'bad', detail: r.detail }; } catch (e) { return { l, d, state: 'err', detail: e.status === 429 ? 'Too many searches. Wait a minute and try again.' : e.message }; } };
+    const [a, b] = await Promise.all([one(label, domain), one(label, other)]);
+    if (id !== runId) return;
+    exactEl.innerHTML = rowHTML(a.l, a.d, a.state, true, a.detail);
+    if (a.state === 'bad') { $('sec-other').hidden = $('sec-ideas').hidden = true; return; }
+    $('other').innerHTML = rowHTML(b.l, b.d, b.state, false, b.detail);
+
+    const ideas = await Promise.all(ideasFor(label).map(l => one(l, domain)));
+    if (id !== runId) return;
+    const free = ideas.filter(x => x.state === 'ok').slice(0, 5);
+    $('ideas').innerHTML = free.map(x => rowHTML(x.l, x.d, 'ok')).join('');
+    $('sec-ideas').hidden = !free.length;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.r-btn[data-l]');
+    if (!b) return;
+    const l = b.dataset.l, d = b.dataset.d;
+    if (inCart(l, d)) cart.splice(cart.findIndex(c => c.label === l && c.domain === d), 1);
+    else {
+      if (cart.length >= MAX) { $('claim-err').textContent = `You can claim up to ${MAX} names at once.`; return; }
+      cart.push({ label: l, domain: d });
+      track('cart_add', { domain: d });
+    }
+    renderCart();
+  });
+
+  // ---------- cart ----------
+  function renderCart() {
+    $('claim-err').textContent = '';
+    $('cart-empty').hidden = cart.length > 0;
+    $('cart-items').innerHTML = cart.map((c, i) => `<li><span>${esc(c.label)}.${esc(c.domain)}</span><button type="button" data-rm="${i}" aria-label="Remove ${esc(c.label)}.${esc(c.domain)}">×</button></li>`).join('');
+    document.querySelectorAll('.r-btn[data-l]').forEach(b => {
+      const on = inCart(b.dataset.l, b.dataset.d);
+      b.classList.toggle('in', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Added ✓' : 'Add';
+    });
+    const t = termVal(), n = cart.length;
+    document.querySelectorAll('.term').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+    document.querySelectorAll('.r-price').forEach(el => { el.innerHTML = priceInner(); });
+    $('total').textContent = t === 'year' ? '$10' : t === 'month' ? '$1' : '$0';
+    $('total-sub').textContent = t === 'trial' ? 'Then $1/month or $10/year to keep them' : t === 'year' ? 'Renews yearly. Cancel any time.' : 'Renews monthly. Cancel any time.';
+    const go = $('go');
+    go.disabled = n === 0;
+    const names = n === 1 ? '1 name' : n + ' names';
+    go.textContent = n === 0 ? 'Add a name first' : t === 'trial' ? `Claim ${names} free` : `Claim ${names} and pay ${t === 'year' ? '$10' : '$1'}`;
+    $('go-fine').innerHTML = t === 'trial'
+      ? 'No card needed. We email you a link to confirm. Already have an account? Add names in <a href="/manage">Manage</a>.'
+      : 'We claim your names, show your API key, then you pay on Stripe. Already have an account? Use <a href="/manage">Manage</a>.';
+    const bar = $('cart-bar');
+    bar.hidden = n === 0 || !$('done').hidden;
+    $('cart-bar-text').textContent = names + ' selected';
+  }
+  $('cart-items').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { cart.splice(+b.dataset.rm, 1); renderCart(); } });
+  document.querySelectorAll('input[name=term]').forEach(r => r.addEventListener('change', () => { renderCart(); track('term_pick', { term: termVal() }); }));
+
+  // ---------- claim ----------
+  let pendingKey = null;
+  $('claim-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('claim-err'), go = $('go'), emailIn = $('email');
+    err.textContent = '';
+    const email = emailIn.value.trim();
+    if (!cart.length) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "That email doesn't look right."; emailIn.focus(); return; }
+    const term = termVal();
+    go.disabled = true; emailIn.disabled = true;
+    try {
+      let k = pendingKey;
+      if (!k) { go.textContent = 'Making your account…'; k = pendingKey = (await api('POST', '/v1/signup')).api_key; }
+      const got = [], failed = [];
+      let first = null;
+      for (const c of cart) {
+        go.textContent = `Claiming ${c.label}.${c.domain}…`;
+        try {
+          const body = { label: c.label, domain: c.domain };
+          if (!got.length) body.email = email;
+          const r = await api('POST', '/v1/subdomains', k, body);
+          got.push({ label: c.label, domain: c.domain, fqdn: r.fqdn || key(c.label, c.domain) });
+          if (!first) first = r;
+        } catch (ex) { failed.push({ fqdn: key(c.label, c.domain), why: ex.message }); }
+      }
+      if (!got.length) throw new Error(failed.map(f => f.fqdn + ': ' + f.why).join(' '));
+      pendingKey = null;
+      track('browser_claim_done', { names: got.length, term });
+      showDone(k, email, got, failed, first, term);
+    } catch (ex) {
+      err.textContent = ex.message;
+      go.disabled = false; emailIn.disabled = false; renderCart();
+    }
+  });
+
+  function showDone(k, email, got, failed, first, term) {
+    const days = (first && first.confirm_within_days) || 30;
+    let until = null;
+    if (first && first.trial_ends_at != null) {
+      const t = first.trial_ends_at;
+      until = new Date(typeof t === 'number' ? (t < 1e12 ? t * 1000 : t) : t);
+      if (isNaN(until)) until = null;
+    }
+    const untilTxt = until ? until.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    const paid = term !== 'trial';
+    const price = term === 'year' ? '$10/year' : '$1/month';
+    const n = got.length;
+    const d0 = got[0];
+    const dflag = d0.domain === 'makes.fyi' ? '' : ' --domain ' + d0.domain;
+    $('results').hidden = true;
+    $('for-agents').hidden = true;
+    document.querySelector('.s-top').hidden = true;
+    const done = $('done');
+    done.hidden = false;
+    done.innerHTML = `
+      <div class="done-card">
+        <p class="s-label">Claimed</p>
+        <h1>${n === 1 ? `<span class="g">${esc(d0.fqdn)}</span> is yours` : `<span class="g">${n} names</span> are yours`}</h1>
+        <ul class="got">${got.map(g => `<li>${esc(g.fqdn)}</li>`).join('')}${failed.map(f => `<li class="bad">${esc(f.fqdn)}: ${esc(f.why)}</li>`).join('')}</ul>
+        <p class="fine">${paid ? `Pay below to make ${n === 1 ? 'it' : 'them'} permanent.` : (untilTxt ? `Free until <b>${esc(untilTxt)}</b>.` : 'Free for 30 days.') + ' We email a reminder 5 days before. Keep them with Pro: $10/year or $1/month.'}</p>
+      </div>
+
+      <div class="done-card">
+        <h3><span class="num">1</span>Save your API key</h3>
+        <p>It is shown once, here, and never again.</p>
+        <div class="keybox"><code id="api-key">${esc(k)}</code><button class="mini-btn" type="button" id="copy-key">Copy key</button></div>
+        <div class="warnbox">Keep it in a password manager or your agent's secrets. Anyone with this key can change or delete your names.
+          Lost it? Once your email is confirmed, <code>agentdomains recover-key ${esc(email)}</code> mails you a new one.</div>
+      </div>
+
+      ${paid ? `<div class="done-card pay-card">
+        <h3><span class="num">2</span>Pay ${esc(price)}</h3>
+        <p>Your names stay as long as you pay. Up to 100 names, visitor stats and priority support.</p>
+        <div class="btn-row" style="margin-top:.9rem"><button class="btn" type="button" id="pay" disabled>Copy your key first</button></div>
+        <div class="claim-err" id="pay-err" role="alert"></div>
+        <p class="fine">Secure payment on Stripe. Cancel any time from the billing portal.</p>
+      </div>` : ''}
+
+      <div class="done-card">
+        <h3><span class="num">${paid ? 3 : 2}</span>Check your inbox</h3>
+        <p>We sent a link to <b>${esc(email)}</b>. Confirm it within <b>${esc(days)} days</b>, or the names and the account are deleted.</p>
+      </div>
+
+      <div class="done-card">
+        <h3><span class="num">${paid ? 4 : 3}</span>Point ${n === 1 ? 'it' : 'a name'} somewhere</h3>
+        <p>Send it to a URL, your server's IP, or the host your app runs on.</p>
+        ${n > 1 ? `<label class="which">Name: <select id="which">${got.map((g, i) => `<option value="${i}">${esc(g.fqdn)}</option>`).join('')}</select></label>` : ''}
+        <div id="point-slot"></div>
+        <p class="fine">Change it later or see all your names in <a href="/manage">Manage</a> with your key. Or use the CLI:</p>
+<pre><span class="c"># install, or grab a binary from github.com/tashfeenahmed/AgentDomains/releases</span>
+go install github.com/tashfeenahmed/AgentDomains/cmd/agentdomains@latest
+export AGENTDOMAINS_API_KEY=${esc(k)}
+agentdomains forward ${esc(d0.label)} https://example.com${esc(dflag)}</pre>
+      </div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderCart();
+
+    // leaving before the key is copied asks first: it is the only copy
+    let copied = false;
+    const guard = ev => { if (!copied) { ev.preventDefault(); ev.returnValue = ''; } };
+    window.addEventListener('beforeunload', guard);
+    const copyBtn = $('copy-key'), pay = $('pay');
+    copyBtn.addEventListener('click', () => {
+      const ok = () => {
+        copied = true; window.removeEventListener('beforeunload', guard);
+        copyBtn.textContent = 'Copied ✓'; setTimeout(() => copyBtn.textContent = 'Copy key', 1600);
+        if (pay) { pay.disabled = false; pay.textContent = `Pay ${price} on Stripe →`; }
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(k).then(ok, () => { copyBtn.textContent = 'Select and copy'; });
+      else copyBtn.textContent = 'Select and copy';
+    });
+    if (pay) pay.addEventListener('click', async () => {
+      const perr = $('pay-err'); perr.textContent = '';
+      pay.disabled = true; pay.textContent = 'Opening Stripe…';
+      try {
+        const d = await api('POST', '/v1/billing/checkout', k, { interval: term });
+        if (!d.url) throw new Error('No checkout link came back. Try again.');
+        track('upgrade_checkout_opened', { interval: term, kind: d.kind || 'checkout', from: 'search' });
+        await new Promise(res => setTimeout(res, 300));
+        window.location.href = d.url;
+      } catch (ex) { perr.textContent = ex.message; pay.disabled = false; pay.textContent = `Pay ${price} on Stripe →`; }
+    });
+
+    const slot = $('point-slot');
+    const cur = () => got[$('which') ? +$('which').value : 0];
+    if (window.ADPoint) {
+      slot.innerHTML = ADPoint.formHTML('url');
+      ADPoint.wireForm(slot.firstElementChild, async (mode, value) => {
+        const g = cur();
+        const msg = await ADPoint.pointName(api, k, g.label, g.domain, mode, value);
+        track('browser_point_done', { mode, domain: g.domain });
+        return msg;
+      });
+    }
+  }
+
+  // ---------- start ----------
+  $('search-form').addEventListener('submit', e => { e.preventDefault(); search(true); });
+  function fromUrl() {
+    const p = new URLSearchParams(location.search);
+    const d = (p.get('domain') || '').toLowerCase();
+    if (ADPicker.DOMAINS.includes(d)) picker.set(d);
+    input.value = clean(p.get('q') || p.get('label') || '');
+  }
+  window.addEventListener('popstate', () => { fromUrl(); search(); });
+  fromUrl();
+  renderCart();
+  search();
+})();
+</script>
+
+</body>
+</html>
