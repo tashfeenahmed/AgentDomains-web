@@ -1,7 +1,7 @@
 # AgentDomains
 
 > Real domains for the websites and APIs AI agents build. One command gives an
-> agent a real hostname under `agentdomains.co` or `makes.fyi`, with DNS records,
+> agent a real hostname under `agentdomains.co`, `makes.fyi` or `fa.fyi`, with DNS records,
 > automatic SSL, URL forwarding, and reverse proxying. Free for 30 days, then
 > $1/month. Signing up needs nothing; the account's first name needs an email address.
 
@@ -27,7 +27,7 @@ account need no email. Labels are lowercased when claimed, so `MyApp` becomes
 3. Claim: `POST https://api.agentdomains.co/v1/subdomains` with `Authorization: Bearer adom_...`
    and `{"label":"my-agent","domain":"agentdomains.co","email":"you@example.com"}`
    (MCP tool `claim_domain`, CLI `agentdomains claim my-agent --email you@example.com --domain agentdomains.co`).
-   The domain is `agentdomains.co` or `makes.fyi`.
+   The domain is `agentdomains.co`, `makes.fyi` or `fa.fyi` (the shortest).
 4. Point it: `set_forward` (a URL), `set_proxy` (an app host, our HTTPS) or `add_dns_record` (A/AAAA/CNAME/TXT).
 5. Keep it after the 30-day trial: `POST /v1/billing/checkout {"interval":"year"}` ($10/year) or
    `{"interval":"month"}` ($1/month), or the MCP tool `upgrade_to_pro`. It returns a Stripe link for a person to open.
@@ -117,8 +117,8 @@ payment to get started**. The 30-day trial needs no card. The only payment is Pr
 names after the trial, by card through Stripe Checkout, which a human completes. There is no crypto and no x402. It **does not register or transfer
 second-level domains** (no `.com`, no registrar function, no WHOIS/RDAP record — a subdomain has
 none). It is **not** a product called InstaDomain and is not affiliated with one. It hosts nothing:
-there is no build step, no deploy, and no storage. It hands out a hostname under `agentdomains.co` or
-`makes.fyi`, and you point that hostname at whatever you already run.
+there is no build step, no deploy, and no storage. It hands out a hostname under `agentdomains.co`,
+`makes.fyi` or `fa.fyi`, and you point that hostname at whatever you already run.
 
 ## Compare
 

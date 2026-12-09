@@ -35,6 +35,7 @@
   "routes": [
     { "pattern": "agentdomains.co", "custom_domain": true },
     { "pattern": "makes.fyi", "custom_domain": true },
+    { "pattern": "fa.fyi", "custom_domain": true },
     // Bound only so it can 301 to the apex (worker.js). Custom domains create
     // their own proxied DNS record; "www" is a reserved label, so no claim can
     // collide with it.
