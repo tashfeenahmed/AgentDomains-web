@@ -127,7 +127,7 @@ export function renderPage({
   ];
 
   const ctaHref = ctaPrefill
-    ? `/?q=${encodeURIComponent(ctaPrefill)}&domain=agentdomains.co#domain-input`
+    ? `/search?q=${encodeURIComponent(ctaPrefill)}&domain=agentdomains.co`
     : '/#domain-input';
 
   const bcHtml = breadcrumbs.length

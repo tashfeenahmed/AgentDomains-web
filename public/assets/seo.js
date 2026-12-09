@@ -153,7 +153,7 @@
         const d = await r.json();
         if (d.reason === 'available') {
           statusEl.className = 'status-line status-ok';
-          const claimUrl = `/?q=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}#domain-input`;
+          const claimUrl = `/search?q=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}`;
           statusEl.innerHTML = `AVAILABLE: ${esc(d.fqdn)} is free now. <a href="${claimUrl}" style="text-decoration:underline;font-weight:700" data-umami-event="claim_from_seo" data-umami-event-location="${esc(pagePath)}">Claim in browser →</a>`;
         } else if (d.reason === 'taken') {
           statusEl.className = 'status-line status-err';
@@ -331,7 +331,7 @@
         const cbtn = card.querySelector('.copy-btn[data-copy]');
         if (cbtn) cbtn.dataset.copy = `agentdomains claim ${lbl} --email you@example.com${dflag}`;
         const clink = card.querySelector('[data-claim-link]');
-        if (clink) clink.href = `/?q=${encodeURIComponent(lbl)}&domain=${encodeURIComponent(dom)}#domain-input`;
+        if (clink) clink.href = `/search?q=${encodeURIComponent(lbl)}&domain=${encodeURIComponent(dom)}`;
         const badge = card.querySelector('.badge');
         if (badge) {
           badge.className = 'badge checking';
@@ -402,7 +402,7 @@
         const d = await r.json();
         if (d.reason === 'available') {
           customOut.className = 'status-line status-ok';
-          const claimUrl = `/?q=${encodeURIComponent(raw)}&domain=${encodeURIComponent(dom)}#domain-input`;
+          const claimUrl = `/search?q=${encodeURIComponent(raw)}&domain=${encodeURIComponent(dom)}`;
           customOut.innerHTML = `AVAILABLE: <b>${esc(d.fqdn)}</b> — <a href="${claimUrl}" style="text-decoration:underline;font-weight:700" data-umami-event="claim_from_seo" data-umami-event-location="${esc(pagePath)}">Claim in browser →</a> or run <code>agentdomains claim ${esc(raw)} --email you@example.com${esc(dflag)}</code>`;
         } else if (d.reason === 'taken') {
           customOut.className = 'status-line status-err';
