@@ -22,6 +22,10 @@
 const API = "https://api.agentdomains.co";
 const RESOLVE_TTL = 60; // seconds to edge-cache a host's origin
 
+// Sentinel for "we could not ask the API" (network error / non-404 failure).
+// Distinct from null, which is a CONFIRMED 404 from the API. Never cached.
+const UNRESOLVED = Symbol("unresolved");
+
 // Headers that must not be forwarded verbatim between hops.
 const HOP_BY_HOP = new Set([
   "connection", "keep-alive", "proxy-authenticate", "proxy-authorization",
@@ -78,6 +82,9 @@ export default {
     const host = url.hostname.toLowerCase();
 
     const origin = await resolveOrigin(host, env, ctx);
+    if (origin === UNRESOLVED) {
+      return upstreamUnavailable(host);
+    }
     if (!origin) {
       return notFound(host);
     }
@@ -157,14 +164,14 @@ async function resolveOrigin(host, env, ctx) {
       { headers: { Accept: "application/json" } }
     );
   } catch {
-    return null; // transient: fail to 404 page rather than error
+    return UNRESOLVED;
   }
 
   if (resp.status === 404) {
     ctx.waitUntil(cache.put(cacheKey, miss()));
     return null;
   }
-  if (!resp.ok) return null;
+  if (!resp.ok) return UNRESOLVED;
 
   const body = await resp.json();
   const origin = body && body.origin ? String(body.origin).toLowerCase() : null;
@@ -195,9 +202,19 @@ function miss() {
   });
 }
 
-// rewriteHost rewrites an absolute URL's host from `from` to `to`, preserving
-// path/query/scheme. Returns null when the URL doesn't point at `from`.
+// rewriteHost rewrites an absolute or protocol-relative URL's host from `from`
+// to `to`, preserving path/query/scheme. Returns null when the URL doesn't point at `from`.
 function rewriteHost(loc, from, to) {
+  if (loc.startsWith("//")) {
+    try {
+      const u = new URL("https:" + loc);
+      if (u.hostname.toLowerCase() !== from.toLowerCase()) return null;
+      u.hostname = to;
+      return u.toString().replace(/^https:/, "");
+    } catch {
+      return null;
+    }
+  }
   try {
     const u = new URL(loc);
     if (u.hostname.toLowerCase() !== from.toLowerCase()) return null;
@@ -213,6 +230,16 @@ function notFound(host) {
     status: 404,
     headers: { "Content-Type": "text/html; charset=utf-8" },
   });
+}
+
+function upstreamUnavailable(host) {
+  return new Response(
+    page("Check unavailable", `We couldn't reach the proxy service to look up <code>${esc(host)}</code>. This is temporary — try again in a moment.`),
+    {
+      status: 502,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    }
+  );
 }
 
 function badGateway(host, origin, err) {
