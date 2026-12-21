@@ -66,3 +66,24 @@ test("a live forward still redirects 302 with the target", async () => {
   assert.equal(res.status, 302);
   assert.equal(res.headers.get("location"), "https://example.com/go");
 });
+
+test("malformed 200 JSON from API returns 502 instead of throwing and is not cached", async () => {
+  const cache = globalThis.caches.default;
+  cache.entries.clear();
+  const res = await call("https://badjson.makes.fyi/", async () => new Response("<html>oops</html>", { status: 200 }));
+  assert.equal(res.status, 502);
+  await new Promise((r) => setImmediate(r));
+  assert.equal(cache.entries.size, 0);
+});
+
+test("non-http(s) target scheme (e.g. javascript:) is rejected as 502 and never cloaked", async () => {
+  const cache = globalThis.caches.default;
+  cache.entries.clear();
+  const fwd = { target: "javascript:alert(1)", code: 302, preserve_path: false, cloak: true };
+  const res = await call("https://xss.makes.fyi/", async () => new Response(JSON.stringify(fwd), {
+    status: 200, headers: { "Content-Type": "application/json" },
+  }));
+  assert.equal(res.status, 502);
+  assert.doesNotMatch(await res.text(), /javascript:/i);
+  assert.equal(cache.entries.size, 0);
+});

@@ -21,7 +21,7 @@ const DOMAINS = ["makes.fyi", "fa.fyi", "agentdomains.co"];
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const host = url.hostname.toLowerCase();
+    const host = url.hostname.toLowerCase().replace(/\.+$/, "");
     const domain = DOMAINS.find(d => host.endsWith("." + d));
     if (!domain) return Response.redirect(SITE, 302);
     const left = host.slice(0, -(domain.length + 1));
@@ -52,22 +52,32 @@ async function lookup(label, domain, ctx) {
   const key = new Request(`${API}/v1/available?label=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}`);
   const cache = caches.default;
   let res = await cache.match(key);
-  if (!res) {
+  let data = null;
+  if (res) {
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+  }
+  if (!data || typeof data !== "object") {
     try {
       const r = await fetch(key, { headers: { "user-agent": "agentdns-parked" } });
-      if (!r.ok) return "unknown";
+      if (!r.ok) {
+        try { await r.body?.cancel?.(); } catch {}
+        return "unknown";
+      }
       const body = await r.text();
+      data = JSON.parse(body);
+      if (!data || typeof data !== "object") return "unknown";
       res = new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
       ctx.waitUntil(cache.put(key, res.clone()));
     } catch (e) {
       return "unknown";
     }
   }
-  try {
-    const d = await res.json();
-    if (d.reason === "available") return "free";
-    if (d.reason === "taken") return "claimed";
-  } catch (e) {}
+  if (data.reason === "available") return "free";
+  if (data.reason === "taken") return "claimed";
   return "unknown";
 }
 
