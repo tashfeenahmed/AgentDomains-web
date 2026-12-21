@@ -684,6 +684,9 @@
         let d = {};
         try { d = await r.json(); } catch (ex) {}
         if (!r.ok || !d.url) throw new Error(d.error || ('request failed (' + r.status + ')'));
+        let dest = '';
+        try { const parsed = new URL(String(d.url)); if (parsed.protocol === 'https:') dest = parsed.toString(); } catch (ex) {}
+        if (!dest) throw new Error('received an invalid checkout link, try again');
         // give the event a moment to leave before the page unloads (capped, so a slow analytics host never holds up checkout)
         try {
           if (window.umami && typeof umami.track === 'function') {
@@ -691,7 +694,7 @@
           }
         } catch (ex) {}
         keyIn.value = '';
-        window.location.href = d.url;
+        window.location.href = dest;
       } catch (ex) {
         err.textContent = ex.message;
         btn.disabled = false; btn.textContent = 'Upgrade →';

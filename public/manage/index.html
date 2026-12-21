@@ -517,15 +517,20 @@
     }
 
     // ---- billing ----
+    function safeHttpsUrl(u){
+      try { const parsed = new URL(String(u || '')); return parsed.protocol === 'https:' ? parsed.toString() : ''; }
+      catch (e) { return ''; }
+    }
     document.querySelectorAll('#upgrade [data-interval]').forEach(b => b.addEventListener('click', async () => {
       const interval = b.dataset.interval, err = $('up-err'), label = b.textContent;
       err.textContent = '';
       b.disabled = true; b.textContent = 'Opening Stripe…';
       try {
         const d = await api('POST', '/v1/billing/checkout', key, { interval });
-        if (!d.url) throw new Error('no checkout link came back, try again');
+        const dest = safeHttpsUrl(d.url);
+        if (!dest) throw new Error('no valid checkout link came back, try again');
         track('upgrade_checkout_opened', { interval, kind: d.kind || 'checkout', from: 'manage' });
-        window.location.href = d.url;
+        window.location.href = dest;
       } catch (ex) {
         err.textContent = ex.message;
         b.disabled = false; b.textContent = label;
@@ -537,8 +542,9 @@
       b.disabled = true; b.textContent = 'Opening…';
       try {
         const d = await api('POST', '/v1/billing/portal', key);
-        if (!d.url) throw new Error('no billing link came back, try again');
-        window.location.href = d.url;
+        const dest = safeHttpsUrl(d.url);
+        if (!dest) throw new Error('no valid billing link came back, try again');
+        window.location.href = dest;
       } catch (ex) {
         err.textContent = ex.message;
         b.disabled = false; b.textContent = 'Manage billing →';
@@ -551,13 +557,16 @@
     const working = sd => sd.serving !== undefined ? !!sd.serving : !!(sd.delegated || sd.forward || sd.proxy || (sd.records || []).length);
 
     async function loadNames(){
+      const activeKey = key;
       $('list-err').textContent = '';
       $('names').innerHTML = '<p class="fine">Loading your names…</p>';
       try {
-        const d = await api('GET', '/v1/subdomains', key);
+        const d = await api('GET', '/v1/subdomains', activeKey);
+        if (key !== activeKey) return;
         names = d.subdomains || [];
         renderNames();
       } catch (ex) {
+        if (key !== activeKey) return;
         $('names').innerHTML = '';
         $('list-err').textContent = ex.message;
       }
@@ -593,8 +602,10 @@
     // the total and what Pro adds. Any error (stats not switched on yet)
     // simply leaves the box empty.
     async function loadVisits(sd, box){
+      const activeKey = key;
       let d;
-      try { d = await api('GET', sdPath(sd) + '/visits' + dq(sd), key); } catch (e) { return; }
+      try { d = await api('GET', sdPath(sd) + '/visits' + dq(sd), activeKey); } catch (e) { return; }
+      if (key !== activeKey || !box.isConnected) return;
       const t = (d.total && d.total.requests) || 0, pv = (d.total && d.total.page_views) || 0;
       if (d.plan !== 'pro') {
         box.innerHTML = '<p class="fine"><b>' + esc(t) + '</b> visits in the last 30 days. ' +
