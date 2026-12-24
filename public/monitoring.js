@@ -4,7 +4,7 @@
       navigator.globalPrivacyControl || navigator.webdriver || !globalThis.crypto?.getRandomValues) return;
 
   const routes = new Set(["api", "docs", "accounts", "agents", "commands", "compare", "delegation", "forwarding", "install", "mcp", "names", "pricing", "proxy", "quickstart", "records", "ssl"]);
-  const actions = new Set(["browser_claim_done","browser_point_done", "pricing_cta", "signup_click", "store_click"]);
+  const actions = new Set(["browser_claim_done","browser_point_done", "checkout_opened", "manage_link_sent", "manage_opened", "pricing_cta", "signup_click", "store_click"]);
   const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
   const session = randomId();
   let lastPath;
