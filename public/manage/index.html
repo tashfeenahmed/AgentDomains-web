@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manage your names: AgentDomains</title>
-<meta name="description" content="Paste your API key to see your names, point them at a URL, a server IP or an app host, and upgrade to Pro. Your key stays in this tab.">
+<meta name="description" content="See your names, point them at a URL, a server IP or an app host, and upgrade to Pro.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Manage your AgentDomains names">
 <meta property="og:description" content="See every name, point it somewhere, remove what you don't need, and upgrade to Pro.">
@@ -22,6 +22,16 @@
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for the sites your agents build.">
 <meta name="referrer" content="no-referrer">
+<script>
+  // An emailed link ends in #open=<token>. Take it off the address before
+  // anything else on the page (analytics, history, a shared screen) sees it.
+  (function(){
+    var m = /^#open=([\w.\-]+)$/.exec(location.hash);
+    if (!m) return;
+    window.__openToken = m[1];
+    history.replaceState(null, '', location.pathname + location.search);
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='8' fill='%230A0A0A'/><path d='M9 10 L16 16 L9 22' fill='none' stroke='%2300CC74' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><rect x='17.5' y='19.8' width='7.6' height='3.2' rx='1.6' fill='%2300CC74'/></svg>">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +172,10 @@
   .panel.pro-up .mini-btn.ghost{background:rgba(255,255,255,.1);color:#fff}
   .panel.pro-up .mini-btn.ghost:hover{background:rgba(255,255,255,.16)}
   .panel.pro-up .claim-err{color:#ff8a80}
+  .opening{text-align:center}
+  .sent{background:var(--mint);color:var(--ink);border-radius:10px;padding:.6rem .85rem}
+  .held{list-style:none;padding:0;margin:.5rem 0 .7rem;display:flex;flex-wrap:wrap;gap:.4rem}
+  .held li{background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:.25rem .6rem;font:500 .92rem 'JetBrains Mono',monospace;overflow-wrap:anywhere}
   .up-trial{font-weight:600;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:.55rem .8rem;margin:.6rem 0 .5rem!important}
 
   .names-head{margin:clamp(28px,4vw,44px) 0 0}
@@ -250,18 +264,31 @@
     <header class="m-head">
       <div class="eyebrow">Dashboard</div>
       <h1>Manage your <span class="g">names.</span></h1>
-      <p class="lede">Paste your API key to see every name, point it somewhere, and upgrade.
-      Your key stays in this tab. It is not saved.</p>
+      <p class="lede" id="lede">See every name, point it somewhere, and upgrade.</p>
     </header>
 
-    <form class="panel narrow" id="key-form" novalidate>
+    <p class="fine opening" id="opening" role="status">Loading…</p>
+
+    <form class="panel narrow" id="mail-form" novalidate hidden>
+      <h2>Open with your <span class="g">email</span></h2>
+      <p>Type the email your agent used. We send you a link that opens your names.</p>
+      <div class="claim-row">
+        <input type="email" id="mail-in" placeholder="you@example.com" autocomplete="email" aria-label="your email">
+        <button class="mini-btn" type="submit">Send link →</button>
+      </div>
+      <div class="claim-err" id="mail-err" role="alert"></div>
+      <p class="fine sent" id="mail-ok" role="status" hidden></p>
+      <p class="fine">Your agent's key does not change. <button type="button" class="linkish" id="use-key">Use an API key instead</button></p>
+    </form>
+
+    <form class="panel narrow" id="key-form" novalidate hidden>
       <h2>Your <span class="g">API key</span></h2>
       <div class="claim-row">
         <input type="password" id="key-in" placeholder="adom_…" autocomplete="off" spellcheck="false" aria-label="your AgentDomains API key">
         <button class="mini-btn" type="submit">Open →</button>
       </div>
       <div class="claim-err" id="key-err" role="alert"></div>
-      <p class="fine">It goes only to <code>api.agentdomains.co</code>. No key yet?
+      <p class="fine">It goes only to <code>api.agentdomains.co</code> and is not saved. No key yet?
       <a href="/">Claim a name</a> and you get one. <button type="button" class="linkish" id="lost-btn">Lost your key?</button></p>
     </form>
 
@@ -294,6 +321,7 @@
       <div class="panel pro-up" id="upgrade" hidden>
         <h2>Upgrade to <span class="g">Pro</span>, $10/year or $1/month</h2>
         <p class="up-trial" id="up-trial" hidden></p>
+        <ul class="held" id="held" hidden></ul>
         <p>Your names are kept as long as you pay. 100 names instead of 10. Visitor stats for names
         you forward or proxy. Names are never removed for being unused. Priority support.</p>
         <div class="plan-btns">
@@ -391,7 +419,8 @@
 <script src="/js/point.js"></script>
 <script>
   // The key lives in `key` below and nowhere else: never localStorage,
-  // sessionStorage, a cookie or the URL. Reloading the page forgets it.
+  // sessionStorage, a cookie or the URL. Reloading the page forgets it. An
+  // emailed link gives a 12-hour session instead of a key, kept the same way.
   (function(){
     const API = 'https://api.agentdomains.co';
     let key = null;
@@ -399,7 +428,12 @@
 
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const track = (ev, data) => { try { if (window.umami && typeof umami.track === 'function') umami.track(ev, data); } catch (e) {} };
+    // the names in monitoring.js that count the same steps
+    const steps = { manage_opened: 'manage_opened', manage_link_sent: 'manage_link_sent', upgrade_checkout_opened: 'checkout_opened' };
+    const track = (ev, data) => {
+      try { if (window.umami && typeof umami.track === 'function') umami.track(ev, data); } catch (e) {}
+      if (steps[ev]) window.dispatchEvent(new CustomEvent('monitoring:action', { detail: steps[ev] }));
+    };
 
     async function api(method, path, k, body){
       const headers = {};
@@ -416,10 +450,76 @@
       if (!r.ok) {
         let msg = d.error || ('request failed (' + r.status + ')');
         if (r.status === 429 && d.retry_after) msg += ' (try again in ' + Math.ceil(d.retry_after / 60) + ' min)';
+        if (r.status === 401 && isSession(k)) msg = 'you were signed out after 12 hours. Reload the page and ask for a new link';
         const err = new Error(msg); err.status = r.status; throw err;
       }
       return d;
     }
+
+    const isSession = k => String(k || '').startsWith('adoms_');
+
+    // ---- ways in: an emailed link, or the agent's key ----
+    // Email comes first when the server offers it. An older server does not
+    // know the route, and then the page asks for a key as it always did.
+    let mailOn = false;
+    const mailForm = $('mail-form'), mailIn = $('mail-in'), mailErr = $('mail-err');
+    async function emailOffered(){
+      const slow = new Promise(res => setTimeout(() => res(false), 2500));
+      const ask = api('GET', '/v1/account/link').then(d => d.enabled === true, () => false);
+      return Promise.race([ask, slow]);
+    }
+    function showWaysIn(focus){
+      $('opening').hidden = true;
+      mailForm.hidden = !mailOn;
+      keyForm.hidden = mailOn;
+      if (focus) (mailOn ? mailIn : keyIn).focus();
+    }
+    async function openWith(k, how){
+      const w = await api('GET', '/v1/whoami', k);
+      key = k; keyIn.value = '';
+      mailForm.hidden = keyForm.hidden = $('recover').hidden = $('opening').hidden = true;
+      $('sign-out').textContent = isSession(k) ? 'Sign out' : 'Forget key';
+      renderAccount(w);
+      $('account').hidden = false;
+      track('manage_opened', { plan: w.plan || 'free', how });
+      await loadNames();
+    }
+    async function start(){
+      const token = window.__openToken;
+      delete window.__openToken;
+      let failed = '';
+      if (token) {
+        $('opening').textContent = 'Opening your account…';
+        try {
+          const d = await api('POST', '/v1/account/open', null, { token });
+          return await openWith(d.session, 'email');
+        } catch (ex) {
+          failed = ex.status === 401 ? 'That link has expired. Send yourself a new one.' : ex.message;
+          track('manage_link_failed', { status: ex.status || 0 });
+        }
+      }
+      mailOn = await emailOffered();
+      if (key) return; // a key was pasted while we waited
+      showWaysIn(false);
+      if (failed) (mailOn ? mailErr : keyErr).textContent = mailOn ? failed : 'That link did not open. Paste your API key.';
+      if (location.hash === '#recover') showRecover();
+    }
+    mailForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = mailIn.value.trim(), ok = $('mail-ok'), btn = mailForm.querySelector('button[type=submit]');
+      mailErr.textContent = ''; ok.hidden = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mailErr.textContent = "that email doesn't look right"; mailIn.focus(); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        await api('POST', '/v1/account/link', null, { email });
+        // the same words whatever the address: they must not tell anyone who has an account
+        ok.textContent = 'Check your inbox. If an account uses that email, the link is on its way. It works for one hour.';
+        ok.hidden = false;
+        track('manage_link_sent');
+      } catch (ex) { mailErr.textContent = ex.message; }
+      btn.disabled = false; btn.textContent = ok.hidden ? 'Send link →' : 'Send again';
+    });
+    $('use-key').addEventListener('click', () => { mailForm.hidden = true; keyForm.hidden = false; keyIn.focus(); });
 
     // ---- key in, key out ----
     const keyForm = $('key-form'), keyIn = $('key-in'), keyErr = $('key-err');
@@ -431,13 +531,7 @@
       const btn = keyForm.querySelector('button[type=submit]');
       btn.disabled = true; btn.textContent = 'Opening…';
       try {
-        const who = await api('GET', '/v1/whoami', k);
-        key = k; keyIn.value = '';
-        keyForm.hidden = true; $('recover').hidden = true;
-        renderAccount(who);
-        $('account').hidden = false;
-        track('manage_opened', { plan: who.plan || 'free' });
-        await loadNames();
+        await openWith(k, 'key');
       } catch (ex) {
         keyErr.textContent = ex.status === 401 ? (ex.message + '. Check the key, or get a new one below.') : ex.message;
       }
@@ -448,14 +542,13 @@
       key = null; names = [];
       $('names').innerHTML = '';
       $('account').hidden = true;
-      keyForm.hidden = false; keyIn.focus();
+      showWaysIn(true);
     });
 
     // ---- lost key ----
     const recForm = $('recover');
     function showRecover(){ recForm.hidden = false; $('rec-email').focus(); }
     $('lost-btn').addEventListener('click', showRecover);
-    if (location.hash === '#recover') showRecover();
     window.addEventListener('hashchange', () => { if (location.hash === '#recover') showRecover(); });
     recForm.addEventListener('submit', async e => {
       e.preventDefault();
@@ -482,15 +575,29 @@
       if (left === null && ends) left = Math.max(0, Math.ceil((ends - Date.now()) / 86400000));
       const trial = !pro && (left !== null || ends);
       if (pro) $('s-plan').textContent = 'Pro';
-      else if (left !== null) $('s-plan').innerHTML = 'Trial: <small>' + (left > 0 ? esc(left) + (left === 1 ? ' day' : ' days') + ' left' : 'ends today') + '</small>';
+      else if (left !== null) $('s-plan').innerHTML = 'Trial: <small>' + (left > 0 ? esc(left) + (left === 1 ? ' day' : ' days') + ' left' : (ends && ends < Date.now() ? 'ended' : 'ends today')) + '</small>';
       else $('s-plan').textContent = trial ? 'Trial' : 'Free';
       const upTrial = $('up-trial');
       if (trial) {
         const when = ends ? 'on <b>' + esc(ends.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })) + '</b>'
           : 'in <b>' + esc(left) + (left === 1 ? ' day' : ' days') + '</b>';
-        upTrial.innerHTML = 'Your free trial ends ' + when + '. If you have not upgraded by then, your names stop working and anyone can claim them.';
+        upTrial.innerHTML = ends && ends < Date.now()
+          ? 'Your free trial ended ' + when + '. Upgrade to claim names again.'
+          : 'Your free trial ends ' + when + '. If you have not upgraded by then, your names stop working and anyone can claim them.';
         upTrial.hidden = false;
       } else upTrial.hidden = true;
+      // names the server keeps after the trial: paying puts them back
+      const kept = pro ? [] : (who.held_names || []), held = $('held');
+      held.innerHTML = kept.map(h => '<li>' + esc(h.fqdn) + '</li>').join('');
+      held.hidden = !kept.length;
+      if (kept.length) {
+        const until = kept.map(h => trialEnd(h.held_until)).filter(Boolean).sort((a, b) => a - b)[0];
+        const it = kept.length === 1 ? 'this name' : 'these names';
+        upTrial.innerHTML = 'Your free trial has ended. We keep ' + it + ' for you' +
+          (until ? ' until <b>' + esc(until.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })) + '</b>' : '') +
+          '. Upgrade and ' + (kept.length === 1 ? 'it works' : 'they work') + ' again with the same settings.';
+        upTrial.hidden = false;
+      }
       renderUsage();
       $('s-email').textContent = who.email ? who.email + (who.email_verified ? '' : ' (not confirmed yet)') : '-';
       let note = '';
@@ -709,6 +816,8 @@
         }
       }
     }
+
+    start();
   })();
 </script>
 
