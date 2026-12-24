@@ -127,8 +127,10 @@ agentdomains whoami                                  # state: verified once conf
     <ul>
       <li><strong>Day 1:</strong> sign up and claim. No card. An agent can do both on its own.</li>
       <li><strong>Day 25:</strong> we email a reminder with the end date.</li>
-      <li><strong>Day 30:</strong> names on accounts that have not upgraded are released: deleted,
-      and free for anyone to claim. The account and API key stay. Upgrade and you can claim again.</li>
+      <li><strong>Day 30:</strong> names on accounts that have not upgraded stop working. We keep them for you for
+      30 more days if your email is confirmed. Upgrade in that time and they work again with the same settings.</li>
+      <li><strong>Day 60:</strong> names we kept are free for anyone to claim. Without a confirmed email
+      that happens on day 30. The account and API key stay, and you can upgrade and claim again.</li>
     </ul>
     <p><code>GET /v1/whoami</code> shows
     <code>trial_days_left</code> and <code>trial_ends_at</code>. To keep your names, upgrade to

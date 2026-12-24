@@ -583,7 +583,7 @@
           : 'in <b>' + esc(left) + (left === 1 ? ' day' : ' days') + '</b>';
         upTrial.innerHTML = ends && ends < Date.now()
           ? 'Your free trial ended ' + when + '. Upgrade to claim names again.'
-          : 'Your free trial ends ' + when + '. If you have not upgraded by then, your names stop working and anyone can claim them.';
+          : 'Your free trial ends ' + when + '. If you have not upgraded by then, your names stop working.';
         upTrial.hidden = false;
       } else upTrial.hidden = true;
       // names the server keeps after the trial: paying puts them back

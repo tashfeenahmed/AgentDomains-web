@@ -162,8 +162,9 @@ const TOOLS = [
       "on every later tool call. " +
       "The account is provisional: attach and confirm an email within 30 days (see the attach_email tool) or " +
       "it is deleted along with its domains. Every new account gets a 30-day free trial with no card: on day 30, " +
-      "names on an account that has not upgraded to Pro ($10/year or $1/month, see upgrade_to_pro) are released " +
-      "for anyone to claim. The account stays. This endpoint is rate-limited per IP address.",
+      "names on an account that has not upgraded to Pro ($10/year or $1/month, see upgrade_to_pro) stop " +
+      "working. With a confirmed email they are kept for the account for 30 more days, and an upgrade puts them " +
+      "back; after that anyone can claim them. The account stays. This endpoint is rate-limited per IP address.",
     inputSchema: { type: "object", properties: {} },
     plan: () => ({ method: "POST", path: "/v1/signup" }),
   },
@@ -175,7 +176,8 @@ const TOOLS = [
       "unlimited:true; 'max_subdomains' is the separate hard cap on how many names one account may hold at once " +
       "(10 on the trial, 100 on Pro). 'plan' is 'free' or 'pro'; when Pro is on sale a free account also " +
       "gets an 'upgrade' hint (see upgrade_to_pro). A trial account also gets 'trial_days_left' and " +
-      "'trial_ends_at': on that date its names are released unless the account upgrades to Pro. Tell the user.",
+      "'trial_ends_at': on that date its names stop working unless the account upgrades to Pro. 'held_names' lists names kept " +
+      "after the trial, each with 'held_until'; an upgrade before then puts them back. Tell the user.",
     inputSchema: { type: "object", properties: {} },
     plan: () => ({ method: "GET", path: "/v1/whoami" }),
   },
