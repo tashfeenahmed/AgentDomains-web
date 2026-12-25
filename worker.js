@@ -22,7 +22,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (REDIRECT_HOSTS.has(url.hostname)) {
+    const host = url.hostname.replace(/\.$/, "").toLowerCase();
+    if (REDIRECT_HOSTS.has(host)) {
       const target = new URL(url);
       target.protocol = "https:";
       target.hostname = CANONICAL_HOST;
