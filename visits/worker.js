@@ -15,8 +15,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== "/visits" || request.method !== "GET") return json({ error: "not found" }, 404);
-    const auth = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-    if (!sameSecret(auth, env.VISITS_SECRET || "")) return json({ error: "unauthorized" }, 401);
+    const match = /^Bearer\s+(\S+)$/i.exec((request.headers.get("Authorization") || "").trim());
+    if (!match || !sameSecret(match[1], env.VISITS_SECRET || "")) return json({ error: "unauthorized" }, 401);
 
     const host = (url.searchParams.get("host") || "").toLowerCase();
     const days = Number(url.searchParams.get("days") || "30");
