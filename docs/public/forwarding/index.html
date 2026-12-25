@@ -118,13 +118,13 @@
     valid HTTPS. <code>forward</code> claims the label first if you don't own it yet,
     so it's a single step:</p>
     <pre><code>agentdomains forward me https://my-portfolio.example.com
-# me.makes.fyi -> 302 redirect to https://my-portfolio.example.com
+# me.fa.fyi -> 302 redirect to https://my-portfolio.example.com
 
 agentdomains forward me https://dest.com --permanent        # 301 instead of 302
 agentdomains forward me https://dest.com --no-preserve-path # land on target root
 agentdomains unforward me                                   # remove the forward</code></pre>
     <p>The request path and query are preserved by default
-    (<code>me.makes.fyi/blog?x=1</code> → <code>…/blog?x=1</code>).</p>
+    (<code>me.fa.fyi/blog?x=1</code> → <code>…/blog?x=1</code>).</p>
     <h2 id="301-or-302">301 or 302?</h2>
     <div class="tablewrap"><table>
       <tr><th>Redirect</th><th>Meaning</th><th>Use it when</th></tr>

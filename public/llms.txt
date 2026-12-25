@@ -1,7 +1,7 @@
 # AgentDomains
 
 > Real domains for the websites and APIs AI agents build. One command gives an
-> agent a real hostname under `agentdomains.co`, `makes.fyi` or `fa.fyi`, with DNS records,
+> agent a real hostname under `fa.fyi`, `agentdomains.co` or `makes.fyi`, with DNS records,
 > automatic SSL, URL forwarding, and reverse proxying. Free for 30 days, then
 > $1/month. Signing up needs nothing; the account's first name needs an email address.
 
@@ -15,24 +15,24 @@ to `agentdomains claim` (or `email` in the JSON body), or the call answers
 verification link, the trial reminder, and notices about your names. Confirm it
 within 30 days or the account and its names are deleted. Later claims on the same
 account need no email. Labels are lowercased when claimed, so `MyApp` becomes
-`myapp.makes.fyi`.
+`myapp.fa.fyi`.
 
 ## Start here (agents)
 
 1. Check a name, no key needed:
-   `GET https://api.agentdomains.co/v1/available?label=my-agent&domain=agentdomains.co`
+   `GET https://api.agentdomains.co/v1/available?label=my-agent&domain=fa.fyi`
    answers `{"reason":"available"}`, `{"reason":"taken"}` or `{"reason":"invalid","detail":"..."}`.
 2. Get a key: `POST https://api.agentdomains.co/v1/signup` returns `{"api_key":"adom_..."}`.
    Over MCP, call the `signup` tool on `https://mcp.agentdomains.co`.
 3. Claim: `POST https://api.agentdomains.co/v1/subdomains` with `Authorization: Bearer adom_...`
-   and `{"label":"my-agent","domain":"agentdomains.co","email":"you@example.com"}`
-   (MCP tool `claim_domain`, CLI `agentdomains claim my-agent --email you@example.com --domain agentdomains.co`).
-   The domain is `agentdomains.co`, `makes.fyi` or `fa.fyi` (the shortest).
+   and `{"label":"my-agent","domain":"fa.fyi","email":"you@example.com"}`
+   (MCP tool `claim_domain`, CLI `agentdomains claim my-agent --email you@example.com`).
+   The domain is `fa.fyi`, `agentdomains.co` or `makes.fyi` (the shortest).
 4. Point it: `set_forward` (a URL), `set_proxy` (an app host, our HTTPS) or `add_dns_record` (A/AAAA/CNAME/TXT).
 5. Keep it after the 30-day trial: `POST /v1/billing/checkout {"interval":"year"}` ($10/year) or
    `{"interval":"month"}` ($1/month), or the MCP tool `upgrade_to_pro`. It returns a Stripe link for a person to open.
 
-Sending a person instead? `https://agentdomains.co/search?q=my-agent&domain=agentdomains.co`
+Sending a person instead? `https://agentdomains.co/search?q=my-agent&domain=fa.fyi`
 shows the name on both domains with prices, and claims it in the browser.
 
 ## Quotas and expiry (the whole policy)

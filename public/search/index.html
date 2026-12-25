@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Search names | AgentDomains</title>
-<meta name="description" content="Check if a name is free on agentdomains.co and makes.fyi, pick your names and claim them. Free for 30 days, then $1/month or $10/year.">
+<meta name="description" content="Check if a name is free on fa.fyi, agentdomains.co and makes.fyi, pick your names and claim them. Free for 30 days, then $1/month or $10/year.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://agentdomains.co/search">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='8' fill='%230A0A0A'/><path d='M9 10 L16 16 L9 22' fill='none' stroke='%2300CC74' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><rect x='17.5' y='19.8' width='7.6' height='3.2' rx='1.6' fill='%2300CC74'/></svg>">
@@ -268,8 +268,8 @@
         <div class="input-wrapper">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="text" name="q" placeholder="my-agent" id="domain-input" aria-label="Name to search" autocomplete="off" spellcheck="false" autocapitalize="off">
-          <button type="button" class="suffix" id="suffix">.agentdomains.co</button>
-          <input type="hidden" name="domain" id="domain-val" value="agentdomains.co">
+          <button type="button" class="suffix" id="suffix">.fa.fyi</button>
+          <input type="hidden" name="domain" id="domain-val" value="fa.fyi">
           <button type="submit" class="check-go">Search</button>
         </div>
       </form>
@@ -334,7 +334,7 @@
       <p>Skip this page. Use the HTTP API, the MCP server or the CLI. The full guide is at <a href="/llms.txt">agentdomains.co/llms.txt</a>.</p>
       <div class="agents-grid">
         <div><p class="agents-h">1. Check a name (no key)</p>
-<pre data-agent-snip="check">GET https://api.agentdomains.co/v1/available?label=my-agent&amp;domain=agentdomains.co
+<pre data-agent-snip="check">GET https://api.agentdomains.co/v1/available?label=my-agent&amp;domain=fa.fyi
 # {"reason":"available"} or {"reason":"taken"}</pre></div>
         <div><p class="agents-h">2. MCP server</p>
 <pre>https://mcp.agentdomains.co   (Streamable HTTP)
@@ -346,10 +346,10 @@ npx -y agentdomains-mcp       (stdio)
 # returns {"api_key":"adom_..."}
 POST https://api.agentdomains.co/v1/subdomains
 Authorization: Bearer adom_...
-{"label":"my-agent","domain":"agentdomains.co","email":"you@example.com"}</pre></div>
+{"label":"my-agent","domain":"fa.fyi","email":"you@example.com"}</pre></div>
         <div><p class="agents-h">4. CLI</p>
 <pre data-agent-snip="cli">agentdomains signup
-agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pre></div>
+agentdomains claim my-agent --email you@example.com</pre></div>
       </div>
       <p class="fine">Pay with <code>POST /v1/billing/checkout {"interval":"year"}</code> or the <code>upgrade_to_pro</code> tool. A person opens the Stripe link it returns.</p>
     </div>
@@ -428,7 +428,7 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const track = (ev, data) => { window.dispatchEvent(new CustomEvent('monitoring:action', { detail: ev })); try { if (window.umami && typeof umami.track === 'function') umami.track(ev, data); } catch (e) {} };
-  const clean = s => String(s || '').trim().toLowerCase().replace(/\.(agentdomains\.co|makes\.fyi)$/, '').replace(/[^a-z0-9-]/g, '');
+  const clean = s => String(s || '').trim().toLowerCase().replace(/\.(agentdomains\.co|makes\.fyi|fa\.fyi)$/, '').replace(/[^a-z0-9-]/g, '');
 
   const input = $('domain-input');
   const termVal = () => (document.querySelector('input[name=term]:checked') || {}).value || 'year';
@@ -463,7 +463,7 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
     const snip = k => document.querySelector(`[data-agent-snip="${k}"]`);
     snip('check').textContent = `GET https://api.agentdomains.co/v1/available?label=${l}&domain=${d}\n# {"reason":"available"} or {"reason":"taken"}`;
     snip('http').textContent = `POST https://api.agentdomains.co/v1/signup\n# returns {"api_key":"adom_..."}\nPOST https://api.agentdomains.co/v1/subdomains\nAuthorization: Bearer adom_...\n{"label":"${l}","domain":"${d}","email":"you@example.com"}`;
-    snip('cli').textContent = `agentdomains signup\nagentdomains claim ${l} --email you@example.com` + (d === 'makes.fyi' ? '' : ` --domain ${d}`);
+    snip('cli').textContent = `agentdomains signup\nagentdomains claim ${l} --email you@example.com` + (d === 'fa.fyi' ? '' : ` --domain ${d}`);
   }
 
   // ---------- results ----------
@@ -635,7 +635,7 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
       failed.map(f => `<li class="bad">${esc(f.fqdn)}: ${esc(f.why)}</li>`).join('');
     const whichOpts = () => got.map((g, i) => `<option value="${i}">${esc(g.fqdn)}</option>`).join('');
     const d0 = got[0];
-    const dflag = d0.domain === 'makes.fyi' ? '' : ' --domain ' + d0.domain;
+    const dflag = d0.domain === 'fa.fyi' ? '' : ' --domain ' + d0.domain;
     $('results').hidden = true;
     $('for-agents').hidden = true;
     document.querySelector('.s-top').hidden = true;

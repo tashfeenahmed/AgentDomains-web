@@ -13,7 +13,7 @@ import { renderSpecStrip, renderFilterPills } from '../seo-lib/visuals.mjs';
 import { DNS_TOPICS } from '../seo-data/dns-topics.mjs';
 
 function renderDnsAnatomySvg(host, type, value, topicName) {
-  const fullHost = host === '@' ? 'myapp.agentdomains.co' : `${host}.myapp.agentdomains.co`;
+  const fullHost = host === '@' ? 'myapp.fa.fyi' : `${host}.myapp.fa.fyi`;
   const titleSize = topicName.length > 36 ? 14.5 : 16;
   const hostSize = fullHost.length > 26 ? 10 : 12;
   const valSize = value.length > 28 ? 10.5 : 12;

@@ -88,12 +88,12 @@
         {
           "@type": "HowToStep",
           "name": "Check availability",
-          "text": "Call check_availability for internal-ca.makes.fyi."
+          "text": "Call check_availability for internal-ca.fa.fyi."
         },
         {
           "@type": "HowToStep",
           "name": "Claim domain",
-          "text": "Call claim_domain for internal-ca.makes.fyi."
+          "text": "Call claim_domain for internal-ca.fa.fyi."
         },
         {
           "@type": "HowToStep",
@@ -103,7 +103,7 @@
         {
           "@type": "HowToStep",
           "name": "Verify HTTPS 200 OK",
-          "text": "Check that https://internal-ca.makes.fyi returns 200 OK."
+          "text": "Check that https://internal-ca.fa.fyi returns 200 OK."
         }
       ]
     }
@@ -140,7 +140,7 @@
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="/search?q=internal-ca&domain=agentdomains.co" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="nav-cta" href="/search?q=internal-ca&domain=fa.fyi" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
@@ -155,7 +155,7 @@
     <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
     <div class="spec-body">
       <span class="spec-label">Example Host</span>
-      <span class="spec-val">internal-ca.makes.fyi</span>
+      <span class="spec-val">internal-ca.fa.fyi</span>
     </div>
   </div>
   <div class="spec-tile">
@@ -207,7 +207,7 @@
     <!-- Actor 2 -->
     <rect x="326" y="12" width="228" height="58" rx="12" fill="#00CC74"/>
     <text x="440" y="38" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">2. AgentDomains Edge</text>
-    <text x="440" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">internal-ca.makes.fyi</text>
+    <text x="440" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">internal-ca.fa.fyi</text>
 
     <!-- Actor 3 -->
     <rect x="636" y="12" width="208" height="58" rx="12" fill="#F1EEE6"/>
@@ -238,7 +238,7 @@
     <rect x="330" y="242" width="220" height="22" rx="6" fill="#00CC74"/>
     <text x="440" y="257" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">4. HTTP/2 200 OK · Valid TLS</text>
   </svg>
-  <p class="diagram-caption">3-stage sequence: AI agent claims internal-ca.makes.fyi, maps it to 203.0.113.99, and verifies HTTPS 200 OK.</p>
+  <p class="diagram-caption">3-stage sequence: AI agent claims internal-ca.fa.fyi, maps it to 203.0.113.99, and verifies HTTPS 200 OK.</p>
 </div>
 
       <h2>2. 4-Step <span class="g">MCP Tool-Call Transcript</span></h2>
@@ -259,12 +259,12 @@
   &quot;tool&quot;: &quot;check_availability&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;internal-ca&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;
+    &quot;domain&quot;: &quot;fa.fyi&quot;
   }
 }
 // Response:
 {
-  &quot;fqdn&quot;: &quot;internal-ca.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;internal-ca.fa.fyi&quot;,
   &quot;available&quot;: true,
   &quot;reason&quot;: &quot;available&quot;
 }</code></pre>
@@ -285,13 +285,13 @@
   &quot;tool&quot;: &quot;claim_domain&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;internal-ca&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;,
+    &quot;domain&quot;: &quot;fa.fyi&quot;,
     &quot;email&quot;: &quot;ops@example.com&quot;
   }
 }
 // Response:
 {
-  &quot;fqdn&quot;: &quot;internal-ca.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;internal-ca.fa.fyi&quot;,
   &quot;status&quot;: &quot;claimed&quot;,
   &quot;confirm_within_days&quot;: 30
 }</code></pre>
@@ -312,7 +312,7 @@
   &quot;tool&quot;: &quot;add_acme_challenge&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;internal-ca&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;,
+    &quot;domain&quot;: &quot;fa.fyi&quot;,
     &quot;value&quot;: &quot;k9Lm2_acme_challenge_token&quot;
   }
 }
@@ -320,7 +320,7 @@
 {
   &quot;ok&quot;: true,
   &quot;id&quot;: &quot;rec_acme1&quot;,
-  &quot;host&quot;: &quot;_acme-challenge.internal-ca.makes.fyi&quot;,
+  &quot;host&quot;: &quot;_acme-challenge.internal-ca.fa.fyi&quot;,
   &quot;type&quot;: &quot;TXT&quot;
 }</code></pre>
 </div>
@@ -328,7 +328,7 @@
         <div class="step-card">
           <div><span class="step-num">STEP 4</span><strong>Verify Live HTTPS (200 OK)</strong></div>
           <div class="io-pills">
-            <span class="io-pill req">REQ → HEAD https://internal-ca.makes.fyi</span>
+            <span class="io-pill req">REQ → HEAD https://internal-ca.fa.fyi</span>
             <span class="io-pill res">RES ← HTTP/2 200 OK</span>
           </div>
           <div class="code-box">
@@ -336,7 +336,7 @@
     <span>Verify live HTTPS response</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
-  <pre><code>curl -fsSI https://internal-ca.makes.fyi
+  <pre><code>curl -fsSI https://internal-ca.fa.fyi
 # HTTP/2 200
 # content-type: application/json
 # strict-transport-security: max-age=31536000</code></pre>
@@ -381,7 +381,7 @@ jobs:
         <a class="card" href="/use-cases/client-staging-links">
           <span class="kicker">Client Delivery</span>
           <h3>Agency Client Staging Links</h3>
-          <p>Give clients clean <code>clientname-stage.makes.fyi</code> preview links. Run up to 100 projects on one $10/yr Pro plan.</p>
+          <p>Give clients clean <code>clientname-stage.fa.fyi</code> preview links. Run up to 100 projects on one $10/yr Pro plan.</p>
         </a>
         <a class="card" href="/use-cases/cron-api-endpoints">
           <span class="kicker">Automation</span>
@@ -396,7 +396,7 @@ jobs:
         <a class="card" href="/use-cases/telegram-bot-https">
           <span class="kicker">Chat Bots</span>
           <h3>Telegram Bot Webhook HTTPS</h3>
-          <p>Call Telegram’s <code>setWebhook</code> API with <code>https://tg-helper.makes.fyi/bot</code> backed by trusted Cloudflare edge TLS on port 443.</p>
+          <p>Call Telegram’s <code>setWebhook</code> API with <code>https://tg-helper.fa.fyi/bot</code> backed by trusted Cloudflare edge TLS on port 443.</p>
         </a>
       </div>
     
@@ -404,10 +404,10 @@ jobs:
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
-      <a class="btn" href="/search?q=internal-ca&domain=agentdomains.co" data-umami-event="seo_cta_claim" data-umami-event-location="/use-cases/acme-dns01-wildcards">Claim in Browser →</a>
+      <a class="btn" href="/search?q=internal-ca&domain=fa.fyi" data-umami-event="seo_cta_claim" data-umami-event-location="/use-cases/acme-dns01-wildcards">Claim in Browser →</a>
       <a class="btn ghost" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="/use-cases/acme-dns01-wildcards">See Pricing ($10/yr)</a>
     </div>
   </section>

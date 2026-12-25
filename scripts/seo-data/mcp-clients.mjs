@@ -25,7 +25,7 @@ export const MCP_CLIENTS = [
         },
       },
     }, null, 2),
-    firstPrompt: 'Check if demo-bot is free on makes.fyi, claim it with email dev@example.com, and proxy it to demo-bot.fly.dev.',
+    firstPrompt: 'Check if demo-bot is free on fa.fyi, claim it with email dev@example.com, and proxy it to demo-bot.fly.dev.',
     gotchas: [
       'Pass `--scope project` to share `.mcp.json` in Git. Keep your API key in an env var or call `signup` first.',
       'Run `/mcp` inside Claude Code to verify all 20 tools loaded without restarting.',
@@ -109,7 +109,7 @@ export const MCP_CLIENTS = [
         },
       },
     }, null, 2),
-    firstPrompt: 'Check if webhook-dev is available on makes.fyi, claim it, and add an A record pointing at 203.0.113.10.',
+    firstPrompt: 'Check if webhook-dev is available on fa.fyi, claim it, and add an A record pointing at 203.0.113.10.',
     gotchas: [
       'VS Code uses the top-level "servers" key in .vscode/mcp.json — NOT "mcpServers" (which Cursor and Claude Desktop use).',
       'Use VS Code promptString inputs so teammates can share .vscode/mcp.json safely without hardcoding API keys.',
@@ -141,7 +141,7 @@ export const MCP_CLIENTS = [
         },
       },
     }, null, 2),
-    firstPrompt: 'Claim preview-ui on makes.fyi and set up a 302 forward to https://preview-ui.onrender.com.',
+    firstPrompt: 'Claim preview-ui on fa.fyi and set up a 302 forward to https://preview-ui.onrender.com.',
     gotchas: [
       'Windsurf remote HTTP entries use "serverUrl" rather than "url" in ~/.codeium/windsurf/mcp_config.json.',
       'Open the Cascade MCP toolbar and click Refresh after editing mcp_config.json; Windsurf caches the tool catalog per window.',
@@ -209,7 +209,7 @@ async with MCPServerStreamableHttp(
         instructions="Claim hostnames and wire proxies via AgentDomains.",
         mcp_servers=[mcp],
     )
-    result = await Runner.run(agent, "Check if billing-demo is free on makes.fyi")`,
+    result = await Runner.run(agent, "Check if billing-demo is free on fa.fyi")`,
     stdioConfig: `from agents.mcp import MCPServerStdio
 
 async with MCPServerStdio(
@@ -221,7 +221,7 @@ async with MCPServerStdio(
     },
 ) as mcp:
     ...`,
-    firstPrompt: 'Check if billing-demo is free on makes.fyi, claim it, and set_proxy to billing-demo.fly.dev.',
+    firstPrompt: 'Check if billing-demo is free on fa.fyi, claim it, and set_proxy to billing-demo.fly.dev.',
     gotchas: [
       'Always use MCPServerStreamableHttp (not MCPServerSse) — mcp.agentdomains.co is stateless Streamable HTTP and returns 405 on GET SSE streams.',
       'Pass cache_tools_list=True on long-running worker processes so every agent turn does not re-fetch tools/list.',
@@ -257,7 +257,7 @@ client = MultiServerMCPClient({
     }
 })
 tools = await client.get_tools()`,
-    firstPrompt: 'Use check_availability for rag-demo on makes.fyi, then claim_domain and add_dns_record type A 203.0.113.25.',
+    firstPrompt: 'Use check_availability for rag-demo on fa.fyi, then claim_domain and add_dns_record type A 203.0.113.25.',
     gotchas: [
       'Install langchain-mcp-adapters >= 0.1.7 to get first-class streamable_http transport support.',
       'In LangGraph workflows, wrap destructive tools (delete_domain, delete_account) with an interrupt_before human approval node.',
@@ -298,7 +298,7 @@ params = StdioServerParameters(
 )
 with MCPServerAdapter(params) as tools:
     ...`,
-    firstPrompt: 'Assign our release agent to claim crew-demo.makes.fyi and proxy it to crew-demo.onrender.com.',
+    firstPrompt: 'Assign our release agent to claim crew-demo.fa.fyi and proxy it to crew-demo.onrender.com.',
     gotchas: [
       'Use "streamable-http" (hyphenated) in CrewAI MCPServerAdapter server_params.',
       'Keep the MCPServerAdapter context manager open for the entire crew.kickoff() call so tool connections stay alive.',
@@ -333,7 +333,7 @@ with MCPServerAdapter(params) as tools:
         },
       },
     }, null, 2),
-    firstPrompt: 'Deploy this FastAPI service and claim a makes.fyi hostname for it using AgentDomains.',
+    firstPrompt: 'Deploy this FastAPI service and claim a fa.fyi hostname for it using AgentDomains.',
     gotchas: [
       'Only add read-only tools (check_availability, list_domains, get_domain) to autoApprove; keep delete_domain manual.',
       'Cline distinguishes "streamableHttp" from legacy "sse" — pick streamableHttp for mcp.agentdomains.co.',
@@ -399,7 +399,7 @@ bearer_token_env_var = "AGENTDOMAINS_API_KEY"`,
 command = "npx"
 args = ["-y", "agentdomains-mcp"]
 env = { AGENTDOMAINS_API_KEY = "adom_YOUR_KEY" }`,
-    firstPrompt: 'Check availability of codex-demo on makes.fyi, claim it, and set_proxy to codex-demo.fly.dev.',
+    firstPrompt: 'Check availability of codex-demo on fa.fyi, claim it, and set_proxy to codex-demo.fly.dev.',
     gotchas: [
       'Codex CLI uses TOML (~/.codex/config.toml), not JSON — use bearer_token_env_var so secrets stay in your shell environment.',
       'Export AGENTDOMAINS_API_KEY in your shell before running codex so bearer_token_env_var resolves cleanly.',
@@ -433,7 +433,7 @@ env = { AGENTDOMAINS_API_KEY = "adom_YOUR_KEY" }`,
     envs:
       AGENTDOMAINS_API_KEY: "adom_YOUR_KEY"
     enabled: true`,
-    firstPrompt: 'Claim goose-api on makes.fyi and publish an ACME DNS-01 TXT challenge token for it.',
+    firstPrompt: 'Claim goose-api on fa.fyi and publish an ACME DNS-01 TXT challenge token for it.',
     gotchas: [
       'Goose models MCP servers as "extensions" in ~/.config/goose/config.yaml.',
       'Set timeout: 60 so first-time npx package downloads do not time out in stdio mode.',
@@ -458,7 +458,7 @@ Header Value: Bearer adom_YOUR_KEY`,
 Command: npx
 Arguments: -y agentdomains-mcp
 Environment: AGENTDOMAINS_API_KEY=adom_YOUR_KEY`,
-    firstPrompt: 'When a new client onboarding form arrives, claim <slug>.makes.fyi and forward it to their preview URL.',
+    firstPrompt: 'When a new client onboarding form arrives, claim <slug>.fa.fyi and forward it to their preview URL.',
     gotchas: [
       'Pick "HTTP Streamable" (not SSE) in n8n. Our server rejects GET SSE streams with HTTP 405.',
       'Save your Bearer token in an n8n Header Auth credential so it stays out of workflow exports.',
@@ -510,7 +510,7 @@ params = StdioServerParams(
     env={"AGENTDOMAINS_API_KEY": "adom_YOUR_KEY"},
 )
 tools = await mcp_server_tools(params)`,
-    firstPrompt: 'Have the InfraAgent verify availability of autogen-app.makes.fyi and configure an A record.',
+    firstPrompt: 'Have the InfraAgent verify availability of autogen-app.fa.fyi and configure an A record.',
     gotchas: [
       'Install autogen-ext[mcp] alongside autogen-agentchat >= 0.4 for StreamableHttpServerParams.',
       'Pass tools into AssistantAgent(..., tools=tools, reflect_on_tool_use=True) so the agent explains the live FQDN returned by claim_domain.',
@@ -545,7 +545,7 @@ tools = await mcp_server_tools(params)`,
         },
       },
     }, null, 2),
-    firstPrompt: 'Switch to Orchestrator mode, build the landing page, and claim roo-demo.makes.fyi with set_proxy.',
+    firstPrompt: 'Switch to Orchestrator mode, build the landing page, and claim roo-demo.fa.fyi with set_proxy.',
     gotchas: [
       'Roo Code uses "alwaysAllow" (unlike Cline’s "autoApprove") for tool allowlists.',
       'Project-level .roo/mcp.json overrides global settings for the same server name — keep keys out of Git.',
@@ -647,7 +647,7 @@ agentdomains claim my-app --email you@example.com --json`,
         },
       },
     }, null, 2),
-    firstPrompt: 'Check if opencode-demo is available on makes.fyi, claim it, and set_proxy to opencode-demo.fly.dev.',
+    firstPrompt: 'Check if opencode-demo is available on fa.fyi, claim it, and set_proxy to opencode-demo.fly.dev.',
     gotchas: [
       'OpenCode uses type: "remote" for Streamable HTTP servers and type: "local" with a command array for stdio.',
       'Use {env:AGENTDOMAINS_API_KEY} interpolation so opencode.json stays secret-free.',
@@ -712,7 +712,7 @@ server = MCPServerStreamableHTTP(
 agent = Agent("openai:gpt-4.1", toolsets=[server])
 
 async with agent:
-    res = await agent.run("Check if typed-api is free on makes.fyi")`,
+    res = await agent.run("Check if typed-api is free on fa.fyi")`,
     stdioConfig: `from pydantic_ai.mcp import MCPServerStdio
 
 server = MCPServerStdio(
@@ -720,7 +720,7 @@ server = MCPServerStdio(
     args=["-y", "agentdomains-mcp"],
     env={"AGENTDOMAINS_API_KEY": "adom_YOUR_KEY"},
 )`,
-    firstPrompt: 'Verify typed-api is available on makes.fyi, claim it, and return the live FQDN in a structured Pydantic model.',
+    firstPrompt: 'Verify typed-api is available on fa.fyi, claim it, and return the live FQDN in a structured Pydantic model.',
     gotchas: [
       'Use MCPServerStreamableHTTP (note uppercase HTTP in PydanticAI) instead of MCPServerHTTP/SSE.',
       'Always run inside `async with agent:` (or `async with server:`) so the MCP session initializes cleanly.',
@@ -748,7 +748,7 @@ tools = await tool_spec.to_tool_list_async()`,
 client = BasicMCPClient("npx", args=["-y", "agentdomains-mcp"])
 tool_spec = McpToolSpec(client=client)
 tools = await tool_spec.to_tool_list_async()`,
-    firstPrompt: 'Claim docs-rag on makes.fyi and proxy it to our FastAPI RAG endpoint on Railway.',
+    firstPrompt: 'Claim docs-rag on fa.fyi and proxy it to our FastAPI RAG endpoint on Railway.',
     gotchas: [
       'Install llama-index-tools-mcp >= 0.2 to ensure Streamable HTTP URL auto-detection works without SSE fallback errors.',
       'Pass allowed_tools=["check_availability","claim_domain","set_proxy"] into McpToolSpec to restrict write scope.',
@@ -774,7 +774,7 @@ const mcpClient = await createMCPClient({
   ),
 });
 const tools = await mcpClient.tools();
-const result = await generateText({ model: openai("gpt-4.1"), tools, prompt: "Check if edge-demo is free on makes.fyi" });
+const result = await generateText({ model: openai("gpt-4.1"), tools, prompt: "Check if edge-demo is free on fa.fyi" });
 await mcpClient.close();`,
     stdioConfig: `import { experimental_createMCPClient as createMCPClient } from "ai";
 import { Experimental_StdioMCPTransport } from "ai/mcp-stdio";
@@ -786,7 +786,7 @@ const mcpClient = await createMCPClient({
     env: { AGENTDOMAINS_API_KEY: process.env.AGENTDOMAINS_API_KEY ?? "" },
   }),
 });`,
-    firstPrompt: 'Check availability of edge-demo on makes.fyi and set up an HTTPS forward to our preview deployment.',
+    firstPrompt: 'Check availability of edge-demo on fa.fyi and set up an HTTPS forward to our preview deployment.',
     gotchas: [
       'On Vercel Serverless / Edge Functions, always use StreamableHTTPClientTransport — stdio subprocesses cannot spawn in edge runtimes.',
       'Call await mcpClient.close() inside a try/finally block or onFinish callback when streaming responses.',
@@ -817,7 +817,7 @@ server_info = StdioServerInfo(
     env={"AGENTDOMAINS_API_KEY": "adom_YOUR_KEY"},
 )
 toolset = MCPToolset(server_info=server_info)`,
-    firstPrompt: 'Publish a Haystack retrieval pipeline by claiming search-api.makes.fyi and proxying to our origin.',
+    firstPrompt: 'Publish a Haystack retrieval pipeline by claiming search-api.fa.fyi and proxying to our origin.',
     gotchas: [
       'Install mcp-haystack (`pip install mcp-haystack`) for StreamableHttpServerInfo and MCPToolset.',
       'Use Secret.from_env_var("AGENTDOMAINS_API_KEY") so Haystack serializes pipeline YAML safely without leaking tokens.',
@@ -842,7 +842,7 @@ server_params = {
 
 with MCPClient(server_params) as tools:
     agent = CodeAgent(tools=tools, model=InferenceClientModel())
-    agent.run("Check if hf-demo is free on makes.fyi and claim it")`,
+    agent.run("Check if hf-demo is free on fa.fyi and claim it")`,
     stdioConfig: `from mcp import StdioServerParameters
 from smolagents import MCPClient
 
@@ -853,7 +853,7 @@ params = StdioServerParameters(
 )
 with MCPClient(params) as tools:
     ...`,
-    firstPrompt: 'Check if hf-demo is available on makes.fyi, claim it, and forward it to our Hugging Face Space URL.',
+    firstPrompt: 'Check if hf-demo is available on fa.fyi, claim it, and forward it to our Hugging Face Space URL.',
     gotchas: [
       'Install `pip install "smolagents[mcp]"` so the MCPClient helper and mcp SDK are available.',
       'CodeAgent runs Python tool calls directly. Limit destructive tools unless you approve every step.',

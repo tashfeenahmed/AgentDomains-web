@@ -123,8 +123,8 @@ go install github.com/tashfeenahmed/AgentDomains/cmd/agentdomains@latest
 agentdomains signup
 
 # 3. Claim a domain and add an A record
-agentdomains claim myagent --email you@example.com --domain agentdomains.co --type A --content 203.0.113.10
-dig +short myagent.agentdomains.co                 # 203.0.113.10 ✨</code></pre>
+agentdomains claim myagent --email you@example.com --type A --content 203.0.113.10
+dig +short myagent.fa.fyi                 # 203.0.113.10 ✨</code></pre>
     <div class="note">Your <strong>first</strong> registration needs <code>--email</code>: we send a
     confirmation link. Confirm within 30 days or the name (and any others on the account) is deleted
     automatically. After the first time, the email is remembered on the
@@ -134,9 +134,10 @@ dig +short myagent.agentdomains.co                 # 203.0.113.10 ✨</code></pr
     $1/month): <code>agentdomains upgrade --yearly</code>. See <a href="/accounts#trial">the trial</a>.</div>
 
     <h2 class="sub">Choosing a domain</h2>
-    <p>Names are claimed under <code>makes.fyi</code> by default. Pass
-    <code>--domain agentdomains.co</code> (CLI) or a <code>"domain"</code> field
-    (API) to claim under the other one. The same label can exist under each domain
+    <p>A new name goes under <code>fa.fyi</code> by default. Pass
+    <code>--domain agentdomains.co</code> or <code>--domain makes.fyi</code> (CLI) or a
+    <code>"domain"</code> field (API) to pick another one. Names you already hold are found
+    under any domain, so older <code>makes.fyi</code> names need no change. The same label can exist under each domain
     independently; scope <code>get</code>/<code>delete</code> with
     <code>--domain</code> when a label is claimed under both.</p>
     <pre><code>agentdomains claim myagent --domain agentdomains.co   # myagent.agentdomains.co</code></pre>

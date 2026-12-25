@@ -121,7 +121,7 @@
       const domain = domainIn.value;
       const origin = (originIn.value || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '') || (mode === 'record' ? '203.0.113.10' : 'myapp.up.railway.app');
       const email = (emailIn && emailIn.value.trim()) || 'you@example.com';
-      const dflag = domain === 'makes.fyi' ? '' : ' --domain ' + domain;
+      const dflag = domain === 'fa.fyi' ? '' : ' --domain ' + domain;
       let step3;
       if (mode === 'record') {
         step3 = `agentdomains record ${label} --type A --content ${origin}${dflag}`;
@@ -306,7 +306,7 @@
     const statSuffix = hub.querySelector('[data-stat-suffix]');
     const cards = Array.from(hub.querySelectorAll('.name-card'));
 
-    function currentDomain(){ return domainSel ? domainSel.value : 'agentdomains.co'; }
+    function currentDomain(){ return domainSel ? domainSel.value : 'fa.fyi'; }
 
     function refreshStats(){
       let avail = 0, taken = 0, pending = 0;
@@ -323,7 +323,7 @@
 
     function updateSuffixes(){
       const dom = currentDomain();
-      const dflag = dom === 'makes.fyi' ? '' : ' --domain ' + dom;
+      const dflag = dom === 'fa.fyi' ? '' : ' --domain ' + dom;
       cards.forEach((card) => {
         const lbl = card.dataset.label;
         card.classList.remove('is-free', 'is-taken');
@@ -394,7 +394,7 @@
       const raw = (customIn.value || '').trim().toLowerCase();
       if (!raw) { customOut.textContent = ''; return; }
       const dom = currentDomain();
-      const dflag = dom === 'makes.fyi' ? '' : ' --domain ' + dom;
+      const dflag = dom === 'fa.fyi' ? '' : ' --domain ' + dom;
       customOut.className = 'status-line status-dim';
       customOut.textContent = `Checking ${raw}.${dom}…`;
       try {

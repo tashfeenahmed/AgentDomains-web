@@ -12,7 +12,7 @@ export const HOST_GUIDES = [
     originHint: 'Your Hetzner Cloud public IPv4 (e.g. 203.0.113.10)',
     recommendation: 'Use an A record (and optional AAAA for IPv6) with Caddy or Certbot on your VPS. Edge proxy needs a hostname, not a bare IP.',
     serverSnippet: `# On your Hetzner VPS with Caddy installed (/etc/caddy/Caddyfile)
-hetzner-api.makes.fyi {
+hetzner-api.fa.fyi {
     reverse_proxy 127.0.0.1:8000
 }`,
     notes: [
@@ -32,7 +32,7 @@ hetzner-api.makes.fyi {
     recommendation: 'Point an A record at your Droplet IPv4. Let Caddy or Certbot issue a Let’s Encrypt cert via HTTP-01 or DNS-01.',
     serverSnippet: `# Allow HTTPS on Ubuntu Droplet & test Certbot DNS-01
 sudo ufw allow 443/tcp
-sudo certbot certonly --manual --preferred-challenges dns -d do-app.makes.fyi`,
+sudo certbot certonly --manual --preferred-challenges dns -d do-app.fa.fyi`,
     notes: [
       'Use a Reserved IP if you rebuild Droplets often. Or update the A record in one CLI call.',
       'For DigitalOcean App Platform (`*.ondigitalocean.app`), switch to `agentdomains proxy` instead of an A record.',
@@ -48,11 +48,11 @@ sudo certbot certonly --manual --preferred-challenges dns -d do-app.makes.fyi`,
     originHint: 'Your Fly app hostname (without https://)',
     recommendation: 'Use `agentdomains proxy` directly against `<app>.fly.dev`. You get instant edge HTTPS without running `fly certs add` or paying for a dedicated IPv4.',
     serverSnippet: `# Or if you prefer native Fly TLS termination via CNAME + fly certs:
-fly certs add fly-demo.makes.fyi
+fly certs add fly-demo.fa.fyi
 agentdomains record fly-demo --type CNAME --content my-agent-app.fly.dev`,
     notes: [
       'Pass `my-agent-app.fly.dev` without `https://` — `agentdomains proxy` takes a bare upstream hostname.',
-      'If your Fly app checks the Host header (e.g. Django ALLOWED_HOSTS or Rails hosts), add `fly-demo.makes.fyi` to the allowlist.',
+      'If your Fly app checks the Host header (e.g. Django ALLOWED_HOSTS or Rails hosts), add `fly-demo.fa.fyi` to the allowlist.',
     ],
   },
   {
@@ -83,7 +83,7 @@ curl -I https://my-service-production.up.railway.app`,
     recommendation: 'Use `agentdomains proxy` targeting `<service>.onrender.com` for immediate HTTPS on your custom makes.fyi or agentdomains.co hostname.',
     serverSnippet: `# Ensure your Render Web Service listens on $PORT (default 10000)
 # Then proxy straight to your .onrender.com origin:
-curl -sS https://render-bot.makes.fyi/health`,
+curl -sS https://render-bot.fa.fyi/health`,
     notes: [
       'Free Render web services spin down after 15 minutes of inactivity; keep health checks lightweight.',
       'For static sites on Render, `agentdomains proxy` preserves clean URLs without redirecting the browser bar.',
@@ -119,11 +119,11 @@ agentdomains record pi-lab --type A --content "$IP"`,
   caddy:
     image: caddy:2-alpine
     ports: ["80:80", "443:443"]
-    command: caddy reverse-proxy --from compose-app.makes.fyi --to app:3000
+    command: caddy reverse-proxy --from compose-app.fa.fyi --to app:3000
   app:
     build: .`,
     notes: [
-      'Using `caddy reverse-proxy --from compose-app.makes.fyi --to app:3000` needs zero Caddyfile for single-service stacks.',
+      'Using `caddy reverse-proxy --from compose-app.fa.fyi --to app:3000` needs zero Caddyfile for single-service stacks.',
       'Mount `/data` in Caddy so Let’s Encrypt certificates survive `docker compose down && up`.',
     ],
   },
@@ -155,11 +155,11 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ip
     serverSnippet: `# In next.config.mjs, allow your AgentDomains hostname for Server Actions if proxied:
 export default {
   experimental: {
-    serverActions: { allowedOrigins: ['next-demo.makes.fyi'] }
+    serverActions: { allowedOrigins: ['next-demo.fa.fyi'] }
   }
 };`,
     notes: [
-      'Set `NEXTAUTH_URL=https://next-demo.makes.fyi` (or Auth.js `AUTH_URL`) so OAuth callbacks match your public hostname.',
+      'Set `NEXTAUTH_URL=https://next-demo.fa.fyi` (or Auth.js `AUTH_URL`) so OAuth callbacks match your public hostname.',
       'For self-hosted Next.js on a VPS, run `next start -p 3000` behind Caddy with an A record.',
     ],
   },
@@ -177,7 +177,7 @@ app.set('trust proxy', true);
 app.get('/health', (req, res) => res.json({ host: req.hostname, proto: req.protocol }));`,
     notes: [
       'Without `app.set("trust proxy", true)`, secure cookies (`cookie.secure = true`) and rate-limiters reading `X-Forwarded-For` will misbehave.',
-      'Update CORS `origin` allowlists to include `https://express-api.makes.fyi`.',
+      'Update CORS `origin` allowlists to include `https://express-api.fa.fyi`.',
     ],
   },
   {
@@ -191,7 +191,7 @@ app.get('/health', (req, res) => res.json({ host: req.hostname, proto: req.proto
     recommendation: 'Point an A record at your Linux server. Serve HTTPS directly with Go `autocert` and skip external proxies.',
     serverSnippet: `m := &autocert.Manager{
     Prompt: autocert.AcceptTOS,
-    HostPolicy: autocert.HostWhitelist("go-service.makes.fyi"),
+    HostPolicy: autocert.HostWhitelist("go-service.fa.fyi"),
     Cache: autocert.DirCache("/var/cache/certs"),
 }
 srv := &http.Server{Addr: ":443", TLSConfig: m.TLSConfig(), Handler: mux}
@@ -214,7 +214,7 @@ log.Fatal(srv.ListenAndServeTLS("", ""))`,
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)`,
     notes: [
       'Never run Flask’s built-in development server directly on the public internet — serve through Gunicorn (`gunicorn app:app`).',
-      'ProxyFix ensures `url_for(..., _external=True)` produces `https://flask-demo.makes.fyi/...`.',
+      'ProxyFix ensures `url_for(..., _external=True)` produces `https://flask-demo.fa.fyi/...`.',
     ],
   },
   {
@@ -227,8 +227,8 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)`,
     originHint: 'Your Django deployment hostname',
     recommendation: 'Use `agentdomains proxy` for PaaS Django apps or an A record + Caddy for VPS deploys. Remember to update `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.',
     serverSnippet: `# settings.py
-ALLOWED_HOSTS = ["django-app.makes.fyi", "django-app.up.railway.app"]
-CSRF_TRUSTED_ORIGINS = ["https://django-app.makes.fyi"]
+ALLOWED_HOSTS = ["django-app.fa.fyi", "django-app.up.railway.app"]
+CSRF_TRUSTED_ORIGINS = ["https://django-app.fa.fyi"]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")`,
     notes: [
       'Forgetting `CSRF_TRUSTED_ORIGINS` is the #1 cause of 403 errors on Django admin login behind an HTTPS edge proxy.',
@@ -245,11 +245,11 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")`,
     originHint: 'Your Rails Puma/Thruster host',
     recommendation: 'Use `agentdomains proxy` for Fly.io/Render/Railway Rails apps, or an A record when deploying via Kamal to a VPS. Whitelist the hostname in `config.hosts`.',
     serverSnippet: `# config/environments/production.rb
-config.hosts << "rails-demo.makes.fyi"
+config.hosts << "rails-demo.fa.fyi"
 config.assume_ssl = true`,
     notes: [
       'Rails 7.1+ `config.assume_ssl = true` works cleanly behind the AgentDomains HTTPS edge proxy.',
-      'For ActionCable WebSockets over custom domains, include `https://rails-demo.makes.fyi` in `config.action_cable.allowed_request_origins`.',
+      'For ActionCable WebSockets over custom domains, include `https://rails-demo.fa.fyi` in `config.action_cable.allowed_request_origins`.',
     ],
   },
   {
@@ -262,7 +262,7 @@ config.assume_ssl = true`,
     originHint: 'Your Laravel VPS IP (or Forge/Cloud/Fly hostname for proxy)',
     recommendation: 'Point an A record at your VPS or proxy a PaaS app. Set `APP_URL` and `TrustProxies` in Laravel.',
     serverSnippet: `# .env
-APP_URL=https://laravel-app.makes.fyi
+APP_URL=https://laravel-app.fa.fyi
 # In bootstrap/app.php (Laravel 11+):
 $middleware->trustProxies(at: '*');`,
     notes: [
@@ -283,7 +283,7 @@ $middleware->trustProxies(at: '*');`,
 let listener = tokio::net::TcpListener::bind("127.0.0.1:8080").await?;
 axum::serve(listener, app).await?;`,
     notes: [
-      'Add `tower_http::cors::CorsLayer` allowing `https://axum-api.makes.fyi` if a browser SPA calls your Rust API.',
+      'Add `tower_http::cors::CorsLayer` allowing `https://axum-api.fa.fyi` if a browser SPA calls your Rust API.',
       'Axum works cleanly with HTTP/2 and WebSockets behind Caddy or Traefik.',
     ],
   },
@@ -297,7 +297,7 @@ axum::serve(listener, app).await?;`,
     originHint: 'Your GPU server IP (always put bearer auth in front!)',
     recommendation: 'Point an A record at your GPU box. Add HTTPS and Bearer auth in Caddy before forwarding to port 11434.',
     serverSnippet: `# /etc/caddy/Caddyfile — protect Ollama with a Bearer token!
-ollama-node.makes.fyi {
+ollama-node.fa.fyi {
     @unauth not header Authorization "Bearer YOUR_SECRET_TOKEN"
     respond @unauth 401
     reverse_proxy 127.0.0.1:11434
@@ -334,7 +334,7 @@ ollama-node.makes.fyi {
     originHint: 'Your Caddy server public IPv4',
     recommendation: 'Set an A record pointing to your Caddy host. Caddy automatically obtains and renews Let’s Encrypt TLS certificates on first request with zero extra configuration.',
     serverSnippet: `# /etc/caddy/Caddyfile
-caddy-edge.makes.fyi {
+caddy-edge.fa.fyi {
     encode zstd gzip
     reverse_proxy 127.0.0.1:3000
 }`,
@@ -354,7 +354,7 @@ caddy-edge.makes.fyi {
     recommendation: 'Point an A record at your Nginx VPS. Run `certbot --nginx` or DNS-01 via `agentdomains txt` for HTTPS.',
     serverSnippet: `server {
     listen 80;
-    server_name nginx-box.makes.fyi;
+    server_name nginx-box.fa.fyi;
     location / {
         proxy_pass http://127.0.0.1:8080;
         proxy_set_header Host $host;
@@ -378,7 +378,7 @@ caddy-edge.makes.fyi {
     recommendation: 'Point an A record at your Traefik host. Add a `Host` router label with an ACME resolver.',
     serverSnippet: `labels:
   - "traefik.enable=true"
-  - "traefik.http.routers.app.rule=Host(\`traefik-gw.makes.fyi\`)"
+  - "traefik.http.routers.app.rule=Host(\`traefik-gw.fa.fyi\`)"
   - "traefik.http.routers.app.entrypoints=websecure"
   - "traefik.http.routers.app.tls.certresolver=le"`,
     notes: [
@@ -394,7 +394,7 @@ caddy-edge.makes.fyi {
     defaultLabel: 'coolify-box',
     defaultOrigin: '203.0.113.70',
     originHint: 'Your Coolify server public IPv4',
-    recommendation: 'Point an A record to your Coolify VPS IP. Then paste `https://coolify-box.makes.fyi` into Coolify Domains.',
+    recommendation: 'Point an A record to your Coolify VPS IP. Then paste `https://coolify-box.fa.fyi` into Coolify Domains.',
     serverSnippet: `# Point apex and a sub-label for staging apps on the same Coolify box:
 agentdomains record coolify-box --type A --content 203.0.113.70
 agentdomains record coolify-box --type A --host api --content 203.0.113.70`,
@@ -411,7 +411,7 @@ agentdomains record coolify-box --type A --host api --content 203.0.113.70`,
     defaultLabel: 'dokploy-srv',
     defaultOrigin: '203.0.113.71',
     originHint: 'Your Dokploy VPS public IPv4',
-    recommendation: 'Point an A record at your Dokploy IP. Add `dokploy-srv.makes.fyi` in Domains and turn HTTPS on.',
+    recommendation: 'Point an A record at your Dokploy IP. Add `dokploy-srv.fa.fyi` in Domains and turn HTTPS on.',
     serverSnippet: `# Expose both the Dokploy panel and an app under one claimed subdomain:
 agentdomains record dokploy-srv --type A --content 203.0.113.71
 agentdomains record dokploy-srv --type A --host panel --content 203.0.113.71`,
@@ -432,7 +432,7 @@ agentdomains record dokploy-srv --type A --host panel --content 203.0.113.71`,
     serverSnippet: `# config/deploy.yml
 proxy:
   ssl: true
-  host: kamal-app.makes.fyi
+  host: kamal-app.fa.fyi
   app_port: 3000`,
     notes: [
       'Kamal 2 uses `kamal-proxy` with built-in Let’s Encrypt HTTP-01 — no Traefik or Nginx setup needed.',
@@ -465,7 +465,7 @@ agentdomains proxy ec2-node my-alb-123456.us-east-1.elb.amazonaws.com`,
     originHint: 'Your Lightsail Static IPv4',
     recommendation: 'Attach a Lightsail Static IP and add an A record. Enable HTTPS with Caddy or `bncert-tool`.',
     serverSnippet: `# Open HTTPS in Lightsail Networking tab, then verify DNS:
-dig +short A lightsail-app.makes.fyi`,
+dig +short A lightsail-app.fa.fyi`,
     notes: [
       'For Lightsail Container Services (`*.cs.amazonlightsail.com`), use `agentdomains proxy` directly against the service hostname.',
       'Lightsail Static IPs are free while attached to a running instance.',
@@ -554,7 +554,7 @@ if (req.headers['x-supabase-signature'] !== process.env.WEBHOOK_SECRET) {
 }`,
     notes: [
       'Supabase Database Webhooks require valid HTTPS TLS certificates — AgentDomains edge proxy provides trusted TLS automatically.',
-      'You can also point `supa-hooks.makes.fyi` at a Supabase Edge Function host or your own FastAPI/Express receiver.',
+      'You can also point `supa-hooks.fa.fyi` at a Supabase Edge Function host or your own FastAPI/Express receiver.',
     ],
   },
   {
@@ -567,7 +567,7 @@ if (req.headers['x-supabase-signature'] !== process.env.WEBHOOK_SECRET) {
     originHint: 'Your billing/webhook backend hostname',
     recommendation: 'Use `agentdomains proxy` for a trusted Stripe webhook URL. You get automatic HTTPS with no SSL setup.',
     serverSnippet: `# Register the endpoint in Stripe Dashboard → Developers → Webhooks:
-# Endpoint URL: https://stripe-hook.makes.fyi/webhooks/stripe
+# Endpoint URL: https://stripe-hook.fa.fyi/webhooks/stripe
 # Always pass the raw unparsed request body to stripe.webhooks.constructEvent()`,
     notes: [
       'Stripe rejects self-signed certs and non-443 ports. AgentDomains edge HTTPS passes Stripe checks right away.',
@@ -582,9 +582,9 @@ if (req.headers['x-supabase-signature'] !== process.env.WEBHOOK_SECRET) {
     defaultLabel: 'gh-hooks',
     defaultOrigin: 'ci-bot.fly.dev',
     originHint: 'Your GitHub App or webhook bot hostname',
-    recommendation: 'Use `agentdomains proxy` so GitHub delivers `push`, `pull_request`, and `check_run` events over verified HTTPS to `https://gh-hooks.makes.fyi/webhook`.',
+    recommendation: 'Use `agentdomains proxy` so GitHub delivers `push`, `pull_request`, and `check_run` events over verified HTTPS to `https://gh-hooks.fa.fyi/webhook`.',
     serverSnippet: `# Verify X-Hub-Signature-256 HMAC SHA-256 on every GitHub webhook payload
-# Payload URL: https://gh-hooks.makes.fyi/webhook
+# Payload URL: https://gh-hooks.fa.fyi/webhook
 # Content type: application/json`,
     notes: [
       'Never turn off SSL verification in GitHub Webhook settings — AgentDomains provides valid Cloudflare-backed edge TLS automatically.',
@@ -601,9 +601,9 @@ if (req.headers['x-supabase-signature'] !== process.env.WEBHOOK_SECRET) {
     originHint: 'Your TwiML/Media Streams backend hostname',
     recommendation: 'Use `agentdomains proxy` for TwiML webhooks. Use an A record and Caddy for high-volume Media Streams WebSockets.',
     serverSnippet: `# Set your Twilio Phone Number "A call comes in" webhook to:
-# https://twilio-voice.makes.fyi/voice (HTTP POST)`,
+# https://twilio-voice.fa.fyi/voice (HTTP POST)`,
     notes: [
-      'Twilio signs the exact public HTTPS URL. Check signatures against your `makes.fyi` host, not the origin host.',
+      'Twilio signs the exact public HTTPS URL. Check signatures against your `fa.fyi` host, not the origin host.',
       'Always validate `X-Twilio-Signature` so unauthenticated callers cannot trigger outbound calls or SMS.',
     ],
   },
@@ -615,7 +615,7 @@ if (req.headers['x-supabase-signature'] !== process.env.WEBHOOK_SECRET) {
     defaultLabel: 'clerk-sync',
     defaultOrigin: 'auth-sync.up.railway.app',
     originHint: 'Your user-sync backend hostname',
-    recommendation: 'Use `agentdomains proxy` to give Clerk/Svix a clean HTTPS URL (`https://clerk-sync.makes.fyi/api/webhooks/clerk`) for `user.created` and `session.created` events.',
+    recommendation: 'Use `agentdomains proxy` to give Clerk/Svix a clean HTTPS URL (`https://clerk-sync.fa.fyi/api/webhooks/clerk`) for `user.created` and `session.created` events.',
     serverSnippet: `// Verify Svix headers (svix-id, svix-timestamp, svix-signature) using the raw body
 const wh = new Webhook(process.env.CLERK_WEBHOOK_SECRET);
 const evt = wh.verify(rawBody, svixHeaders);`,
@@ -634,12 +634,12 @@ const evt = wh.verify(rawBody, svixHeaders);`,
     originHint: 'Your Shopify Remix/Node app hostname',
     recommendation: 'Use `agentdomains proxy` for your Shopify App URL and webhooks. Skip rotating tunnel links.',
     serverSnippet: `# shopify.app.toml
-application_url = "https://shop-app.makes.fyi"
+application_url = "https://shop-app.fa.fyi"
 [auth]
-redirect_urls = ["https://shop-app.makes.fyi/auth/callback"]`,
+redirect_urls = ["https://shop-app.fa.fyi/auth/callback"]`,
     notes: [
       'Shopify requires valid HTTPS on port 443 and checks `X-Shopify-Hmac-Sha256` against the raw POST body.',
-      'A stable `makes.fyi` hostname prevents you from updating `shopify.app.toml` every time a local tunnel restarts.',
+      'A stable `fa.fyi` hostname prevents you from updating `shopify.app.toml` every time a local tunnel restarts.',
     ],
   },
   {
@@ -650,7 +650,7 @@ redirect_urls = ["https://shop-app.makes.fyi/auth/callback"]`,
     defaultLabel: 'replit-demo',
     defaultOrigin: 'my-repl.replit.app',
     originHint: 'Your deployed Replit *.replit.app hostname',
-    recommendation: 'Deploy your Repl to `*.replit.app`, then run `agentdomains proxy`. Visitors see a clean `makes.fyi` URL.',
+    recommendation: 'Deploy your Repl to `*.replit.app`, then run `agentdomains proxy`. Visitors see a clean `fa.fyi` URL.',
     serverSnippet: `# Test your Replit deployment is awake before proxying:
 curl -I https://my-repl.replit.app`,
     notes: [
@@ -713,12 +713,12 @@ agentdomains forward v0-proto https://v0-my-prototype.vercel.app`,
     defaultLabel: 'cs-preview',
     defaultOrigin: 'studious-space-xxxx-3000.app.github.dev',
     originHint: 'Your public Codespaces forwarded port hostname',
-    recommendation: 'Set your Codespaces port to Public, then run `agentdomains proxy`. Share `cs-preview.makes.fyi` instead of a long `.github.dev` URL.',
+    recommendation: 'Set your Codespaces port to Public, then run `agentdomains proxy`. Share `cs-preview.fa.fyi` instead of a long `.github.dev` URL.',
     serverSnippet: `# Make port 3000 public from inside your Codespace terminal:
 gh codespace ports visibility 3000:public -c "$CODESPACE_NAME"`,
     notes: [
       'Private Codespaces ports redirect to GitHub OAuth login — webhooks require setting port visibility to `public`.',
-      'Keep `cs-preview.makes.fyi` after stopping a Codespace. Point it at your next Codespace or staging server.',
+      'Keep `cs-preview.fa.fyi` after stopping a Codespace. Point it at your next Codespace or staging server.',
     ],
   },
   {
@@ -729,7 +729,7 @@ gh codespace ports visibility 3000:public -c "$CODESPACE_NAME"`,
     defaultLabel: 'ts-node',
     defaultOrigin: 'mybox.tail9a2f1.ts.net',
     originHint: 'Your Tailscale Funnel *.ts.net hostname',
-    recommendation: 'Enable `tailscale funnel 3000`, then run `agentdomains proxy ts-node mybox.tail9a2f1.ts.net`. You get Tailscale’s NAT traversal PLUS a clean memorable `makes.fyi` hostname!',
+    recommendation: 'Enable `tailscale funnel 3000`, then run `agentdomains proxy ts-node mybox.tail9a2f1.ts.net`. You get Tailscale’s NAT traversal PLUS a clean memorable `fa.fyi` hostname!',
     serverSnippet: `# Expose local port 3000 via Tailscale Funnel:
 tailscale funnel --bg 3000
 # Then put AgentDomains in front of your *.ts.net hostname:
@@ -791,7 +791,7 @@ cloudflared tunnel --url http://localhost:3000
 # Terminal 2: point your stable AgentDomains hostname at the generated *.trycloudflare.com host
 agentdomains proxy local-dev random-words.trycloudflare.com`,
     notes: [
-      'When `cloudflared` generates a new URL, run `agentdomains proxy` once. Your `local-dev.makes.fyi` URL never changes.',
+      'When `cloudflared` generates a new URL, run `agentdomains proxy` once. Your `local-dev.fa.fyi` URL never changes.',
       'Zero interstitial warning page, valid HTTPS, and 100% free during the 30-day trial.',
     ],
   },

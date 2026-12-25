@@ -82,15 +82,15 @@ const domainProp = {
   domain: {
     type: "string",
     description:
-      "Which domain to act under: 'makes.fyi' (the default), 'agentdomains.co' or 'fa.fyi'. " +
-      "The same label can exist under each, so pass this whenever you are not using the default.",
+      "Which domain to act under: 'fa.fyi' (the default for a new name), 'agentdomains.co' or 'makes.fyi'. " +
+      "The same label can exist under each, so pass this for a new name on another domain, or when you hold the same label under two.",
   },
 };
 
 const labelProp = {
   label: {
     type: "string",
-    description: "The subdomain label, without the domain suffix (e.g. 'myapp' for myapp.makes.fyi).",
+    description: "The subdomain label, without the domain suffix (e.g. 'myapp' for myapp.fa.fyi).",
   },
 };
 
@@ -198,7 +198,7 @@ const TOOLS = [
   {
     name: "claim_domain",
     description:
-      "Register a subdomain (label.makes.fyi, label.agentdomains.co or label.fa.fyi) on this account, optionally creating its " +
+      "Register a subdomain (label.fa.fyi, label.agentdomains.co or label.fa.fyi) on this account, optionally creating its " +
       "first DNS record in the same call. An email is required the first time an account registers a name: pass " +
       "'email' here or call attach_email first; the name is reaped if that email is not confirmed within 30 days. " +
       "Until the email is confirmed (or the account is on Pro) an account can hold ONE name: a second claim answers " +

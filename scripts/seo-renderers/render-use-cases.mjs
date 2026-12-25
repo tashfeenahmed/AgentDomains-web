@@ -174,7 +174,7 @@ export function buildUseCasePages() {
               resp: { ok: true, fqdn, origin: u.origin, https: `https://${fqdn}` },
             };
 
-    const dflag = u.domain === 'makes.fyi' ? '' : ` --domain ${u.domain}`;
+    const dflag = u.domain === 'fa.fyi' ? '' : ` --domain ${u.domain}`;
     const teardownGha = `name: Teardown ${u.label}
 on:
   workflow_dispatch:
@@ -190,7 +190,7 @@ jobs:
         run: |
           curl -fsSL -X DELETE \\
             -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
-            "https://api.agentdomains.co/v1/subdomains/${u.label}${u.domain === 'makes.fyi' ? '' : '?domain=' + u.domain}"
+            "https://api.agentdomains.co/v1/subdomains/${u.label}${u.domain === 'fa.fyi' ? '' : '?domain=' + u.domain}"
       # Or with the Go CLI:
       # agentdomains delete ${u.label}${dflag}`;
 

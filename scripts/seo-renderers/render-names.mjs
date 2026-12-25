@@ -50,7 +50,7 @@ function renderClaimFlowSvg(sampleLabel, titleText) {
     <rect x="636" y="30" width="64" height="20" rx="5" fill="#00CC74"/>
     <text x="668" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">STEP 03</text>
     <text x="636" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Live Edge HTTPS</text>
-    <text x="636" y="100" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#00995A">https://${esc(lbl)}.agentdomains.co</text>
+    <text x="636" y="100" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#00995A">https://${esc(lbl)}.fa.fyi</text>
   </svg>
   <p class="diagram-caption">Click any card below to check live availability and claim it in your browser or CLI.</p>
 </div>`;
@@ -69,7 +69,7 @@ function renderNicheRoutingGuide(cat) {
           useCaseLabel: 'Autonomous AI Agent Blueprint',
           rule1: `Keep ${cat.name} hostnames short and clear so MCP clients, webhook senders, and humans read them fast.`,
           rule2: `Use \`agentdomains proxy\` for PaaS origins like \`${l0}.fly.dev\`. Edge TLS terminates on port 443 with no certificate setup.`,
-          rule3: `Pair \`${l1}.agentdomains.co\` for production traffic with \`${l2}.agentdomains.co\` for isolated prompt or tool tests.`,
+          rule3: `Pair \`${l1}.fa.fyi\` for production traffic with \`${l2}.fa.fyi\` for isolated prompt or tool tests.`,
         }
       : bucket === 'Dev & Infra'
         ? {
@@ -78,7 +78,7 @@ function renderNicheRoutingGuide(cat) {
             guideLabel: 'Hetzner VPS + ACME DNS-01 Playbook',
             useCaseHref: '/use-cases/stripe-webhook-testing',
             useCaseLabel: 'Webhook & API Routing Blueprint',
-            rule1: `Use predictable ${cat.name} names like \`${l0}.agentdomains.co\` in CI pipelines, webhook dashboards, and OAuth allowlists.`,
+            rule1: `Use predictable ${cat.name} names like \`${l0}.fa.fyi\` in CI pipelines, webhook dashboards, and OAuth allowlists.`,
             rule2: `Point an \`A\` record at a bare VPS IPv4 address, or use \`agentdomains proxy\` when your service runs on Railway, Render, or Fly.io.`,
             rule3: `Publish \`_acme-challenge\` TXT tokens with \`agentdomains txt\` when your firewall blocks port 80.`,
           }
@@ -88,15 +88,15 @@ function renderNicheRoutingGuide(cat) {
             guideLabel: 'Railway Edge Proxy Playbook',
             useCaseHref: '/use-cases/vibe-coding-demos',
             useCaseLabel: 'Live Demo Shipping Blueprint',
-            rule1: `Pick a short ${cat.name} label like \`${l0}.agentdomains.co\` so visitors can type it from slides, chat links, or QR codes.`,
+            rule1: `Pick a short ${cat.name} label like \`${l0}.fa.fyi\` so visitors can type it from slides, chat links, or QR codes.`,
             rule2: `Start with \`agentdomains forward\` while your preview URL moves between hosts. Switch to \`agentdomains proxy\` to keep your hostname in the address bar.`,
             rule3: `Claim a name free for 30 days with no card, and up to 10 when you confirm your email. Move active builds to Pro ($10/year for 100 names).`,
           };
 
   const cmdSample =
     bucket === 'Dev & Infra'
-      ? `agentdomains claim ${l0} --email you@example.com --domain agentdomains.co --type A --content ${bucketConfig.originA}`
-      : `agentdomains claim ${l0} --email you@example.com --domain agentdomains.co && agentdomains proxy ${l0} ${bucketConfig.originA} --domain agentdomains.co`;
+      ? `agentdomains claim ${l0} --email you@example.com --type A --content ${bucketConfig.originA}`
+      : `agentdomains claim ${l0} --email you@example.com && agentdomains proxy ${l0} ${bucketConfig.originA}`;
 
   return `<section aria-labelledby="routing-guide-heading">
   <h2 id="routing-guide-heading">How to name &amp; route <span class="g">${esc(cat.name)}</span></h2>
@@ -117,7 +117,7 @@ function renderNicheRoutingGuide(cat) {
         <h3>Quick Launch Command</h3>
         <span class="badge checking">CLI / MCP</span>
       </div>
-      <p style="font-size:.9rem;margin:0 0 .65rem">Claim <code>${esc(l0)}.agentdomains.co</code> and attach your origin in one line:</p>
+      <p style="font-size:.9rem;margin:0 0 .65rem">Claim <code>${esc(l0)}.fa.fyi</code> and attach your origin in one line:</p>
       <div class="code-box" style="margin:0 0 .75rem">
         <div class="code-head">
           <span>${esc(cat.name)} launch</span>
@@ -148,7 +148,7 @@ export function buildNamesPages() {
     },
     {
       q: 'Can the same label exist on both makes.fyi and agentdomains.co?',
-      a: 'Yes. Both suffixes are separate namespaces. If my-bot.makes.fyi is taken, my-bot.agentdomains.co can still be free.',
+      a: 'Yes. Both suffixes are separate namespaces. If my-bot.fa.fyi is taken, my-bot.agentdomains.co can still be free.',
     },
     {
       q: 'How many names can I claim on one account?',
@@ -161,7 +161,7 @@ export function buildNamesPages() {
   const hubHtml = `
     <span class="eyebrow">45 Live Subdomain Availability Hubs</span>
     <h1>Live <span class="g">Subdomain Ideas</span> &amp; Availability</h1>
-    <p class="lede">Browse ${totalLabels}+ short labels across 45 categories. Check live status on <code>agentdomains.co</code> and <code>makes.fyi</code> and claim in your browser or CLI.</p>
+    <p class="lede">Browse ${totalLabels}+ short labels across 45 categories. Check live status on <code>fa.fyi</code>, <code>agentdomains.co</code> and <code>makes.fyi</code> and claim in your browser or CLI.</p>
     ${renderSpecStrip([
       { icon: 'globe', label: 'Curated Labels', value: `${totalLabels}+ Names`, tone: 'green' },
       { icon: 'layers', label: 'Categories', value: `${NAME_CATEGORIES.length} Hubs` },
@@ -252,7 +252,7 @@ export function buildNamesPages() {
       ${renderSpecStrip([
         { icon: 'globe', label: 'Curated Ideas', value: `${cat.labels.length} Labels`, tone: 'green' },
         { icon: 'bolt', label: 'Live API', value: 'Real-Time Check' },
-        { icon: 'tag', label: 'Namespaces', value: '.agentdomains.co / .fyi', tone: 'lime' },
+        { icon: 'tag', label: 'Namespaces', value: '3 domains', tone: 'lime' },
         { icon: 'card', label: 'Trial Cost', value: '$0 / 30 Days' },
       ])}
 
@@ -268,14 +268,15 @@ export function buildNamesPages() {
           <div class="live-stat avail"><span class="lbl">Available</span><span class="val" data-stat-avail>0</span></div>
           <div class="live-stat taken"><span class="lbl">Taken</span><span class="val" data-stat-taken>0</span></div>
           <div class="live-stat"><span class="lbl">Unchecked</span><span class="val" data-stat-pending>${cat.labels.length}</span></div>
-          <div class="live-stat"><span class="lbl">Active Suffix</span><span class="val" data-stat-suffix>.agentdomains.co</span></div>
+          <div class="live-stat"><span class="lbl">Active Suffix</span><span class="val" data-stat-suffix>.fa.fyi</span></div>
         </div>
 
         <div class="widget-grid">
           <div class="field">
             <label for="names-domain">Domain Namespace</label>
             <select id="names-domain" data-names-domain>
-              <option value="agentdomains.co">.agentdomains.co (default)</option>
+              <option value="fa.fyi">.fa.fyi (default)</option>
+              <option value="agentdomains.co">.agentdomains.co</option>
               <option value="makes.fyi">.makes.fyi</option>
             </select>
           </div>
@@ -293,13 +294,13 @@ export function buildNamesPages() {
           ${cat.labels
             .map(
               (lbl) => `<div class="name-card" data-label="${esc(lbl)}">
-            <div class="name-fqdn">${esc(lbl)}.agentdomains.co</div>
+            <div class="name-fqdn">${esc(lbl)}.fa.fyi</div>
             <div class="name-meta">
               <span class="badge checking">unchecked</span>
               <div class="name-actions">
                 <button type="button" class="copy-btn" data-check-one>CHECK</button>
-                <button type="button" class="copy-btn" data-copy="agentdomains claim ${esc(lbl)} --email you@example.com --domain agentdomains.co">COPY</button>
-                <a class="claim-link" data-claim-link href="/search?q=${encodeURIComponent(lbl)}&amp;domain=agentdomains.co" data-umami-event="claim_from_seo" data-umami-event-location="${esc(pagePath)}">CLAIM →</a>
+                <button type="button" class="copy-btn" data-copy="agentdomains claim ${esc(lbl)} --email you@example.com">COPY</button>
+                <a class="claim-link" data-claim-link href="/search?q=${encodeURIComponent(lbl)}&amp;domain=fa.fyi" data-umami-event="claim_from_seo" data-umami-event-location="${esc(pagePath)}">CLAIM →</a>
               </div>
             </div>
           </div>`
@@ -336,7 +337,7 @@ export function buildNamesPages() {
       html: renderPage({
         path: pagePath,
         title: fitTitle(`${cat.name} Subdomain Ideas | AgentDomains`, `${cat.name} Subdomains | AgentDomains`),
-        description: `Check live availability for ${cat.labels.length}+ short ${cat.name} subdomains on agentdomains.co and makes.fyi. Claim in browser or CLI.`,
+        description: `Check live availability for ${cat.labels.length}+ short ${cat.name} subdomains on fa.fyi, agentdomains.co and makes.fyi. Claim in browser or CLI.`,
         activeNav: 'names',
         ctaPrefill: cat.labels[0],
         breadcrumbs,
