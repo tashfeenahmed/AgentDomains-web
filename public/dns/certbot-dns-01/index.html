@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Certbot Manual &amp; Hooked DNS-01 Guide — AgentDomains</title>
-<meta name="description" content="Automate Certbot --manual-auth-hook and --manual-cleanup-hook with agentdomains txt and agentdomains unrecord for unattended renewals. Includes DNS anatomy…">
+<title>Certbot Manual &amp; Hooked DNS-01 Guide | AgentDomains</title>
+<meta name="description" content="Automate Certbot --manual-auth-hook and --manual-cleanup-hook with agentdomains txt and agentdomains unrecord for unattended renewals. With examples.">
 <link rel="canonical" href="https://agentdomains.co/dns/certbot-dns-01">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Certbot Manual &amp; Hooked DNS-01 Guide — AgentDomains">
-<meta property="og:description" content="Automate Certbot --manual-auth-hook and --manual-cleanup-hook with agentdomains txt and agentdomains unrecord for unattended renewals. Includes DNS anatomy…">
+<meta property="og:title" content="Certbot Manual &amp; Hooked DNS-01 Guide | AgentDomains">
+<meta property="og:description" content="Automate Certbot --manual-auth-hook and --manual-cleanup-hook with agentdomains txt and agentdomains unrecord for unattended renewals. With examples.">
 <meta property="og:url" content="https://agentdomains.co/dns/certbot-dns-01">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Certbot Manual &amp; Hooked DNS-01 Guide — AgentDomains">
-<meta name="twitter:description" content="Automate Certbot --manual-auth-hook and --manual-cleanup-hook with agentdomains txt and agentdomains unrecord for unattended renewals. Includes DNS anatomy…">
+<meta name="twitter:title" content="Certbot Manual &amp; Hooked DNS-01 Guide | AgentDomains">
+<meta name="twitter:description" content="Automate Certbot --manual-auth-hook and --manual-cleanup-hook with agentdomains txt and agentdomains unrecord for unattended renewals. With examples.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -326,33 +326,37 @@
 
       <h2>Related <span class="g">DNS &amp; SSL Guides</span></h2>
       <div class="grid four">
-        <a class="card" href="/dns/acme-dns-01-challenge">
+        <a class="card" href="/dns/hsts-subdomains">
           <span class="kicker">SSL / ACME</span>
-          <h3>ACME DNS-01 Challenge</h3>
-          <p>Prove domain control to Let’s Encrypt with a TXT record at <code>_acme-challenge.&lt;hostname&gt;</code>. Works behind NAT and for wildcards.</p>
+          <h3>HSTS and Subdomain Security</h3>
+          <p>Learn how HSTS enforces HTTPS and why you should skip <code>includeSubDomains</code> until every sub-label has TLS.</p>
         </a>
-        <a class="card" href="/dns/http-01-vs-dns-01-ssl">
+        <a class="card" href="/dns/caa-records">
           <span class="kicker">SSL / ACME</span>
-          <h3>HTTP-01 vs DNS-01 SSL Validation</h3>
-          <p>Compare HTTP-01 (port 80) and DNS-01 (<code>_acme-challenge</code> TXT) for Let’s Encrypt TLS. Or skip both with edge proxy.</p>
+          <h3>CAA Records and Certificate Issuance</h3>
+          <p>Learn how CAA records control which CAs can issue TLS certs and how ACME checks parent zones.</p>
         </a>
-        <a class="card" href="/dns/wildcard-ssl-subdomains">
+        <a class="card" href="/dns/tls-sni-explained">
           <span class="kicker">SSL / ACME</span>
-          <h3>Wildcard SSL on Subdomains</h3>
-          <p>Issue a single <code>*.myapp.makes.fyi</code> TLS certificate covering unlimited deeper sub-labels (<code>a.myapp.makes.fyi</code>, <code>b.myapp.makes.fyi</code>) via ACME DNS-01.</p>
+          <h3>TLS SNI (Server Name Indication)</h3>
+          <p>Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains.</p>
         </a>
-        <a class="card" href="/dns/lets-encrypt-rate-limits">
+        <a class="card" href="/dns/acme-txt-cleanup">
           <span class="kicker">SSL / ACME</span>
-          <h3>Let’s Encrypt Rate Limits on Subdomains</h3>
-          <p>Avoid Let’s Encrypt weekly rate limits. Test with staging ACME first, or use AgentDomains edge proxy.</p>
+          <h3>Cleaning Up Spent ACME TXT Records</h3>
+          <p>Use <code>agentdomains unrecord &lt;label&gt; &lt;record-id&gt;</code> or <code>delete_record</code> to delete individual spent <code>_acme-challenge</code> TXT tokens without touching your subdomain.</p>
         </a>
       </div>
     
+  <h2>See <span class="g">also</span></h2>
+  <div class="btn-row">
+    <a class="btn ghost" href="/guides/digitalocean-droplet">Point a name at a DigitalOcean droplet</a>
+  </div>
   <section class="cta-band" aria-label="Claim an agent domain">
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/#domain-input" data-umami-event="seo_cta_claim" data-umami-event-location="/dns/certbot-dns-01">Claim in Browser →</a>

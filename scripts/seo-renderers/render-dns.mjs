@@ -8,8 +8,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   codeBox,
-  renderFaqs,
-} from '../seo-lib/layout.mjs';
+  renderFaqs, fitDesc, ringRelated } from '../seo-lib/layout.mjs';
 import { renderSpecStrip, renderFilterPills } from '../seo-lib/visuals.mjs';
 import { DNS_TOPICS } from '../seo-data/dns-topics.mjs';
 
@@ -118,7 +117,7 @@ export function buildDnsPages() {
     priority: '0.9',
     html: renderPage({
       path: hubPath,
-      title: 'DNS, SSL & Edge Proxy Reference — AgentDomains',
+      title: 'DNS, SSL & Edge Proxy Reference | AgentDomains',
       description: 'Engineering reference for ACME DNS-01, CNAME vs A records, NS delegation, TTL, reverse proxies, and MCP JSON-RPC payloads.',
       activeNav: 'dns',
       breadcrumbs: hubBreadcrumbs,
@@ -173,10 +172,7 @@ export function buildDnsPages() {
       },
     ];
 
-    const related = DNS_TOPICS.filter((x) => x.slug !== d.slug && x.category === d.category)
-      .concat(DNS_TOPICS.slice((idx + 1) % DNS_TOPICS.length, (idx + 5) % DNS_TOPICS.length))
-      .filter((v, i, a) => v.slug !== d.slug && a.findIndex((x) => x.slug === v.slug) === i)
-      .slice(0, 4);
+    const related = ringRelated(DNS_TOPICS, d, (x) => x.category);
 
     const bodyHtml = `
       <span class="eyebrow">${esc(d.category)} · DNS &amp; TLS Reference</span>
@@ -277,8 +273,8 @@ export function buildDnsPages() {
       priority: '0.7',
       html: renderPage({
         path: pagePath,
-        title: fitTitle(`${d.name} Guide — AgentDomains`, `${d.name} | AgentDomains`),
-        description: `${d.summary} Includes DNS anatomy diagram, syntax validator, and CLI, curl, and MCP payloads.`,
+        title: fitTitle(`${d.name} Guide | AgentDomains`, `${d.name} | AgentDomains`),
+        description: fitDesc(`${d.summary} With a diagram, a syntax checker, and CLI, curl and MCP examples.`, `${d.summary} With examples and a syntax checker.`, `${d.summary} With examples.`, d.summary),
         activeNav: 'dns',
         breadcrumbs,
         jsonLdGraph: [

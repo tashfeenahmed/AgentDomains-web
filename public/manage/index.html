@@ -213,6 +213,9 @@
   .name-foot{display:flex;justify-content:flex-end;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
   .confirm{margin-top:.8rem;padding:.8rem 1rem;border-radius:12px;background:var(--red-soft)}
   .confirm .plan-btns{margin-top:.6rem}
+  .waiting{background:var(--mint);border-radius:18px;padding:1rem 1.4rem;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+  .waiting[hidden]{display:none}
+  .waiting p{margin:0;font-weight:600;overflow-wrap:anywhere}
   .empty{font-size:1.05rem;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.3rem 1.4rem;margin:0}
   .empty a{color:var(--energy-d);font-weight:600}
 
@@ -347,6 +350,7 @@
         <b>not set up yet</b> point nowhere: pick a URL, a server IP or an app host to fix that.
         A forward or proxy replaces the name's A, AAAA and CNAME records.</p>
       </div>
+      <div class="waiting" id="waiting" hidden><p id="waiting-t"></p><button class="btn sm" type="button" id="waiting-go">Add them now</button></div>
       <div class="claim-err" id="list-err" role="alert"></div>
       <div class="names" id="names"></div>
     </section>
@@ -601,7 +605,7 @@
       renderUsage();
       $('s-email').textContent = who.email ? who.email + (who.email_verified ? '' : ' (not confirmed yet)') : '-';
       let note = '';
-      if (who.email && !who.email_verified) note = 'Confirm the link we emailed you, or the account and its names are deleted.';
+      if (who.email && !who.email_verified) note = 'Confirm the link we emailed you to hold more than one name. Without it, the account and its names are deleted.';
       if (who.expires_at && !who.email_verified) note += ' Deadline: ' + new Date(who.expires_at * 1000).toLocaleDateString() + '.';
       $('s-note').textContent = note.trim();
       $('upgrade').hidden = pro;
@@ -613,7 +617,7 @@
       const d = new Date(typeof t === 'number' ? (t < 1e12 ? t * 1000 : t) : t);
       return isNaN(d) ? null : d;
     }
-    function cap(){ return who.max_subdomains || who.quota || 0; }
+    function cap(){ return Math.min(who.quota || Infinity, who.max_subdomains || Infinity) % Infinity || 0; }
     function renderUsage(){
       const used = typeof who.used === 'number' ? who.used : names.length;
       const n = cap();
@@ -670,10 +674,38 @@
       }
     }
 
+    // Names picked on /search that the account could not hold yet (one name
+    // until the email is confirmed or the account pays).
+    function waitingNames(){
+      try { const w = JSON.parse(localStorage.getItem('ad-waiting')); return w && who && w.account === who.account_id && Array.isArray(w.names) ? w.names : []; } catch (e) { return []; }
+    }
+    function renderWaiting(){
+      const w = waitingNames(), ready = who && (who.email_verified || who.plan === 'pro');
+      $('waiting').hidden = !w.length;
+      const list = w.map(c => c.label + '.' + c.domain).join(', ');
+      $('waiting-t').textContent = ready ? 'Ready to add: ' + list : 'Waiting for you to confirm your email: ' + list;
+      $('waiting-go').hidden = !ready;
+    }
+    $('waiting-go').addEventListener('click', async () => {
+      const b = $('waiting-go'), bad = [];
+      const left = waitingNames();
+      b.disabled = true; $('list-err').textContent = '';
+      while (left.length) {
+        const c = left[0];
+        try { await api('POST', '/v1/subdomains', key, { label: c.label, domain: c.domain }); }
+        catch (ex) { bad.push(c.label + '.' + c.domain + ': ' + ex.message); if (!ex.status || ex.status === 429 || ex.status >= 500) break; }
+        left.shift();
+        try { left.length ? localStorage.setItem('ad-waiting', JSON.stringify({ account: who.account_id, names: left })) : localStorage.removeItem('ad-waiting'); } catch (e) {}
+      }
+      await loadNames();
+      $('list-err').textContent = bad.join(' ');
+      b.disabled = false;
+    });
+
     function renderNames(){
       const box = $('names');
       $('s-idle').textContent = names.length ? String(names.filter(sd => !working(sd)).length) : '-';
-      renderUsage();
+      renderUsage(); renderWaiting();
       if (!names.length) {
         box.innerHTML = '<p class="empty">No names yet. <a href="/" style="text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px">Check a name on the homepage</a> and claim it with this key\'s email.</p>';
         return;

@@ -121,8 +121,11 @@
 agentdomains whoami                                  # state: verified once confirmed</code></pre>
     <p>You can also (re)send the link any time with <code>agentdomains email you@example.com</code>.
     If the account is never confirmed within 30 days, it and all its names are removed automatically
-    by a background job and the names are released. One account can hold up to ten names at once,
-    during the trial too.</p>
+    by a background job and the names are released. </p>
+    <p><strong>Before the email is confirmed</strong> an account can hold one name, and that name cannot
+    use <a href="/delegation">your own nameservers</a>. Confirm it and the account can hold up to ten names
+    at once, during the trial too. Pro accounts can hold 100 without waiting. The API answers
+    <code>403</code> with <code>"code": "email_not_confirmed"</code> when a limit stops you.</p>
     <h2 id="trial">The 30-day trial</h2>
     <ul>
       <li><strong>Day 1:</strong> sign up and claim. No card. An agent can do both on its own.</li>

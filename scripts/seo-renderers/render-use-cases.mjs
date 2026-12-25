@@ -6,8 +6,7 @@ import {
   fitTitle,
   renderPage,
   breadcrumbSchema,
-  codeBox,
-} from '../seo-lib/layout.mjs';
+  codeBox, fitDesc } from '../seo-lib/layout.mjs';
 import { renderSpecStrip, renderFilterPills } from '../seo-lib/visuals.mjs';
 import { USE_CASES } from '../seo-data/use-cases.mjs';
 
@@ -126,7 +125,7 @@ export function buildUseCasePages() {
     priority: '0.9',
     html: renderPage({
       path: hubPath,
-      title: 'Agent Workflow Blueprints (30 Flows) — AgentDomains',
+      title: 'Agent Workflow Blueprints (30 Flows) | AgentDomains',
       description: 'Copy-paste MCP tool transcripts, sequence diagrams, and CI teardown jobs for PR previews, Stripe webhooks, OAuth, bots, and remote MCP.',
       activeNav: 'use-cases',
       breadcrumbs: hubBreadcrumbs,
@@ -283,8 +282,8 @@ jobs:
       priority: '0.8',
       html: renderPage({
         path: pagePath,
-        title: fitTitle(`${u.name} Blueprint — AgentDomains`, `${u.name} | AgentDomains`),
-        description: `${u.summary} Includes a 4-step MCP transcript, sequence diagram, and CI teardown job.`,
+        title: fitTitle(`${u.name} Blueprint | AgentDomains`, `${u.name} | AgentDomains`),
+        description: fitDesc(`${u.summary} With a 4-step MCP transcript, a diagram, and a CI cleanup job.`, `${u.summary} With an MCP transcript and a diagram.`, u.summary),
         activeNav: 'use-cases',
         ctaPrefill: u.label,
         breadcrumbs,

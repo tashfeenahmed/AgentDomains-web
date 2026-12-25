@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HTTPS Domain for Twilio Voice &amp; SMS Webhooks — AgentDomains</title>
-<meta name="description" content="Give Twilio Voice &amp; SMS Webhooks a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes Edge HTTPS Proxy config and live check.">
+<title>HTTPS URL for Twilio Voice &amp; SMS Webhooks | AgentDomains</title>
+<meta name="description" content="Give Twilio Voice &amp; SMS Webhooks a working HTTPS hostname in 3 commands, with a config to copy. Free for 30 days, no card.">
 <link rel="canonical" href="https://agentdomains.co/guides/twilio-webhooks">
 <meta property="og:type" content="article">
-<meta property="og:title" content="HTTPS Domain for Twilio Voice &amp; SMS Webhooks — AgentDomains">
-<meta property="og:description" content="Give Twilio Voice &amp; SMS Webhooks a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes Edge HTTPS Proxy config and live check.">
+<meta property="og:title" content="HTTPS URL for Twilio Voice &amp; SMS Webhooks | AgentDomains">
+<meta property="og:description" content="Give Twilio Voice &amp; SMS Webhooks a working HTTPS hostname in 3 commands, with a config to copy. Free for 30 days, no card.">
 <meta property="og:url" content="https://agentdomains.co/guides/twilio-webhooks">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTTPS Domain for Twilio Voice &amp; SMS Webhooks — AgentDomains">
-<meta name="twitter:description" content="Give Twilio Voice &amp; SMS Webhooks a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes Edge HTTPS Proxy config and live check.">
+<meta name="twitter:title" content="HTTPS URL for Twilio Voice &amp; SMS Webhooks | AgentDomains">
+<meta name="twitter:description" content="Give Twilio Voice &amp; SMS Webhooks a working HTTPS hostname in 3 commands, with a config to copy. Free for 30 days, no card.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -358,6 +358,16 @@ agentdomains proxy twilio-voice voice-agent.fly.dev --domain agentdomains.co</co
 
       <h2>Related <span class="g">Host Playbooks</span></h2>
       <div class="grid four">
+        <a class="card" href="/guides/clerk-webhooks">
+          <span class="kicker">Webhooks &amp; SaaS</span>
+          <h3>Clerk Webhooks (Svix)</h3>
+          <p>Use <code>agentdomains proxy</code> to give Clerk/Svix a clean HTTPS URL (<code>https://clerk-sync.makes.fyi/api/webhooks/clerk</code>) for <code>user.created</code> and <code>session.created</code> events.</p>
+        </a>
+        <a class="card" href="/guides/shopify-webhooks">
+          <span class="kicker">Webhooks &amp; SaaS</span>
+          <h3>Shopify App &amp; Webhooks</h3>
+          <p>Use <code>agentdomains proxy</code> for your Shopify App URL and webhooks. Skip rotating tunnel links.</p>
+        </a>
         <a class="card" href="/guides/supabase-webhooks">
           <span class="kicker">Webhooks &amp; SaaS</span>
           <h3>Supabase Webhooks &amp; Edge Functions</h3>
@@ -368,23 +378,18 @@ agentdomains proxy twilio-voice voice-agent.fly.dev --domain agentdomains.co</co
           <h3>Stripe Webhooks</h3>
           <p>Use <code>agentdomains proxy</code> for a trusted Stripe webhook URL. You get automatic HTTPS with no SSL setup.</p>
         </a>
-        <a class="card" href="/guides/github-webhooks">
-          <span class="kicker">Webhooks &amp; SaaS</span>
-          <h3>GitHub Webhooks</h3>
-          <p>Use <code>agentdomains proxy</code> so GitHub delivers <code>push</code>, <code>pull_request</code>, and <code>check_run</code> events over verified HTTPS to <code>https://gh-hooks.makes.fyi/webhook</code>.</p>
-        </a>
-        <a class="card" href="/guides/clerk-webhooks">
-          <span class="kicker">Webhooks &amp; SaaS</span>
-          <h3>Clerk Webhooks (Svix)</h3>
-          <p>Use <code>agentdomains proxy</code> to give Clerk/Svix a clean HTTPS URL (<code>https://clerk-sync.makes.fyi/api/webhooks/clerk</code>) for <code>user.created</code> and <code>session.created</code> events.</p>
-        </a>
       </div>
     
+  <h2>See <span class="g">also</span></h2>
+  <div class="btn-row">
+    <a class="btn ghost" href="/use-cases/whatsapp-webhooks">HTTPS webhook for WhatsApp</a>
+    <a class="btn ghost" href="/use-cases/ai-voice-agent-webhooks">HTTPS webhooks for voice agents</a>
+  </div>
   <section class="cta-band" aria-label="Claim an agent domain">
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/search?q=twilio-voice&domain=agentdomains.co" data-umami-event="seo_cta_claim" data-umami-event-location="/guides/twilio-webhooks">Claim in Browser →</a>

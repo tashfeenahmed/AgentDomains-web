@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cloudflare Edge TLS &amp; HTTPS Guide — AgentDomains</title>
-<meta name="description" content="See how set_proxy handles TLS 1.3 at the edge and forwards traffic to your origin hostname. Includes DNS anatomy diagram, syntax validator, and CLI, curl,…">
+<title>Cloudflare Edge TLS &amp; HTTPS Guide | AgentDomains</title>
+<meta name="description" content="See how set_proxy handles TLS 1.3 at the edge and forwards traffic to your origin hostname. With a diagram, a syntax checker, and CLI, curl and MCP examples.">
 <link rel="canonical" href="https://agentdomains.co/dns/cloudflare-edge-tls">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Cloudflare Edge TLS &amp; HTTPS Guide — AgentDomains">
-<meta property="og:description" content="See how set_proxy handles TLS 1.3 at the edge and forwards traffic to your origin hostname. Includes DNS anatomy diagram, syntax validator, and CLI, curl,…">
+<meta property="og:title" content="Cloudflare Edge TLS &amp; HTTPS Guide | AgentDomains">
+<meta property="og:description" content="See how set_proxy handles TLS 1.3 at the edge and forwards traffic to your origin hostname. With a diagram, a syntax checker, and CLI, curl and MCP examples.">
 <meta property="og:url" content="https://agentdomains.co/dns/cloudflare-edge-tls">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cloudflare Edge TLS &amp; HTTPS Guide — AgentDomains">
-<meta name="twitter:description" content="See how set_proxy handles TLS 1.3 at the edge and forwards traffic to your origin hostname. Includes DNS anatomy diagram, syntax validator, and CLI, curl,…">
+<meta name="twitter:title" content="Cloudflare Edge TLS &amp; HTTPS Guide | AgentDomains">
+<meta name="twitter:description" content="See how set_proxy handles TLS 1.3 at the edge and forwards traffic to your origin hostname. With a diagram, a syntax checker, and CLI, curl and MCP examples.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -326,16 +326,6 @@
 
       <h2>Related <span class="g">DNS &amp; SSL Guides</span></h2>
       <div class="grid four">
-        <a class="card" href="/dns/reverse-proxy-vs-url-forwarding">
-          <span class="kicker">Edge Routing</span>
-          <h3>Reverse Proxy vs URL Forwarding</h3>
-          <p>Reverse proxy (<code>set_proxy</code>) serves your origin under your domain with HTTPS. URL forwarding (<code>set_forward</code>) sends a 301 or 302 redirect.</p>
-        </a>
-        <a class="card" href="/dns/301-vs-302-redirects">
-          <span class="kicker">Edge Routing</span>
-          <h3>301 vs 302 HTTP Redirects</h3>
-          <p>302 is temporary and easy to change (our default). 301 is permanent and browsers cache it hard.</p>
-        </a>
         <a class="card" href="/dns/cors-reverse-proxy">
           <span class="kicker">Edge Routing</span>
           <h3>CORS Behind a Reverse Proxy</h3>
@@ -346,13 +336,23 @@
           <h3>WebSockets &amp; SSE Through Reverse Proxies</h3>
           <p>Keep long-lived <code>wss://</code> WebSocket connections and AI token Server-Sent Events (SSE) streaming cleanly over HTTPS.</p>
         </a>
+        <a class="card" href="/dns/x-forwarded-for-headers">
+          <span class="kicker">Edge Routing</span>
+          <h3>X-Forwarded-For &amp; Proxy Headers</h3>
+          <p>Configure Express, FastAPI, Django, and Rails to trust <code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> behind edge TLS proxies.</p>
+        </a>
+        <a class="card" href="/dns/custom-port-reverse-proxy">
+          <span class="kicker">Edge Routing</span>
+          <h3>Mapping Port 443 to Custom App Ports</h3>
+          <p>Turn <code>http://203.0.113.10:8080</code> or <code>:3000</code> into a clean <code>https://myapp.makes.fyi</code> URL without ugly port numbers in links.</p>
+        </a>
       </div>
     
   <section class="cta-band" aria-label="Claim an agent domain">
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/#domain-input" data-umami-event="seo_cta_claim" data-umami-event-location="/dns/cloudflare-edge-tls">Claim in Browser →</a>

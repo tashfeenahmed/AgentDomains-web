@@ -90,7 +90,7 @@ function renderNicheRoutingGuide(cat) {
             useCaseLabel: 'Live Demo Shipping Blueprint',
             rule1: `Pick a short ${cat.name} label like \`${l0}.agentdomains.co\` so visitors can type it from slides, chat links, or QR codes.`,
             rule2: `Start with \`agentdomains forward\` while your preview URL moves between hosts. Switch to \`agentdomains proxy\` to keep your hostname in the address bar.`,
-            rule3: `Claim up to 10 ${cat.name} names free for 30 days with no card. Move active builds to Pro ($10/year for 100 names).`,
+            rule3: `Claim a name free for 30 days with no card, and up to 10 when you confirm your email. Move active builds to Pro ($10/year for 100 names).`,
           };
 
   const cmdSample =
@@ -152,7 +152,7 @@ export function buildNamesPages() {
     },
     {
       q: 'How many names can I claim on one account?',
-      a: 'Claim up to 10 names on the 30-day card-free trial. Upgrade to Pro ($10/yr) for up to 100 names.',
+      a: 'The 30-day trial needs no card: one name right away, and up to 10 when you confirm your email. Upgrade to Pro ($10/yr) for up to 100 names.',
     },
   ];
 
@@ -195,7 +195,7 @@ export function buildNamesPages() {
     priority: '0.9',
     html: renderPage({
       path: hubPath,
-      title: 'Live Subdomain Ideas & Checker — AgentDomains',
+      title: 'Live Subdomain Ideas & Checker | AgentDomains',
       description: 'Browse 45 developer and AI subdomain categories with live availability checks and 1-click browser or CLI claiming.',
       activeNav: 'names',
       breadcrumbs: hubBreadcrumbs,
@@ -335,7 +335,7 @@ export function buildNamesPages() {
       priority: '0.7',
       html: renderPage({
         path: pagePath,
-        title: fitTitle(`${cat.name} Subdomain Ideas — AgentDomains`, `${cat.name} Subdomains | AgentDomains`),
+        title: fitTitle(`${cat.name} Subdomain Ideas | AgentDomains`, `${cat.name} Subdomains | AgentDomains`),
         description: `Check live availability for ${cat.labels.length}+ short ${cat.name} subdomains on agentdomains.co and makes.fyi. Claim in browser or CLI.`,
         activeNav: 'names',
         ctaPrefill: cat.labels[0],

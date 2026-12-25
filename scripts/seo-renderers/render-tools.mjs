@@ -118,7 +118,7 @@ export function buildToolPages() {
     priority: '0.9',
     html: renderPage({
       path: hubPath,
-      title: 'Free MCP, DNS & Domain Tools — AgentDomains',
+      title: 'Free MCP, DNS & Domain Tools | AgentDomains',
       description: 'Three free browser tools: Universal MCP Config Builder with live handshake tester, DNS & ACME DNS-01 Debugger, and Domain TCO Calculator.',
       activeNav: 'tools',
       breadcrumbs: hubBreadcrumbs,
@@ -273,7 +273,7 @@ export function buildToolPages() {
     priority: '0.9',
     html: renderPage({
       path: t1Path,
-      title: 'Universal MCP Config Builder & Tester — AgentDomains',
+      title: 'Universal MCP Config Builder & Tester | AgentDomains',
       description: 'Build verified MCP configs for Claude Code, Cursor, VS Code, Windsurf, Codex, Zed, and SDKs. Test live Streamable HTTP handshakes.',
       activeNav: 'tools',
       breadcrumbs: t1Bc,
@@ -369,7 +369,7 @@ export function buildToolPages() {
     priority: '0.9',
     html: renderPage({
       path: t2Path,
-      title: 'Live DNS & ACME DNS-01 Checker — AgentDomains',
+      title: 'Live DNS & ACME DNS-01 Checker | AgentDomains',
       description: 'Free browser DNS and ACME DNS-01 debugger querying Cloudflare 1.1.1.1 and Google 8.8.8.8 DoH for A, AAAA, CNAME, TXT, NS, and ACME records.',
       activeNav: 'tools',
       breadcrumbs: t2Bc,
@@ -491,7 +491,7 @@ export function buildToolPages() {
     priority: '0.9',
     html: renderPage({
       path: t3Path,
-      title: 'Agent Domain Cost (TCO) Calculator — AgentDomains',
+      title: 'Agent Domain Cost (TCO) Calculator | AgentDomains',
       description: 'Compare 30-day, 1-year, and 3-year costs across AgentDomains, Cloudflare, Porkbun, Namecheap, ngrok, and x402 with a live SVG chart.',
       activeNav: 'tools',
       breadcrumbs: t3Bc,

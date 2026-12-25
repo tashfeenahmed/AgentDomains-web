@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>URL forwarding — AgentDomains Docs</title>
-<meta name="description" content="Forward an AgentDomains name to any URL with a real HTTP redirect at the edge, on valid HTTPS. Path preservation, 301 vs 302, and record replacement.">
+<title>URL Forwarding: 301 or 302, and How to Set It Up</title>
+<meta name="description" content="Send a name to any URL with one command. When to use a 301 or a 302 redirect, how paths and HTTPS are handled, and how to undo it.">
 <link rel="canonical" href="https://docs.agentdomains.co/forwarding">
-<meta property="og:title" content="URL forwarding — AgentDomains Docs">
-<meta property="og:description" content="Forward an AgentDomains name to any URL with a real HTTP redirect at the edge, on valid HTTPS. Path preservation, 301 vs 302, and record replacement.">
+<meta property="og:title" content="URL Forwarding: 301 or 302, and How to Set It Up">
+<meta property="og:description" content="Send a name to any URL with one command. When to use a 301 or a 302 redirect, how paths and HTTPS are handled, and how to undo it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.agentdomains.co/forwarding">
 <meta property="og:site_name" content="AgentDomains">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for the sites your agents build.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="URL forwarding — AgentDomains Docs">
-<meta name="twitter:description" content="Forward an AgentDomains name to any URL with a real HTTP redirect at the edge, on valid HTTPS. Path preservation, 301 vs 302, and record replacement.">
+<meta name="twitter:title" content="URL Forwarding: 301 or 302, and How to Set It Up">
+<meta name="twitter:description" content="Send a name to any URL with one command. When to use a 301 or a 302 redirect, how paths and HTTPS are handled, and how to undo it.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for the sites your agents build.">
 <script type="application/ld+json">
@@ -27,8 +27,8 @@
     {
       "@type": "TechArticle",
       "@id": "https://docs.agentdomains.co/forwarding#article",
-      "headline": "URL forwarding — AgentDomains Docs",
-      "description": "Forward an AgentDomains name to any URL with a real HTTP redirect at the edge, on valid HTTPS. Path preservation, 301 vs 302, and record replacement.",
+      "headline": "URL Forwarding: 301 or 302, and How to Set It Up",
+      "description": "Send a name to any URL with one command. When to use a 301 or a 302 redirect, how paths and HTTPS are handled, and how to undo it.",
       "url": "https://docs.agentdomains.co/forwarding",
       "mainEntityOfPage": "https://docs.agentdomains.co/forwarding",
       "inLanguage": "en",
@@ -125,6 +125,14 @@ agentdomains forward me https://dest.com --no-preserve-path # land on target roo
 agentdomains unforward me                                   # remove the forward</code></pre>
     <p>The request path and query are preserved by default
     (<code>me.makes.fyi/blog?x=1</code> → <code>…/blog?x=1</code>).</p>
+    <h2 id="301-or-302">301 or 302?</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Redirect</th><th>Meaning</th><th>Use it when</th></tr>
+      <tr><td><code>302</code> (default)</td><td>Temporary. Browsers ask again each time.</td><td>The target can change, for example a demo or a preview.</td></tr>
+      <tr><td><code>301</code> (<code>--permanent</code>)</td><td>Permanent. Browsers remember it, and search engines move to the target URL.</td><td>The old address will never be used for anything else.</td></tr>
+    </table></div>
+    <p>Not sure? Keep the 302. A browser that saw a 301 can keep using it after you change the forward.</p>
+    <h2 id="records">What happens to records</h2>
     <p><strong>A forward takes the hostname over.</strong> Any A/AAAA/CNAME sitting on the
     label itself is deleted as part of the call — at the DNS provider and here — and handed
     back as <code>replaced_records</code>, which the CLI prints. So claiming a name with a

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TLS SNI (Server Name Indication) Guide — AgentDomains</title>
-<meta name="description" content="Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains. Includes DNS anatomy diagram, syntax validator, and CLI, curl, and MCP…">
+<title>TLS SNI (Server Name Indication) Guide | AgentDomains</title>
+<meta name="description" content="Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains. With a diagram, a syntax checker, and CLI, curl and MCP examples.">
 <link rel="canonical" href="https://agentdomains.co/dns/tls-sni-explained">
 <meta property="og:type" content="article">
-<meta property="og:title" content="TLS SNI (Server Name Indication) Guide — AgentDomains">
-<meta property="og:description" content="Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains. Includes DNS anatomy diagram, syntax validator, and CLI, curl, and MCP…">
+<meta property="og:title" content="TLS SNI (Server Name Indication) Guide | AgentDomains">
+<meta property="og:description" content="Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains. With a diagram, a syntax checker, and CLI, curl and MCP examples.">
 <meta property="og:url" content="https://agentdomains.co/dns/tls-sni-explained">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TLS SNI (Server Name Indication) Guide — AgentDomains">
-<meta name="twitter:description" content="Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains. Includes DNS anatomy diagram, syntax validator, and CLI, curl, and MCP…">
+<meta name="twitter:title" content="TLS SNI (Server Name Indication) Guide | AgentDomains">
+<meta name="twitter:description" content="Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains. With a diagram, a syntax checker, and CLI, curl and MCP examples.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -322,6 +322,11 @@
 
       <h2>Related <span class="g">DNS &amp; SSL Guides</span></h2>
       <div class="grid four">
+        <a class="card" href="/dns/acme-txt-cleanup">
+          <span class="kicker">SSL / ACME</span>
+          <h3>Cleaning Up Spent ACME TXT Records</h3>
+          <p>Use <code>agentdomains unrecord &lt;label&gt; &lt;record-id&gt;</code> or <code>delete_record</code> to delete individual spent <code>_acme-challenge</code> TXT tokens without touching your subdomain.</p>
+        </a>
         <a class="card" href="/dns/acme-dns-01-challenge">
           <span class="kicker">SSL / ACME</span>
           <h3>ACME DNS-01 Challenge</h3>
@@ -337,18 +342,17 @@
           <h3>Wildcard SSL on Subdomains</h3>
           <p>Issue a single <code>*.myapp.makes.fyi</code> TLS certificate covering unlimited deeper sub-labels (<code>a.myapp.makes.fyi</code>, <code>b.myapp.makes.fyi</code>) via ACME DNS-01.</p>
         </a>
-        <a class="card" href="/dns/lets-encrypt-rate-limits">
-          <span class="kicker">SSL / ACME</span>
-          <h3>Let’s Encrypt Rate Limits on Subdomains</h3>
-          <p>Avoid Let’s Encrypt weekly rate limits. Test with staging ACME first, or use AgentDomains edge proxy.</p>
-        </a>
       </div>
     
+  <h2>See <span class="g">also</span></h2>
+  <div class="btn-row">
+    <a class="btn ghost" href="/guides/traefik">Traefik with DNS-01 certificates</a>
+  </div>
   <section class="cta-band" aria-label="Claim an agent domain">
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/#domain-input" data-umami-event="seo_cta_claim" data-umami-event-location="/dns/tls-sni-explained">Claim in Browser →</a>

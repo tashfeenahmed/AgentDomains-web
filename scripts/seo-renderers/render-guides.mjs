@@ -8,8 +8,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   codeBox,
-  renderFaqs,
-} from '../seo-lib/layout.mjs';
+  renderFaqs, fitDesc, ringRelated } from '../seo-lib/layout.mjs';
 import { renderSpecStrip, renderFilterPills } from '../seo-lib/visuals.mjs';
 import { HOST_GUIDES } from '../seo-data/guides.mjs';
 
@@ -159,7 +158,7 @@ export function buildGuidePages() {
     priority: '0.9',
     html: renderPage({
       path: hubPath,
-      title: 'Host & Origin Playbooks (45 Platforms) — AgentDomains',
+      title: 'Host & Origin Playbooks (45 Platforms) | AgentDomains',
       description: 'Point agentdomains.co and makes.fyi hostnames at Hetzner, Fly.io, Railway, Render, FastAPI, Next.js, Ollama, Caddy, Stripe webhooks, and 36 more hosts.',
       activeNav: 'guides',
       breadcrumbs: hubBreadcrumbs,
@@ -208,10 +207,7 @@ export function buildGuidePages() {
       step3,
     ].join('\n');
 
-    const related = HOST_GUIDES.filter((other) => other.slug !== g.slug && other.group === g.group)
-      .concat(HOST_GUIDES.slice((idx + 1) % HOST_GUIDES.length, (idx + 5) % HOST_GUIDES.length))
-      .filter((v, i, a) => v.slug !== g.slug && a.findIndex((x) => x.slug === v.slug) === i)
-      .slice(0, 4);
+    const related = ringRelated(HOST_GUIDES, g, (x) => x.group);
 
     const faqs = [
       {
@@ -345,8 +341,10 @@ export function buildGuidePages() {
       priority: '0.8',
       html: renderPage({
         path: pagePath,
-        title: fitTitle(`HTTPS Domain for ${g.name} — AgentDomains`, `${g.name} Domain Guide | AgentDomains`),
-        description: `Give ${g.name} a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes ${modeLabel} config and live check.`,
+        title: g.group === 'Webhooks & SaaS'
+          ? fitTitle(`HTTPS URL for ${g.name} | AgentDomains`, `HTTPS URL for ${g.name}`)
+          : fitTitle(`${g.name}: Custom Domain with HTTPS | AgentDomains`, `${g.name}: Custom Domain with HTTPS`),
+        description: fitDesc(`Give ${g.name} a working HTTPS hostname in 3 commands: ${modeLabel} setup, a config to copy, and a live check. Free for 30 days, no card.`, `Give ${g.name} a working HTTPS hostname in 3 commands, with a config to copy. Free for 30 days, no card.`),
         activeNav: 'guides',
         ctaPrefill: g.defaultLabel,
         breadcrumbs,

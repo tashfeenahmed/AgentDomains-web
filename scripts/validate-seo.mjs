@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { LASTMOD } from './seo-lib/layout.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -162,7 +163,7 @@ for (const sm of childSitemaps) {
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   const lastmods = [...xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
   if (locs.length === 0) errors.push(`${sm}: Contains 0 URLs`);
-  if (lastmods.some((d) => d !== '2026-11-26')) errors.push(`${sm}: Found lastmod != 2026-11-26`);
+  if (lastmods.some((d) => d !== LASTMOD)) errors.push(`${sm}: Found lastmod != ${LASTMOD}`);
   for (const loc of locs) {
     if (!loc.startsWith('https://agentdomains.co/')) errors.push(`${sm}: Invalid host in ${loc}`);
     if (sitemapUrls.has(loc)) errors.push(`${sm}: Duplicate sitemap URL ${loc}`);

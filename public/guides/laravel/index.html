@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HTTPS Domain for Laravel (PHP) — AgentDomains</title>
-<meta name="description" content="Give Laravel (PHP) a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes A Record + DNS-01 config and live check.">
+<title>Laravel (PHP): Custom Domain with HTTPS | AgentDomains</title>
+<meta name="description" content="Give Laravel (PHP) a working HTTPS hostname in 3 commands: A Record + DNS-01 setup, a config to copy, and a live check. Free for 30 days, no card.">
 <link rel="canonical" href="https://agentdomains.co/guides/laravel">
 <meta property="og:type" content="article">
-<meta property="og:title" content="HTTPS Domain for Laravel (PHP) — AgentDomains">
-<meta property="og:description" content="Give Laravel (PHP) a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes A Record + DNS-01 config and live check.">
+<meta property="og:title" content="Laravel (PHP): Custom Domain with HTTPS | AgentDomains">
+<meta property="og:description" content="Give Laravel (PHP) a working HTTPS hostname in 3 commands: A Record + DNS-01 setup, a config to copy, and a live check. Free for 30 days, no card.">
 <meta property="og:url" content="https://agentdomains.co/guides/laravel">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTTPS Domain for Laravel (PHP) — AgentDomains">
-<meta name="twitter:description" content="Give Laravel (PHP) a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes A Record + DNS-01 config and live check.">
+<meta name="twitter:title" content="Laravel (PHP): Custom Domain with HTTPS | AgentDomains">
+<meta name="twitter:description" content="Give Laravel (PHP) a working HTTPS hostname in 3 commands: A Record + DNS-01 setup, a config to copy, and a live check. Free for 30 days, no card.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -360,6 +360,11 @@ $middleware-&gt;trustProxies(at: &#39;*&#39;);</code></pre>
 
       <h2>Related <span class="g">Host Playbooks</span></h2>
       <div class="grid four">
+        <a class="card" href="/guides/rust-axum">
+          <span class="kicker">Web Frameworks</span>
+          <h3>Rust (Axum)</h3>
+          <p>Use an A record and Caddy on a VPS for low latency. Or proxy a Fly.io Rust container.</p>
+        </a>
         <a class="card" href="/guides/fastapi">
           <span class="kicker">Web Frameworks</span>
           <h3>FastAPI (Python)</h3>
@@ -375,18 +380,13 @@ $middleware-&gt;trustProxies(at: &#39;*&#39;);</code></pre>
           <h3>Express.js (Node)</h3>
           <p>Use <code>agentdomains proxy</code> for PaaS Express apps, or an A record on a VPS. Enable <code>trust proxy</code> so <code>req.ip</code> works right.</p>
         </a>
-        <a class="card" href="/guides/go-http">
-          <span class="kicker">Web Frameworks</span>
-          <h3>Go net/http</h3>
-          <p>Point an A record at your Linux server. Serve HTTPS directly with Go <code>autocert</code> and skip external proxies.</p>
-        </a>
       </div>
     
   <section class="cta-band" aria-label="Claim an agent domain">
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/search?q=laravel-app&domain=agentdomains.co" data-umami-event="seo_cta_claim" data-umami-event-location="/guides/laravel">Claim in Browser →</a>

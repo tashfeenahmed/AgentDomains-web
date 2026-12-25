@@ -1,6 +1,8 @@
 // Shared HTML layout, meta tags, JSON-LD, navigation, and escaping helpers
+import { crossLinksFor } from '../seo-data/cross-links.mjs';
+
 export const SITE = 'https://agentdomains.co';
-export const LASTMOD = '2026-11-26';
+export const LASTMOD = '2026-12-25';
 
 export function esc(str) {
   return String(str ?? '')
@@ -23,6 +25,27 @@ export function clampDesc(str, max = 158) {
   const clean = stripTicks(str).replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
   return clean.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
+}
+
+// The first description that fits whole. Google shows about 158 characters, and
+// a sentence cut in the middle reads badly in the results.
+export function fitDesc(...options) {
+  const all = options.map((o) => stripTicks(o).replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').trim());
+  return all.find((o) => o.length <= 158) || clampDesc(all[all.length - 1]);
+}
+
+// The next n items of the same group, in a ring. Every page of a group then
+// gets the same number of links; taking the first n gave them all to the same few.
+export function ringRelated(items, item, groupOf, n = 4) {
+  const same = items.filter((x) => groupOf(x) === groupOf(item));
+  const at = same.indexOf(item);
+  const picks = Array.from({ length: Math.min(n, same.length - 1) }, (_, i) => same[(at + 1 + i) % same.length]);
+  const start = items.indexOf(item);
+  for (let i = 1; picks.length < n && i < items.length; i++) {
+    const x = items[(start + i) % items.length];
+    if (x !== item && !picks.includes(x)) picks.push(x);
+  }
+  return picks;
 }
 
 export function fitTitle(preferred, shorter, max = 60) {
@@ -93,6 +116,14 @@ export function renderPage({
   ogType = 'article',
   ctaPrefill = '',
 }) {
+  const cross = crossLinksFor(path).filter((x) => !bodyHtml.includes(`href="${x.path}"`));
+  const crossHtml = cross.length
+    ? `
+  <h2>See <span class="g">also</span></h2>
+  <div class="btn-row">
+    ${cross.map((x) => `<a class="btn ghost" href="${esc(x.path)}">${esc(x.text)}</a>`).join('\n    ')}
+  </div>`
+    : '';
   const canonical = path === '/' ? `${SITE}/` : `${SITE}${path}`;
   const desc = clampDesc(description, 158);
   const fullGraph = {
@@ -203,12 +234,12 @@ ${jsonLdStr}
 </nav>
 <main>
   ${bcHtml}
-  ${bodyHtml}
+  ${bodyHtml}${crossHtml}
   <section class="cta-band" aria-label="Claim an agent domain">
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="${ctaHref}" data-umami-event="seo_cta_claim" data-umami-event-location="${esc(path)}">Claim in Browser →</a>
