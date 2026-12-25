@@ -35,6 +35,40 @@
   function base(label) { return '/v1/subdomains/' + encodeURIComponent(label); }
   function q(domain) { return '?domain=' + encodeURIComponent(domain); }
 
+  function parseForwardTarget(v) {
+    v = String(v || '').trim();
+    if (!v) return '';
+    const candidate = /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : 'https://' + v;
+    try {
+      const u = new URL(candidate);
+      if ((u.protocol !== 'https:' && u.protocol !== 'http:') || !u.hostname) return '';
+      return u.toString();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function validOriginHost(v) {
+    if (!v || /\s/.test(v) || ipType(v)) return false;
+    return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+(:\d{1,5})?$/i.test(v);
+  }
+
+  function restoreForward(api, key, path, dq, domain, fwd) {
+    if (!fwd || !fwd.target) return Promise.resolve();
+    return api('PUT', path + '/forward' + dq, key, {
+      target: fwd.target,
+      permanent: fwd.code === 301,
+      preserve_path: fwd.preserve_path !== false,
+      cloak: !!fwd.cloak,
+      domain,
+    }).catch(() => {});
+  }
+
+  function restoreProxy(api, key, path, dq, domain, prx) {
+    if (!prx || !prx.origin) return Promise.resolve();
+    return api('PUT', path + '/proxy' + dq, key, { origin: prx.origin, domain }).catch(() => {});
+  }
+
   // mode: 'url' | 'ip' | 'host'. Resolves with a short line of plain text that
   // says what the name now does.
   async function pointName(api, key, label, domain, mode, value) {
@@ -45,18 +79,30 @@
 
     if (mode === 'url') {
       if (!value) throw new Error('paste the URL to send visitors to');
-      const target = /^https?:\/\//i.test(value) ? value : 'https://' + value;
+      const target = parseForwardTarget(value);
+      if (!target) throw new Error('enter a valid http:// or https:// URL');
       if (sd.proxy) await api('DELETE', path + '/proxy' + dq, key);
-      const f = await api('PUT', path + '/forward' + dq, key, { target, domain });
-      return fqdn + ' now forwards to ' + ((f.forward && f.forward.target) || target);
+      try {
+        const f = await api('PUT', path + '/forward' + dq, key, { target, domain });
+        return fqdn + ' now forwards to ' + ((f.forward && f.forward.target) || target);
+      } catch (e) {
+        if (sd.proxy) await restoreProxy(api, key, path, dq, domain, sd.proxy);
+        throw e;
+      }
     }
 
     if (mode === 'host') {
       const origin = cleanHost(value);
       if (!origin) throw new Error('type the host your app runs on, like myapp.fly.dev');
+      if (!validOriginHost(origin)) throw new Error('enter a valid app hostname, like myapp.fly.dev (not an IP)');
       if (sd.forward) await api('DELETE', path + '/forward' + dq, key);
-      const p = await api('PUT', path + '/proxy' + dq, key, { origin, domain });
-      return fqdn + ' now serves ' + ((p.proxy && p.proxy.origin) || origin) + ' over HTTPS';
+      try {
+        const p = await api('PUT', path + '/proxy' + dq, key, { origin, domain });
+        return fqdn + ' now serves ' + ((p.proxy && p.proxy.origin) || origin) + ' over HTTPS';
+      } catch (e) {
+        if (sd.forward) await restoreForward(api, key, path, dq, domain, sd.forward);
+        throw e;
+      }
     }
 
     if (mode === 'ip') {
@@ -68,14 +114,32 @@
       const old = (sd.records || []).filter(r => r.name === fqdn && /^(A|AAAA|CNAME)$/.test(r.type));
       if (old.some(r => r.type === type && r.content === value)) return fqdn + ' already points at ' + value;
       let rec;
+      const deletedOld = [];
       try {
         rec = await api('POST', path + '/records' + dq, key, { type, content: value });
       } catch (e) {
-        if (!old.length) throw e;
-        // a CNAME (or a clash) can block the new record: clear the old ones, then try once more
-        for (const r of old) await api('DELETE', path + '/records/' + encodeURIComponent(r.id) + dq, key);
+        const canRetryByClearing = old.length > 0 && (e.status === 409 || old.some(r => r.type === 'CNAME'));
+        if (!canRetryByClearing) {
+          if (sd.forward) await restoreForward(api, key, path, dq, domain, sd.forward);
+          if (sd.proxy) await restoreProxy(api, key, path, dq, domain, sd.proxy);
+          throw e;
+        }
+        // a CNAME (or a 409 clash) can block the new record: clear the old ones, then try once more
+        for (const r of old) {
+          await api('DELETE', path + '/records/' + encodeURIComponent(r.id) + dq, key);
+          deletedOld.push(r);
+        }
         old.length = 0;
-        rec = await api('POST', path + '/records' + dq, key, { type, content: value });
+        try {
+          rec = await api('POST', path + '/records' + dq, key, { type, content: value });
+        } catch (retryErr) {
+          for (const r of deletedOld) {
+            await api('POST', path + '/records' + dq, key, { type: r.type, content: r.content }).catch(() => {});
+          }
+          if (sd.forward) await restoreForward(api, key, path, dq, domain, sd.forward);
+          if (sd.proxy) await restoreProxy(api, key, path, dq, domain, sd.proxy);
+          throw retryErr;
+        }
       }
       for (const r of old) {
         if (r.id !== rec.id) await api('DELETE', path + '/records/' + encodeURIComponent(r.id) + dq, key);
@@ -144,5 +208,5 @@
     });
   }
 
-  root.ADPoint = { ipType, cleanHost, pointName, formHTML, wireForm };
-})(window);
+  root.ADPoint = { ipType, cleanHost, parseForwardTarget, validOriginHost, pointName, formHTML, wireForm };
+})(typeof window !== 'undefined' ? window : globalThis);

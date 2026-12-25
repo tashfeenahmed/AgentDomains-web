@@ -30,6 +30,14 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") {
       init.body = request.body;
     }
-    return fetch(env.ORIGIN + url.pathname + url.search, init);
+    const origin = String(env.ORIGIN).replace(/\/+$/, "");
+    try {
+      return await fetch(origin + url.pathname + url.search, init);
+    } catch {
+      return new Response(
+        JSON.stringify({ error: "API origin temporarily unavailable", retry: true }),
+        { status: 502, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } }
+      );
+    }
   },
 };

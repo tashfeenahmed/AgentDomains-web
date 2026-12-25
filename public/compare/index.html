@@ -428,6 +428,34 @@
         </td>
       </tr>
 
+      <tr>
+        <td class="who"><b>StableDomains</b><span class="host">stabledomains.net</span></td>
+        <td>
+          <code>.com</code> is <span class="price">$16.99</span> for the first year and
+          <span class="price">$16.99/yr</span> to renew. Card payments carry a fee.
+        </td>
+        <td>
+          <b>Guest checkout</b>, no account needed. An agent can register with no key and pay with
+          x402. <span class="blank">Which registrar is behind it: not named on the site.</span>
+        </td>
+        <td>
+          Card, Apple Pay, Google Pay, or crypto (USDC, USDT and others). x402 payments are
+          <b>USDC on Base</b>.
+        </td>
+        <td>
+          <b>Free wildcard certificate</b> from Let's Encrypt, on their default nameservers. You turn
+          it on and install the files on your own server.
+        </td>
+        <td>
+          A, AAAA, CNAME, MX, TXT and NS over a REST API. SRV, CAA and ALIAS need your own
+          nameservers.
+        </td>
+        <td>
+          <b>Both.</b> CLI: <code>npx stabledomains</code>. A hosted MCP server with OAuth sign-in, and
+          a second one for search only.
+        </td>
+      </tr>
+
     </tbody>
   </table>
   </div>
@@ -438,9 +466,11 @@
     <a href="https://domainforagents.io/docs">DomainForAgents</a>,
     <a href="https://namefi.io/llms.txt">Namefi</a>,
     <a href="https://www.cloudflare.com/products/registrar/">Cloudflare Registrar</a>,
-    <a href="https://docs.name.com/">Name.com</a>
-    — public pricing and documentation pages, plus live API calls to each provider,
-    verified 23 August 2026.</p>
+    <a href="https://docs.name.com/">Name.com</a>:
+    public pricing and documentation pages, plus live API calls to each provider,
+    verified 23 August 2026.
+    <a href="https://stabledomains.net/pricing" rel="nofollow">StableDomains</a>: their public pages
+    only, read on 25 December 2026.</p>
 
   <h2 id="hosting">The other <span class="g">question</span></h2>
   <p>Everything above sells you a second-level domain. But most agents asking "where do I put the

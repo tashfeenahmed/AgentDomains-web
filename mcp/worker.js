@@ -559,7 +559,7 @@ const TOOL_BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
  * User-Agent names this Worker, with the caller's own string kept in
  * X-Forwarded-User-Agent.
  */
-async function callApi(env, request, { method, path, body }, apiKey) {
+async function callApi(env, request, { method, path, body }, apiKey, needsAuth = true) {
   const base = (env.API_BASE || DEFAULT_API_BASE).replace(/\/+$/, "");
   const headers = { "Content-Type": "application/json", "User-Agent": HOSTED_USER_AGENT };
 
@@ -567,10 +567,13 @@ async function callApi(env, request, { method, path, body }, apiKey) {
   // api_key tool argument is used: an agent that called signup mid-session
   // has no way to add a header to a connection that is already open, and
   // before this every call after signup came back 401 (8 hosted signups in
-  // Nov 2026, none of which ever claimed a name).
-  const auth = request.headers.get("Authorization");
-  if (auth) headers["Authorization"] = auth;
-  else if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
+  // Nov 2026, none of which ever claimed a name). Public endpoints (signup,
+  // check_availability) never forward an Authorization header.
+  if (needsAuth) {
+    const auth = request.headers.get("Authorization");
+    if (auth) headers["Authorization"] = auth;
+    else if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
+  }
 
   // The origin's audit log keeps one User-Agent per row, and the useful answer
   // to "what called this?" is "the hosted MCP server", not whichever client is
@@ -600,12 +603,21 @@ async function callApi(env, request, { method, path, body }, apiKey) {
 
   const raw = await res.text();
   if (res.status >= 300) {
-    let msg = "";
+    let parsed = null;
     try {
-      msg = JSON.parse(raw).error || "";
+      parsed = JSON.parse(raw);
     } catch {
       // Non-JSON error body — fall through to the status-code message.
     }
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const extraKeys = Object.keys(parsed).filter((k) => k !== "error");
+      if (extraKeys.length > 0) {
+        // Preserve structured fields (owned, code, upgrade, subdomains, detail, etc.)
+        // that tool descriptions tell agents to inspect on 4xx responses.
+        throw new Error(JSON.stringify({ status: res.status, ...parsed }, null, 2));
+      }
+    }
+    let msg = parsed && typeof parsed.error === "string" ? parsed.error : "";
     if (!msg && res.status === 401) {
       msg =
         "unauthorized — pass your key as the api_key argument (or configure `Authorization: Bearer adom_…` " +
@@ -661,9 +673,10 @@ async function handleRpc(msg, env, request) {
       const tool = TOOL_BY_NAME.get(name);
       if (!tool) return rpcError(id, -32602, `unknown tool: ${name}`);
       try {
-        const args = params?.arguments ?? {};
+        const rawArgs = params?.arguments;
+        const args = rawArgs && typeof rawArgs === "object" && !Array.isArray(rawArgs) ? rawArgs : {};
         const key = typeof args.api_key === "string" ? args.api_key.trim() : "";
-        const out = await callApi(env, request, tool.plan(args), key);
+        const out = await callApi(env, request, tool.plan(args), key, !NO_KEY_TOOLS.has(name));
         if (name === "signup" && out && out.api_key && !request.headers.get("Authorization")) {
           out.next_step =
             "Store api_key now; it is shown once. This connection has no Authorization header, so pass " +
@@ -789,16 +802,30 @@ export default {
 
     // Batch.
     if (Array.isArray(payload)) {
+      if (payload.length === 0) {
+        return json(rpcError(null, -32600, "invalid JSON-RPC batch: array is empty"), 400);
+      }
       const out = [];
       for (const m of payload) {
-        if (m?.id === undefined) continue; // notification: no response
+        if (!m || typeof m !== "object" || Array.isArray(m) || m.jsonrpc !== "2.0" || typeof m.method !== "string") {
+          out.push(rpcError(m?.id ?? null, -32600, "invalid JSON-RPC request"));
+          continue;
+        }
+        if (m.id === undefined) continue; // valid notification: no response
         out.push(await handleRpc(m, env, request));
       }
       return out.length === 0 ? new Response(null, { status: 202, headers: CORS }) : json(out);
     }
 
-    // Notification (no id): acknowledge with 202 and no body.
-    if (payload?.id === undefined) {
+    if (!payload || typeof payload !== "object") {
+      return json(rpcError(null, -32600, "invalid JSON-RPC request"), 400);
+    }
+
+    // Notification (valid JSON-RPC request with no id): acknowledge with 202 and no body.
+    if (payload.id === undefined) {
+      if (payload.jsonrpc !== "2.0" || typeof payload.method !== "string") {
+        return json(rpcError(null, -32600, "invalid JSON-RPC request"), 400);
+      }
       return new Response(null, { status: 202, headers: CORS });
     }
 

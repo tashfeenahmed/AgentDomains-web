@@ -152,6 +152,31 @@
     };
     if (tok) headers['Authorization'] = tok.startsWith('Bearer ') ? tok : 'Bearer ' + tok;
 
+    async function readRpcResponse(res) {
+      const text = await res.text();
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('text/event-stream')) {
+        const events = text.split(/\r?\n\r?\n/);
+        for (const chunk of events) {
+          const dataLines = chunk
+            .split(/\r?\n/)
+            .filter((line) => line.startsWith('data:'))
+            .map((line) => line.slice(5).trim())
+            .filter(Boolean);
+          if (dataLines.length) {
+            return JSON.parse(dataLines.join('\n'));
+          }
+        }
+        throw new Error(`Empty SSE response (HTTP ${res.status})`);
+      }
+      if (!text.trim()) throw new Error(`Empty response body (HTTP ${res.status})`);
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error(`Non-JSON response (HTTP ${res.status})`);
+      }
+    }
+
     const t0 = performance.now();
     try {
       const initReq = {
@@ -165,14 +190,30 @@
         },
       };
       const r1 = await fetch(url, { method: 'POST', headers, body: JSON.stringify(initReq) });
-      const initJson = await r1.json();
+      const initJson = await readRpcResponse(r1);
       const ms1 = Math.round(performance.now() - t0);
+      if (!r1.ok || (initJson && initJson.error)) {
+        const detail = initJson && initJson.error && initJson.error.message
+          ? initJson.error.message
+          : (initJson && initJson.error ? String(initJson.error) : `HTTP ${r1.status}`);
+        throw new Error(`initialize failed (${r1.status}): ${detail}`);
+      }
+
+      const listHeaders = { ...headers };
+      const sessionId = r1.headers.get('mcp-session-id');
+      if (sessionId) listHeaders['Mcp-Session-Id'] = sessionId;
 
       const t1 = performance.now();
       const listReq = { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} };
-      const r2 = await fetch(url, { method: 'POST', headers, body: JSON.stringify(listReq) });
-      const listJson = await r2.json();
+      const r2 = await fetch(url, { method: 'POST', headers: listHeaders, body: JSON.stringify(listReq) });
+      const listJson = await readRpcResponse(r2);
       const ms2 = Math.round(performance.now() - t1);
+      if (!r2.ok || (listJson && listJson.error)) {
+        const detail = listJson && listJson.error && listJson.error.message
+          ? listJson.error.message
+          : (listJson && listJson.error ? String(listJson.error) : `HTTP ${r2.status}`);
+        throw new Error(`tools/list failed (${r2.status}): ${detail}`);
+      }
 
       const tools = (listJson && listJson.result && Array.isArray(listJson.result.tools)) ? listJson.result.tools : [];
       const srv = initJson && initJson.result && initJson.result.serverInfo
