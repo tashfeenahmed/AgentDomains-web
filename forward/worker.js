@@ -85,7 +85,10 @@ export default {
     }
 
     // Build the destination.
-    let target = fwd.target;
+    let target = normalizeHttpTarget(fwd.target);
+    if (!target) {
+      return upstreamUnavailable(host);
+    }
     if (fwd.preserve_path && (url.pathname !== "/" || url.search)) {
       target = appendPath(target, url.pathname, url.search);
     }
@@ -120,8 +123,14 @@ async function resolveForward(host, ctx) {
 
   let cached = await cache.match(cacheKey);
   if (cached) {
-    const body = await cached.json();
-    return body.__miss ? null : body;
+    try {
+      const body = await cached.json();
+      if (body && typeof body === "object") {
+        return body.__miss ? null : body;
+      }
+    } catch {
+      // Corrupt cache entry: fall through to fresh origin lookup.
+    }
   }
 
   let resp;
@@ -138,6 +147,7 @@ async function resolveForward(host, ctx) {
   }
 
   if (resp.status === 404) {
+    try { await resp.body?.cancel?.(); } catch {}
     // Cache the negative result briefly too, so unknown hosts don't hammer origin.
     ctx.waitUntil(
       cache.put(
@@ -152,9 +162,20 @@ async function resolveForward(host, ctx) {
     );
     return null;
   }
-  if (!resp.ok) return UNRESOLVED; // transient origin error: NOT a missing forward
+  if (!resp.ok) {
+    try { await resp.body?.cancel?.(); } catch {}
+    return UNRESOLVED; // transient origin error: NOT a missing forward
+  }
 
-  const fwd = await resp.json();
+  let fwd;
+  try {
+    fwd = await resp.json();
+  } catch {
+    return UNRESOLVED;
+  }
+  if (!fwd || typeof fwd !== "object" || !normalizeHttpTarget(fwd.target)) {
+    return UNRESOLVED;
+  }
   ctx.waitUntil(
     cache.put(
       cacheKey,
@@ -167,6 +188,18 @@ async function resolveForward(host, ctx) {
     )
   );
   return fwd;
+}
+
+function normalizeHttpTarget(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+    if (!u.hostname) return null;
+    return u.toString();
+  } catch {
+    return null;
+  }
 }
 
 // appendPath joins the incoming request's path+query onto the target URL,

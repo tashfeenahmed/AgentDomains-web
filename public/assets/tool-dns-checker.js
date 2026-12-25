@@ -15,11 +15,13 @@
     const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`, {
       headers: { Accept: 'application/dns-json' },
     });
+    if (!r.ok) throw new Error(`Cloudflare DoH HTTP ${r.status}`);
     return r.json();
   }
 
   async function queryGoogle(name, type){
     const r = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`);
+    if (!r.ok) throw new Error(`Google DoH HTTP ${r.status}`);
     return r.json();
   }
 
@@ -34,8 +36,17 @@
     return sa === sb;
   }
 
+  let runSeq = 0;
+
   async function runCheck(){
-    const host = (hostIn.value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+    const seq = ++runSeq;
+    const host = (hostIn.value || '')
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/[/?#].*$/, '')
+      .replace(/:\d+$/, '')
+      .replace(/\.+$/, '');
     if (!host || !host.includes('.')) {
       statusEl.className = 'status-line status-err';
       statusEl.textContent = 'Enter a valid hostname (e.g. myapp.makes.fyi or agentdomains.co).';
@@ -64,25 +75,39 @@
             queryCF(c.name, c.type).catch(() => null),
             queryGoogle(c.name, c.type).catch(() => null),
           ]);
+          const cfOk = cf !== null;
+          const ggOk = gg !== null;
           const cfAns = extract(cf);
           const ggAns = extract(gg);
-          return { ...c, cf, gg, cfAns, ggAns, synced: sameSet(cfAns, ggAns) };
+          return { ...c, cf, gg, cfOk, ggOk, cfAns, ggAns, synced: cfOk && ggOk && sameSet(cfAns, ggAns) };
         })
       );
+      if (seq !== runSeq) return;
+
+      const failedQueries = rows.reduce((n, r) => n + (r.cfOk ? 0 : 1) + (r.ggOk ? 0 : 1), 0);
+      if (failedQueries === rows.length * 2) {
+        throw new Error('Could not reach Cloudflare (1.1.1.1) or Google (8.8.8.8) DoH endpoints');
+      }
 
       const hasRouting = rows.some((r) => ['A', 'AAAA', 'CNAME'].includes(r.type) && (r.cfAns.length || r.ggAns.length));
       const allSynced = rows.every((r) => r.synced);
       const acmeRow = rows.find((r) => r.isAcme);
       const acmeValues = [...new Set([...acmeRow.cfAns, ...acmeRow.ggAns].map((x) => x.data))];
       const acmePass = expected
-        ? acmeRow.cfAns.some((x) => x.data === expected) && acmeRow.ggAns.some((x) => x.data === expected)
+        ? acmeRow.cfOk && acmeRow.ggOk && acmeRow.cfAns.some((x) => x.data === expected) && acmeRow.ggAns.some((x) => x.data === expected)
         : acmeValues.length > 0;
 
       summaryEl.innerHTML = `
         <div class="panel ${hasRouting ? 'mint' : 'warn'}" style="margin:0">
           <div class="kicker">DNS Routing &amp; Propagation</div>
           <h3 style="margin:.25rem 0">${hasRouting ? 'PASS — Host Resolves' : 'NO A/AAAA/CNAME FOUND'}</h3>
-          <p style="margin:0;font-size:.9rem">${allSynced ? '1.1.1.1 and 8.8.8.8 answers match across all checked types.' : 'Resolver mismatch detected — TTL propagation still in progress.'}</p>
+          <p style="margin:0;font-size:.9rem">${
+            failedQueries > 0
+              ? `${failedQueries} of ${rows.length * 2} DoH queries failed — resolver comparison is incomplete.`
+              : allSynced
+                ? '1.1.1.1 and 8.8.8.8 answers match across all checked types.'
+                : 'Resolver mismatch detected — TTL propagation still in progress.'
+          }</p>
         </div>
         <div class="panel ${acmePass ? 'mint' : ''}" style="margin:0">
           <div class="kicker">ACME DNS-01 (_acme-challenge.${esc(host)})</div>
@@ -94,34 +119,41 @@
       resultsEl.innerHTML = rows
         .map((r) => {
           const hasAny = r.cfAns.length || r.ggAns.length;
-          const badge = !hasAny
-            ? '<span class="badge checking">NONE</span>'
-            : r.synced
-              ? '<span class="badge free">SYNCED ✓</span>'
-              : '<span class="badge taken">PROPAGATING</span>';
-          const fmt = (list) =>
-            list.length
-              ? list.map((x) => `<code>${esc(x.data)}</code> <span style="opacity:.65">(TTL ${esc(x.ttl)}s)</span>`).join('<br>')
-              : '<span style="opacity:.6">No records (NODATA/NXDOMAIN)</span>';
+          const badge = !r.cfOk || !r.ggOk
+            ? '<span class="badge taken">LOOKUP ERROR</span>'
+            : !hasAny
+              ? '<span class="badge checking">NONE</span>'
+              : r.synced
+                ? '<span class="badge free">SYNCED ✓</span>'
+                : '<span class="badge taken">PROPAGATING</span>';
+          const fmt = (ok, list) =>
+            !ok
+              ? '<span style="opacity:.75">Query failed</span>'
+              : list.length
+                ? list.map((x) => `<code>${esc(x.data)}</code> <span style="opacity:.65">(TTL ${esc(x.ttl)}s)</span>`).join('<br>')
+                : '<span style="opacity:.6">No records (NODATA/NXDOMAIN)</span>';
           return `<div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
               <span class="kicker">${esc(r.type)}</span>
               ${badge}
             </div>
             <h3>${esc(r.label)}</h3>
-            <p style="font-size:.82rem"><strong>1.1.1.1 (Cloudflare):</strong><br>${fmt(r.cfAns)}</p>
-            <p style="font-size:.82rem"><strong>8.8.8.8 (Google):</strong><br>${fmt(r.ggAns)}</p>
+            <p style="font-size:.82rem"><strong>1.1.1.1 (Cloudflare):</strong><br>${fmt(r.cfOk, r.cfAns)}</p>
+            <p style="font-size:.82rem"><strong>8.8.8.8 (Google):</strong><br>${fmt(r.ggOk, r.ggAns)}</p>
           </div>`;
         })
         .join('');
 
-      statusEl.className = 'status-line status-ok';
-      statusEl.textContent = `Completed 12 live DoH queries for ${host} across Cloudflare 1.1.1.1 and Google 8.8.8.8.`;
+      statusEl.className = failedQueries > 0 ? 'status-line status-err' : 'status-line status-ok';
+      statusEl.textContent = failedQueries > 0
+        ? `Completed ${rows.length * 2 - failedQueries} of ${rows.length * 2} DoH queries for ${host} (${failedQueries} failed).`
+        : `Completed 12 live DoH queries for ${host} across Cloudflare 1.1.1.1 and Google 8.8.8.8.`;
     } catch (err) {
+      if (seq !== runSeq) return;
       statusEl.className = 'status-line status-err';
       statusEl.textContent = `DoH lookup failed: ${err.message}`;
     } finally {
-      runBtn.disabled = false;
+      if (seq === runSeq) runBtn.disabled = false;
     }
   }
 
