@@ -326,7 +326,7 @@ export function buildToolPages() {
     ${renderStepPills(['Enter hostname', 'Optional ACME token', 'Compare 1.1.1.1 vs 8.8.8.8'])}
     ${renderToolFlowSvg(
       'Dual-resolver DNS over HTTPS lookup flow',
-      { tag: 'INPUT', title: 'Hostname + Token', sub: 'myapp.agentdomains.co' },
+      { tag: 'INPUT', title: 'Hostname + Token', sub: 'myapp.fa.fyi' },
       { tag: 'DOH API', title: 'Dual Query', sub: 'Cloudflare + Google' },
       { tag: 'SYNC', title: 'Diff & ACME Pass', sub: 'TTL + token verification' },
       'Queries run in parallel directly from your browser over HTTPS with zero server proxy.'
@@ -336,7 +336,7 @@ export function buildToolPages() {
       <form id="dc-form" class="widget-grid" style="align-items:end">
         <div class="field" style="grid-column:span 2">
           <label for="dc-host">Hostname or Subdomain</label>
-          <input id="dc-host" type="text" value="agentdomains.co" placeholder="myapp.agentdomains.co">
+          <input id="dc-host" type="text" value="agentdomains.co" placeholder="myapp.fa.fyi">
         </div>
         <div class="field">
           <label for="dc-expected">Optional Expected ACME TXT Token</label>

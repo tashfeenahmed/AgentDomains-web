@@ -88,12 +88,12 @@
         {
           "@type": "HowToStep",
           "name": "Check availability",
-          "text": "Call check_availability for zap-bridge.makes.fyi."
+          "text": "Call check_availability for zap-bridge.fa.fyi."
         },
         {
           "@type": "HowToStep",
           "name": "Claim domain",
-          "text": "Call claim_domain for zap-bridge.makes.fyi."
+          "text": "Call claim_domain for zap-bridge.fa.fyi."
         },
         {
           "@type": "HowToStep",
@@ -103,7 +103,7 @@
         {
           "@type": "HowToStep",
           "name": "Verify HTTPS 200 OK",
-          "text": "Check that https://zap-bridge.makes.fyi returns 200 OK."
+          "text": "Check that https://zap-bridge.fa.fyi returns 200 OK."
         }
       ]
     }
@@ -140,7 +140,7 @@
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="/search?q=zap-bridge&domain=agentdomains.co" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="nav-cta" href="/search?q=zap-bridge&domain=fa.fyi" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
@@ -155,7 +155,7 @@
     <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
     <div class="spec-body">
       <span class="spec-label">Example Host</span>
-      <span class="spec-val">zap-bridge.makes.fyi</span>
+      <span class="spec-val">zap-bridge.fa.fyi</span>
     </div>
   </div>
   <div class="spec-tile">
@@ -182,7 +182,7 @@
 </div>
 
       <div class="panel accent">
-        <p style="margin:0">When low-code tools hit limits, front a small FastAPI service with <code>zap-bridge.makes.fyi</code> for parsing or LLM calls.</p>
+        <p style="margin:0">When low-code tools hit limits, front a small FastAPI service with <code>zap-bridge.fa.fyi</code> for parsing or LLM calls.</p>
       </div>
 
       <h2>1. 3-Stage <span class="g">Sequence Diagram</span></h2>
@@ -207,7 +207,7 @@
     <!-- Actor 2 -->
     <rect x="326" y="12" width="228" height="58" rx="12" fill="#00CC74"/>
     <text x="440" y="38" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">2. AgentDomains Edge</text>
-    <text x="440" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">zap-bridge.makes.fyi</text>
+    <text x="440" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">zap-bridge.fa.fyi</text>
 
     <!-- Actor 3 -->
     <rect x="636" y="12" width="208" height="58" rx="12" fill="#F1EEE6"/>
@@ -238,7 +238,7 @@
     <rect x="330" y="242" width="220" height="22" rx="6" fill="#00CC74"/>
     <text x="440" y="257" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">4. HTTP/2 200 OK · Valid TLS</text>
   </svg>
-  <p class="diagram-caption">3-stage sequence: AI agent claims zap-bridge.makes.fyi, maps it to zap-bridge.up.railway.app, and verifies HTTPS 200 OK.</p>
+  <p class="diagram-caption">3-stage sequence: AI agent claims zap-bridge.fa.fyi, maps it to zap-bridge.up.railway.app, and verifies HTTPS 200 OK.</p>
 </div>
 
       <h2>2. 4-Step <span class="g">MCP Tool-Call Transcript</span></h2>
@@ -259,12 +259,12 @@
   &quot;tool&quot;: &quot;check_availability&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;zap-bridge&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;
+    &quot;domain&quot;: &quot;fa.fyi&quot;
   }
 }
 // Response:
 {
-  &quot;fqdn&quot;: &quot;zap-bridge.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;zap-bridge.fa.fyi&quot;,
   &quot;available&quot;: true,
   &quot;reason&quot;: &quot;available&quot;
 }</code></pre>
@@ -285,13 +285,13 @@
   &quot;tool&quot;: &quot;claim_domain&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;zap-bridge&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;,
+    &quot;domain&quot;: &quot;fa.fyi&quot;,
     &quot;email&quot;: &quot;ops@example.com&quot;
   }
 }
 // Response:
 {
-  &quot;fqdn&quot;: &quot;zap-bridge.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;zap-bridge.fa.fyi&quot;,
   &quot;status&quot;: &quot;claimed&quot;,
   &quot;confirm_within_days&quot;: 30
 }</code></pre>
@@ -312,23 +312,23 @@
   &quot;tool&quot;: &quot;set_proxy&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;zap-bridge&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;,
+    &quot;domain&quot;: &quot;fa.fyi&quot;,
     &quot;origin&quot;: &quot;zap-bridge.up.railway.app&quot;
   }
 }
 // Response:
 {
   &quot;ok&quot;: true,
-  &quot;fqdn&quot;: &quot;zap-bridge.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;zap-bridge.fa.fyi&quot;,
   &quot;origin&quot;: &quot;zap-bridge.up.railway.app&quot;,
-  &quot;https&quot;: &quot;https://zap-bridge.makes.fyi&quot;
+  &quot;https&quot;: &quot;https://zap-bridge.fa.fyi&quot;
 }</code></pre>
 </div>
         </div>
         <div class="step-card">
           <div><span class="step-num">STEP 4</span><strong>Verify Live HTTPS (200 OK)</strong></div>
           <div class="io-pills">
-            <span class="io-pill req">REQ → HEAD https://zap-bridge.makes.fyi</span>
+            <span class="io-pill req">REQ → HEAD https://zap-bridge.fa.fyi</span>
             <span class="io-pill res">RES ← HTTP/2 200 OK</span>
           </div>
           <div class="code-box">
@@ -336,7 +336,7 @@
     <span>Verify live HTTPS response</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
-  <pre><code>curl -fsSI https://zap-bridge.makes.fyi
+  <pre><code>curl -fsSI https://zap-bridge.fa.fyi
 # HTTP/2 200
 # content-type: application/json
 # strict-transport-security: max-age=31536000</code></pre>
@@ -396,7 +396,7 @@ jobs:
         <a class="card" href="/use-cases/supabase-auth-redirects">
           <span class="kicker">Auth &amp; Identity</span>
           <h3>Supabase Auth Magic-Link &amp; OAuth Redirects</h3>
-          <p>Add <code>https://supa-auth.makes.fyi/**</code> to Supabase Redirect URLs for live magic links and PKCE OAuth tests.</p>
+          <p>Add <code>https://supa-auth.fa.fyi/**</code> to Supabase Redirect URLs for live magic links and PKCE OAuth tests.</p>
         </a>
       </div>
     
@@ -404,10 +404,10 @@ jobs:
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
-      <a class="btn" href="/search?q=zap-bridge&domain=agentdomains.co" data-umami-event="seo_cta_claim" data-umami-event-location="/use-cases/zapier-custom-webhooks">Claim in Browser →</a>
+      <a class="btn" href="/search?q=zap-bridge&domain=fa.fyi" data-umami-event="seo_cta_claim" data-umami-event-location="/use-cases/zapier-custom-webhooks">Claim in Browser →</a>
       <a class="btn ghost" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="/use-cases/zapier-custom-webhooks">See Pricing ($10/yr)</a>
     </div>
   </section>

@@ -93,12 +93,12 @@
         {
           "@type": "HowToStep",
           "name": "Claim subdomain",
-          "text": "Run agentdomains claim local-dev --email you@example.com --domain agentdomains.co."
+          "text": "Run agentdomains claim local-dev --email you@example.com."
         },
         {
           "@type": "HowToStep",
           "name": "Connect Localhost Staging & Tunnel Fronting",
-          "text": "Run agentdomains proxy local-dev random-words.trycloudflare.com --domain agentdomains.co."
+          "text": "Run agentdomains proxy local-dev random-words.trycloudflare.com."
         }
       ]
     },
@@ -119,7 +119,7 @@
           "name": "How do I check DNS propagation for Localhost Staging & Tunnel Fronting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open /tools/dns-ssl-checker or run dig @1.1.1.1 local-dev.agentdomains.co. Confirm both Cloudflare and Google return your record."
+            "text": "Open /tools/dns-ssl-checker or run dig @1.1.1.1 local-dev.fa.fyi. Confirm both Cloudflare and Google return your record."
           }
         },
         {
@@ -165,7 +165,7 @@
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="/search?q=local-dev&domain=agentdomains.co" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="nav-cta" href="/search?q=local-dev&domain=fa.fyi" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
@@ -231,7 +231,7 @@
     <rect x="346" y="32" width="114" height="22" rx="6" fill="#0B1310"/>
     <text x="403" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">AGENTDOMAINS</text>
     <text x="451" y="82" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Edge HTTPS Reverse Proxy</text>
-    <text x="451" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0B1310">local-dev.agentdomains.co</text>
+    <text x="451" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0B1310">local-dev.fa.fyi</text>
     <text x="451" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">Automatic Cloudflare Edge TLS</text>
 
     <!-- Arrow 2 -->
@@ -247,7 +247,7 @@
     <text x="759" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">Port 443 · Valid Cert</text>
     <text x="759" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Zero bandwidth caps</text>
   </svg>
-  <p class="diagram-caption">Origin-to-edge flow for Localhost Staging &amp; Tunnel Fronting: connect random-words.trycloudflare.com to local-dev.agentdomains.co with automatic HTTPS.</p>
+  <p class="diagram-caption">Origin-to-edge flow for Localhost Staging &amp; Tunnel Fronting: connect random-words.trycloudflare.com to local-dev.fa.fyi with automatic HTTPS.</p>
 </div>
 
       <h2>1. Choose Mode: <span class="g">Edge Proxy vs DNS-01</span></h2>
@@ -282,8 +282,8 @@
     <button type="button" class="copy-btn">COPY</button>
   </div>
   <pre><code>agentdomains signup
-agentdomains claim local-dev --email you@example.com --domain agentdomains.co
-agentdomains proxy local-dev random-words.trycloudflare.com --domain agentdomains.co</code></pre>
+agentdomains claim local-dev --email you@example.com
+agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
 </div>
 
       <h2>2. Interactive: <span class="g">Generate My CLI Command</span></h2>
@@ -301,7 +301,8 @@ agentdomains proxy local-dev random-words.trycloudflare.com --domain agentdomain
           <div class="field">
             <label for="gen-domain">Domain Suffix</label>
             <select id="gen-domain" data-field="domain">
-              <option value="agentdomains.co">.agentdomains.co (default)</option>
+              <option value="fa.fyi">.fa.fyi (default)</option>
+              <option value="agentdomains.co">.agentdomains.co</option>
               <option value="makes.fyi">.makes.fyi</option>
             </select>
           </div>
@@ -339,7 +340,7 @@ agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
       <div class="panel warn">
         <h3>Operational Checklist</h3>
         <ul>
-          <li>When <code>cloudflared</code> generates a new URL, run <code>agentdomains proxy</code> once. Your <code>local-dev.makes.fyi</code> URL never changes.</li>
+          <li>When <code>cloudflared</code> generates a new URL, run <code>agentdomains proxy</code> once. Your <code>local-dev.fa.fyi</code> URL never changes.</li>
           <li>Zero interstitial warning page, valid HTTPS, and 100% free during the 30-day trial.</li>
         </ul>
       </div>
@@ -353,7 +354,7 @@ agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
   <h2 id="faq-heading">Frequently asked <span class="g">questions</span></h2>
   <div class="faq-list">
     <div class="faq-item"><h3>Should I use edge proxy or an A record for Localhost Staging &amp; Tunnel Fronting?</h3><p>AgentDomains does not run NAT tunnels. Pair <code>cloudflared</code> or Tailscale Funnel with <code>agentdomains proxy</code> for a permanent localhost URL.</p></div>
-    <div class="faq-item"><h3>How do I check DNS propagation for Localhost Staging &amp; Tunnel Fronting?</h3><p>Open /tools/dns-ssl-checker or run dig @1.1.1.1 local-dev.agentdomains.co. Confirm both Cloudflare and Google return your record.</p></div>
+    <div class="faq-item"><h3>How do I check DNS propagation for Localhost Staging &amp; Tunnel Fronting?</h3><p>Open /tools/dns-ssl-checker or run dig @1.1.1.1 local-dev.fa.fyi. Confirm both Cloudflare and Google return your record.</p></div>
     <div class="faq-item"><h3>Can an AI agent configure Localhost Staging &amp; Tunnel Fronting routing via MCP?</h3><p>Yes. Connect your client to https://mcp.agentdomains.co. Ask it to call claim_domain and set_proxy.</p></div>
   </div>
 </section>
@@ -386,10 +387,10 @@ agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
-      <a class="btn" href="/search?q=local-dev&domain=agentdomains.co" data-umami-event="seo_cta_claim" data-umami-event-location="/guides/localhost-staging">Claim in Browser →</a>
+      <a class="btn" href="/search?q=local-dev&domain=fa.fyi" data-umami-event="seo_cta_claim" data-umami-event-location="/guides/localhost-staging">Claim in Browser →</a>
       <a class="btn ghost" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="/guides/localhost-staging">See Pricing ($10/yr)</a>
     </div>
   </section>

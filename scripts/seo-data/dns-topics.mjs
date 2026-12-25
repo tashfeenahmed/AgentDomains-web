@@ -53,7 +53,7 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: 'myapp.fly.dev',
     summary: 'Use an A record for static IPv4 servers. Use a CNAME or edge proxy for rotating PaaS hostnames.',
-    explanation: 'An A record maps a hostname to an IPv4 address like `203.0.113.10`. A CNAME points one hostname to another hostname like `myapp.fly.dev`. Both A and CNAME records work cleanly on subdomains like `myapp.makes.fyi`.',
+    explanation: 'An A record maps a hostname to an IPv4 address like `203.0.113.10`. A CNAME points one hostname to another hostname like `myapp.fly.dev`. Both A and CNAME records work cleanly on subdomains like `myapp.fa.fyi`.',
     cli: 'agentdomains record myapp --type CNAME --content myapp.fly.dev',
     curl: `curl -X POST https://api.agentdomains.co/v1/subdomains/myapp/records \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
@@ -97,7 +97,7 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: 'ns1.desec.io',
     summary: 'Delegate your subdomain tree (`*.myapp.makes.fyi`) to your own nameservers. Run custom MX, SRV, and DNSSEC records.',
-    explanation: 'NS delegation tells recursive resolvers to ask your chosen authoritative nameservers for `myapp.makes.fyi` and every label beneath it. Once delegated, you manage MX, SRV, CAA, and arbitrary deep subtrees directly on your own DNS provider.',
+    explanation: 'NS delegation tells recursive resolvers to ask your chosen authoritative nameservers for `myapp.fa.fyi` and every label beneath it. Once delegated, you manage MX, SRV, CAA, and arbitrary deep subtrees directly on your own DNS provider.',
     cli: 'agentdomains ns myapp ns1.desec.io ns2.desec.org',
     curl: `curl -X PUT https://api.agentdomains.co/v1/subdomains/myapp/ns \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
@@ -106,7 +106,7 @@ export const DNS_TOPICS = [
     mcpTool: 'delegate_nameservers',
     mcpArgs: { label: 'myapp', nameservers: ['ns1.desec.io', 'ns2.desec.org'] },
     pitfalls: [
-      'Supply at least two valid authoritative nameservers that already have a configured zone for `myapp.makes.fyi`.',
+      'Supply at least two valid authoritative nameservers that already have a configured zone for `myapp.fa.fyi`.',
       'Delegating NS removes AgentDomains edge forwards/proxies on that label because your nameservers become authoritative.',
     ],
   },
@@ -119,7 +119,7 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: 'myapp.up.railway.app',
     summary: 'Reverse proxy (`set_proxy`) serves your origin under your domain with HTTPS. URL forwarding (`set_forward`) sends a 301 or 302 redirect.',
-    explanation: 'With a reverse proxy, clients hit `https://myapp.makes.fyi`. Our edge fetches your upstream host and keeps your domain in the browser bar. URL forwarding returns a 301 or 302 redirect instead. Use forwarding for short links, not POST webhooks.',
+    explanation: 'With a reverse proxy, clients hit `https://myapp.fa.fyi`. Our edge fetches your upstream host and keeps your domain in the browser bar. URL forwarding returns a 301 or 302 redirect instead. Use forwarding for short links, not POST webhooks.',
     cli: 'agentdomains proxy myapp myapp.up.railway.app',
     curl: `curl -X PUT https://api.agentdomains.co/v1/subdomains/myapp/proxy \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
@@ -194,7 +194,7 @@ export const DNS_TOPICS = [
     mcpTool: 'add_acme_challenge',
     mcpArgs: { label: 'myapp', value: 'wildcard-acme-token-value' },
     pitfalls: [
-      'A wildcard cert `*.myapp.makes.fyi` does not cover the bare parent. Pass both `-d myapp.makes.fyi` and `-d "*.myapp.makes.fyi"`.',
+      'A wildcard cert `*.myapp.makes.fyi` does not cover the bare parent. Pass both `-d myapp.fa.fyi` and `-d "*.myapp.makes.fyi"`.',
       'Wildcards match exactly one label level: `a.b.myapp.makes.fyi` is not covered by `*.myapp.makes.fyi`.',
     ],
   },
@@ -206,8 +206,8 @@ export const DNS_TOPICS = [
     defaultType: 'CNAME',
     defaultHost: '@',
     defaultValue: 'myapp.fly.dev',
-    summary: 'See why `myapp.makes.fyi` accepts standard CNAME records while root domains need CNAME flattening.',
-    explanation: 'RFC 1034 forbids CNAME records at a zone apex because the apex owns SOA and NS records. Your `myapp.makes.fyi` host is a subdomain. You can point it straight at Fly.io, Railway, or Render with a standard CNAME.',
+    summary: 'See why `myapp.fa.fyi` accepts standard CNAME records while root domains need CNAME flattening.',
+    explanation: 'RFC 1034 forbids CNAME records at a zone apex because the apex owns SOA and NS records. Your `myapp.fa.fyi` host is a subdomain. You can point it straight at Fly.io, Railway, or Render with a standard CNAME.',
     cli: 'agentdomains record myapp --type CNAME --content myapp.fly.dev',
     curl: `curl -X POST https://api.agentdomains.co/v1/subdomains/myapp/records \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
@@ -250,8 +250,8 @@ export const DNS_TOPICS = [
     defaultValue: '203.0.113.10',
     summary: 'Query live DNS records from browsers, CI jobs, or sandboxes using Cloudflare and Google JSON DoH APIs.',
     explanation: 'DNS over HTTPS (RFC 8484) sends DNS queries inside standard port 443 HTTPS requests. It bypasses ISP DNS blocks and lets browser tools like `/tools/dns-ssl-checker` inspect live records directly.',
-    cli: 'curl -H "accept: application/dns-json" "https://cloudflare-dns.com/dns-query?name=myapp.makes.fyi&type=A"',
-    curl: `curl -s "https://dns.google/resolve?name=myapp.makes.fyi&type=TXT"`,
+    cli: 'curl -H "accept: application/dns-json" "https://cloudflare-dns.com/dns-query?name=myapp.fa.fyi&type=A"',
+    curl: `curl -s "https://dns.google/resolve?name=myapp.fa.fyi&type=TXT"`,
     mcpTool: 'get_domain',
     mcpArgs: { label: 'myapp' },
     pitfalls: [
@@ -372,9 +372,9 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: 'api-origin.up.railway.app',
     summary: 'Configure `Access-Control-Allow-Origin` and `OPTIONS` preflight handling cleanly when your API sits behind an edge reverse proxy.',
-    explanation: 'Browsers check CORS against the public address bar URL (`https://myapp.makes.fyi`), not your origin host. Return HTTP 204 on `OPTIONS` requests and echo your allowed frontend origin.',
+    explanation: 'Browsers check CORS against the public address bar URL (`https://myapp.fa.fyi`), not your origin host. Return HTTP 204 on `OPTIONS` requests and echo your allowed frontend origin.',
     cli: 'agentdomains proxy api-demo api-origin.up.railway.app',
-    curl: `curl -i -X OPTIONS https://api-demo.makes.fyi/v1/items -H "Origin: https://app.example.com" -H "Access-Control-Request-Method: POST"`,
+    curl: `curl -i -X OPTIONS https://api-demo.fa.fyi/v1/items -H "Origin: https://app.example.com" -H "Access-Control-Request-Method: POST"`,
     mcpTool: 'set_proxy',
     mcpArgs: { label: 'api-demo', origin: 'api-origin.up.railway.app' },
     pitfalls: [
@@ -392,7 +392,7 @@ export const DNS_TOPICS = [
     summary: 'Keep long-lived `wss://` WebSocket connections and AI token Server-Sent Events (SSE) streaming cleanly over HTTPS.',
     explanation: 'WebSockets start with an HTTP/1.1 `Upgrade` handshake over `wss://`. LLM streams usually use SSE over HTTP/2. In Nginx, enable HTTP 1.1, pass `Upgrade` headers, and set `proxy_buffering off`.',
     cli: 'agentdomains record ws-app --type A --content 203.0.113.10',
-    curl: `curl -N https://ws-app.makes.fyi/events`,
+    curl: `curl -N https://ws-app.fa.fyi/events`,
     mcpTool: 'add_dns_record',
     mcpArgs: { label: 'ws-app', type: 'A', content: '203.0.113.10' },
     pitfalls: [
@@ -409,8 +409,8 @@ export const DNS_TOPICS = [
     defaultValue: '203.0.113.10',
     summary: 'Learn how HSTS enforces HTTPS and why you should skip `includeSubDomains` until every sub-label has TLS.',
     explanation: 'HSTS tells browsers to automatically upgrade all `http://` requests to `https://` for `max-age` seconds, preventing SSL-stripping attacks. Start with a short `max-age=300` while testing your Caddy/Nginx TLS config before extending to `31536000`.',
-    cli: 'curl -sI https://myapp.makes.fyi | grep -i strict-transport-security',
-    curl: `curl -sI https://myapp.makes.fyi`,
+    cli: 'curl -sI https://myapp.fa.fyi | grep -i strict-transport-security',
+    curl: `curl -sI https://myapp.fa.fyi`,
     mcpTool: 'get_domain',
     mcpArgs: { label: 'myapp' },
     pitfalls: [
@@ -427,8 +427,8 @@ export const DNS_TOPICS = [
     defaultValue: '203.0.113.10',
     summary: 'Trace the 4 DNS cache layers to see why `dig` and Chrome sometimes show different answers.',
     explanation: 'Authoritative DNS updates right away. Your OS, browser cache, and ISP resolver still hold old answers until the record TTL reaches zero.',
-    cli: 'dig @1.1.1.1 myapp.makes.fyi A +noall +answer',
-    curl: `curl -s "https://dns.google/resolve?name=myapp.makes.fyi&type=A"`,
+    cli: 'dig @1.1.1.1 myapp.fa.fyi A +noall +answer',
+    curl: `curl -s "https://dns.google/resolve?name=myapp.fa.fyi&type=A"`,
     mcpTool: 'get_domain',
     mcpArgs: { label: 'myapp' },
     pitfalls: [
@@ -465,7 +465,7 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: 'ns1.desec.io',
     summary: 'Learn how CAA records control which CAs can issue TLS certs and how ACME checks parent zones.',
-    explanation: 'Before issuing a cert, Let’s Encrypt checks CAA records on `myapp.makes.fyi` and then `makes.fyi`. Delegate NS to publish your own custom CAA rules.',
+    explanation: 'Before issuing a cert, Let’s Encrypt checks CAA records on `myapp.fa.fyi` and then `makes.fyi`. Delegate NS to publish your own custom CAA rules.',
     cli: 'dig CAA makes.fyi +short',
     curl: `curl -s "https://dns.google/resolve?name=makes.fyi&type=CAA"`,
     mcpTool: 'delegate_nameservers',
@@ -546,7 +546,7 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: 'myapp.fly.dev',
     summary: 'See how edge resolvers flatten CNAME chains into A/AAAA answers and when plain CNAMEs work fine.',
-    explanation: 'CNAME flattening resolves the target at the authoritative server and returns the final IP. That enables apex aliasing and saves lookup hops. Subdomains like `myapp.makes.fyi` already support standard CNAMEs everywhere.',
+    explanation: 'CNAME flattening resolves the target at the authoritative server and returns the final IP. That enables apex aliasing and saves lookup hops. Subdomains like `myapp.fa.fyi` already support standard CNAMEs everywhere.',
     cli: 'agentdomains record myapp --type CNAME --content myapp.fly.dev',
     curl: `curl -X POST https://api.agentdomains.co/v1/subdomains/myapp/records \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
@@ -587,12 +587,12 @@ export const DNS_TOPICS = [
     defaultValue: '203.0.113.10',
     summary: 'Learn how TLS SNI lets one IPv4 server or edge node serve hundreds of HTTPS domains.',
     explanation: 'In the TLS ClientHello step, the client sends the requested hostname inside SNI. Your reverse proxy reads SNI, picks the right cert, and routes traffic to the matching backend.',
-    cli: 'openssl s_client -servername myapp.makes.fyi -connect myapp.makes.fyi:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -dates',
-    curl: `curl -vI https://myapp.makes.fyi 2>&1 | grep -E "subject:|expire date:|issuer:"`,
+    cli: 'openssl s_client -servername myapp.fa.fyi -connect myapp.fa.fyi:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -dates',
+    curl: `curl -vI https://myapp.fa.fyi 2>&1 | grep -E "subject:|expire date:|issuer:"`,
     mcpTool: 'get_domain',
     mcpArgs: { label: 'myapp' },
     pitfalls: [
-      'If `curl https://203.0.113.10` fails with a cert mismatch while `curl https://myapp.makes.fyi` works, SNI is functioning exactly as intended.',
+      'If `curl https://203.0.113.10` fails with a cert mismatch while `curl https://myapp.fa.fyi` works, SNI is functioning exactly as intended.',
     ],
   },
   {
@@ -645,7 +645,7 @@ export const DNS_TOPICS = [
     defaultType: 'A',
     defaultHost: '@',
     defaultValue: '203.0.113.10',
-    summary: 'Turn `http://203.0.113.10:8080` or `:3000` into a clean `https://myapp.makes.fyi` URL without ugly port numbers in links.',
+    summary: 'Turn `http://203.0.113.10:8080` or `:3000` into a clean `https://myapp.fa.fyi` URL without ugly port numbers in links.',
     explanation: 'DNS records do not store HTTP port numbers. Browsers always hit port 443 for HTTPS. Run Caddy or Nginx on port 443 to forward to local ports, or use `agentdomains proxy`.',
     cli: 'agentdomains record myapp --type A --content 203.0.113.10',
     curl: `curl -X POST https://api.agentdomains.co/v1/subdomains/myapp/records \\
@@ -666,8 +666,8 @@ export const DNS_TOPICS = [
     defaultType: 'CNAME',
     defaultHost: '@',
     defaultValue: 'oauth-app.up.railway.app',
-    summary: 'See why OAuth providers require exact HTTPS callback URLs and how a fixed `makes.fyi` host prevents errors.',
-    explanation: 'OAuth 2.1 requires exact-match HTTPS redirect URIs to stop code theft. Using `https://oauth-app.makes.fyi/callback` gives your team one fixed callback URL across redeploys.',
+    summary: 'See why OAuth providers require exact HTTPS callback URLs and how a fixed `fa.fyi` host prevents errors.',
+    explanation: 'OAuth 2.1 requires exact-match HTTPS redirect URIs to stop code theft. Using `https://oauth-app.fa.fyi/callback` gives your team one fixed callback URL across redeploys.',
     cli: 'agentdomains proxy oauth-app oauth-app.up.railway.app',
     curl: `curl -X PUT https://api.agentdomains.co/v1/subdomains/oauth-app/proxy \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
@@ -676,7 +676,7 @@ export const DNS_TOPICS = [
     mcpTool: 'set_proxy',
     mcpArgs: { label: 'oauth-app', origin: 'oauth-app.up.railway.app' },
     pitfalls: [
-      'Ensure your app’s `APP_URL` / `NEXTAUTH_URL` matches `https://oauth-app.makes.fyi` exactly (no stray trailing slash mismatch).',
+      'Ensure your app’s `APP_URL` / `NEXTAUTH_URL` matches `https://oauth-app.fa.fyi` exactly (no stray trailing slash mismatch).',
     ],
   },
   {
@@ -708,9 +708,9 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: '203.0.113.10',
     summary: 'Essential `dig` commands for debugging A, AAAA, CNAME, TXT, `_acme-challenge`, NS delegation, and TTLs in seconds.',
-    explanation: 'Run `dig +short A myapp.makes.fyi` in scripts. Use `dig @1.1.1.1 TXT _acme-challenge.myapp.makes.fyi` to check ACME tokens and TTLs. Run `dig +trace` to walk the full delegation chain.',
-    cli: 'dig @1.1.1.1 myapp.makes.fyi ANY +noall +answer',
-    curl: `curl -s "https://dns.google/resolve?name=myapp.makes.fyi&type=A"`,
+    explanation: 'Run `dig +short A myapp.fa.fyi` in scripts. Use `dig @1.1.1.1 TXT _acme-challenge.myapp.makes.fyi` to check ACME tokens and TTLs. Run `dig +trace` to walk the full delegation chain.',
+    cli: 'dig @1.1.1.1 myapp.fa.fyi ANY +noall +answer',
+    curl: `curl -s "https://dns.google/resolve?name=myapp.fa.fyi&type=A"`,
     mcpTool: 'get_domain',
     mcpArgs: { label: 'myapp' },
     pitfalls: [
@@ -780,7 +780,7 @@ export const DNS_TOPICS = [
     defaultType: 'CNAME',
     defaultHost: '@',
     defaultValue: 'docs.example.com',
-    summary: 'Control whether `myapp.makes.fyi/pricing?ref=gh` redirects to `https://target.com/pricing?ref=gh` or collapses to the target root.',
+    summary: 'Control whether `myapp.fa.fyi/pricing?ref=gh` redirects to `https://target.com/pricing?ref=gh` or collapses to the target root.',
     explanation: 'By default, `set_forward` keeps `preserve_path: true` so deep links and query strings stay intact. Set `preserve_path: false` to send every path to one landing page.',
     cli: 'agentdomains forward myapp https://docs.example.com',
     curl: `curl -X PUT https://api.agentdomains.co/v1/subdomains/myapp/forward \\

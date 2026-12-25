@@ -183,7 +183,7 @@ export const COMPARE_RIVALS = [
       'You need a quick Kubernetes Ingress test hostname and do not mind a raw IP in the URL.',
     ],
     chooseUs: [
-      'You want a clean human-readable name (myapp.makes.fyi) that hides your origin IP behind our HTTPS edge proxy.',
+      'You want a clean human-readable name (myapp.fa.fyi) that hides your origin IP behind our HTTPS edge proxy.',
       'You need ACME DNS-01 TXT records, PaaS CNAMEs, or a stable name across IP changes.',
       'You want to avoid shared Let’s Encrypt rate-limit exhaustion common on public wildcard resolvers.',
     ],
@@ -246,7 +246,7 @@ export const COMPARE_RIVALS = [
       'You do not mind sharing an ugly tailnet suffix like box.tail9a2f1.ts.net.',
     ],
     chooseUs: [
-      'You want a clean hostname like bot.makes.fyi. You can even proxy straight to your Tailscale Funnel host.',
+      'You want a clean hostname like bot.fa.fyi. You can even proxy straight to your Tailscale Funnel host.',
       'You need custom DNS records (A, AAAA, CNAME, TXT) or webhook domains unrelated to a Tailscale daemon.',
     ],
     migrationSteps: [
@@ -430,7 +430,7 @@ export const COMPARE_RIVALS = [
     ],
     chooseUs: [
       'Your agent built a FastAPI, Node, Go, or webhook backend that GitHub Pages cannot host or route to.',
-      'You want root-path subdomains (app.makes.fyi instead of user.github.io/repo-name/) with real DNS and HTTPS proxying.',
+      'You want root-path subdomains (app.fa.fyi instead of user.github.io/repo-name/) with real DNS and HTTPS proxying.',
     ],
     migrationSteps: [
       'agentdomains signup',

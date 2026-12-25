@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ephemeral Pull-Request Previews Blueprint | AgentDomains</title>
-<meta name="description" content="Spin up pr-142-web.makes.fyi automatically when a GitHub PR opens and delete it cleanly on merge. With an MCP transcript and a diagram.">
+<meta name="description" content="Spin up pr-142-web.fa.fyi automatically when a GitHub PR opens and delete it cleanly on merge. With a 4-step MCP transcript, a diagram, and a CI cleanup job.">
 <link rel="canonical" href="https://agentdomains.co/use-cases/ephemeral-pr-previews">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Ephemeral Pull-Request Previews Blueprint | AgentDomains">
-<meta property="og:description" content="Spin up pr-142-web.makes.fyi automatically when a GitHub PR opens and delete it cleanly on merge. With an MCP transcript and a diagram.">
+<meta property="og:description" content="Spin up pr-142-web.fa.fyi automatically when a GitHub PR opens and delete it cleanly on merge. With a 4-step MCP transcript, a diagram, and a CI cleanup job.">
 <meta property="og:url" content="https://agentdomains.co/use-cases/ephemeral-pr-previews">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ephemeral Pull-Request Previews Blueprint | AgentDomains">
-<meta name="twitter:description" content="Spin up pr-142-web.makes.fyi automatically when a GitHub PR opens and delete it cleanly on merge. With an MCP transcript and a diagram.">
+<meta name="twitter:description" content="Spin up pr-142-web.fa.fyi automatically when a GitHub PR opens and delete it cleanly on merge. With a 4-step MCP transcript, a diagram, and a CI cleanup job.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -71,7 +71,7 @@
       "@type": "TechArticle",
       "@id": "https://agentdomains.co/use-cases/ephemeral-pr-previews#article",
       "headline": "Ephemeral Pull-Request Previews with AgentDomains",
-      "description": "Spin up pr-142-web.makes.fyi automatically when a GitHub PR opens and delete it cleanly on merge.",
+      "description": "Spin up pr-142-web.fa.fyi automatically when a GitHub PR opens and delete it cleanly on merge.",
       "url": "https://agentdomains.co/use-cases/ephemeral-pr-previews",
       "author": {
         "@id": "https://agentdomains.co/#organization"
@@ -88,12 +88,12 @@
         {
           "@type": "HowToStep",
           "name": "Check availability",
-          "text": "Call check_availability for pr-142-web.makes.fyi."
+          "text": "Call check_availability for pr-142-web.fa.fyi."
         },
         {
           "@type": "HowToStep",
           "name": "Claim domain",
-          "text": "Call claim_domain for pr-142-web.makes.fyi."
+          "text": "Call claim_domain for pr-142-web.fa.fyi."
         },
         {
           "@type": "HowToStep",
@@ -103,7 +103,7 @@
         {
           "@type": "HowToStep",
           "name": "Verify HTTPS 200 OK",
-          "text": "Check that https://pr-142-web.makes.fyi returns 200 OK."
+          "text": "Check that https://pr-142-web.fa.fyi returns 200 OK."
         }
       ]
     }
@@ -140,7 +140,7 @@
           <a href="/manage">Manage Names</a>
         </div>
       </details>
-      <a class="nav-cta" href="/search?q=pr-142-web&domain=agentdomains.co" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="nav-cta" href="/search?q=pr-142-web&domain=fa.fyi" data-umami-event="signup_click" data-umami-event-location="seo-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </nav>
@@ -149,13 +149,13 @@
   
       <span class="eyebrow">CI / CD · Workflow Blueprint</span>
       <h1>Ephemeral Pull-Request Previews with <span class="g">AgentDomains</span></h1>
-      <p class="lede">Spin up <code>pr-142-web.makes.fyi</code> automatically when a GitHub PR opens and delete it cleanly on merge.</p>
+      <p class="lede">Spin up <code>pr-142-web.fa.fyi</code> automatically when a GitHub PR opens and delete it cleanly on merge.</p>
       <div class="spec-strip" role="region" aria-label="Key specifications">
   <div class="spec-tile green">
     <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
     <div class="spec-body">
       <span class="spec-label">Example Host</span>
-      <span class="spec-val">pr-142-web.makes.fyi</span>
+      <span class="spec-val">pr-142-web.fa.fyi</span>
     </div>
   </div>
   <div class="spec-tile">
@@ -207,7 +207,7 @@
     <!-- Actor 2 -->
     <rect x="326" y="12" width="228" height="58" rx="12" fill="#00CC74"/>
     <text x="440" y="38" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">2. AgentDomains Edge</text>
-    <text x="440" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">pr-142-web.makes.fyi</text>
+    <text x="440" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">pr-142-web.fa.fyi</text>
 
     <!-- Actor 3 -->
     <rect x="636" y="12" width="208" height="58" rx="12" fill="#F1EEE6"/>
@@ -238,7 +238,7 @@
     <rect x="330" y="242" width="220" height="22" rx="6" fill="#00CC74"/>
     <text x="440" y="257" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0B1310">4. HTTP/2 200 OK · Valid TLS</text>
   </svg>
-  <p class="diagram-caption">3-stage sequence: AI agent claims pr-142-web.makes.fyi, maps it to pr-142-web.fly.dev, and verifies HTTPS 200 OK.</p>
+  <p class="diagram-caption">3-stage sequence: AI agent claims pr-142-web.fa.fyi, maps it to pr-142-web.fly.dev, and verifies HTTPS 200 OK.</p>
 </div>
 
       <h2>2. 4-Step <span class="g">MCP Tool-Call Transcript</span></h2>
@@ -259,12 +259,12 @@
   &quot;tool&quot;: &quot;check_availability&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;pr-142-web&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;
+    &quot;domain&quot;: &quot;fa.fyi&quot;
   }
 }
 // Response:
 {
-  &quot;fqdn&quot;: &quot;pr-142-web.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;pr-142-web.fa.fyi&quot;,
   &quot;available&quot;: true,
   &quot;reason&quot;: &quot;available&quot;
 }</code></pre>
@@ -285,13 +285,13 @@
   &quot;tool&quot;: &quot;claim_domain&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;pr-142-web&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;,
+    &quot;domain&quot;: &quot;fa.fyi&quot;,
     &quot;email&quot;: &quot;ops@example.com&quot;
   }
 }
 // Response:
 {
-  &quot;fqdn&quot;: &quot;pr-142-web.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;pr-142-web.fa.fyi&quot;,
   &quot;status&quot;: &quot;claimed&quot;,
   &quot;confirm_within_days&quot;: 30
 }</code></pre>
@@ -312,23 +312,23 @@
   &quot;tool&quot;: &quot;set_proxy&quot;,
   &quot;arguments&quot;: {
     &quot;label&quot;: &quot;pr-142-web&quot;,
-    &quot;domain&quot;: &quot;makes.fyi&quot;,
+    &quot;domain&quot;: &quot;fa.fyi&quot;,
     &quot;origin&quot;: &quot;pr-142-web.fly.dev&quot;
   }
 }
 // Response:
 {
   &quot;ok&quot;: true,
-  &quot;fqdn&quot;: &quot;pr-142-web.makes.fyi&quot;,
+  &quot;fqdn&quot;: &quot;pr-142-web.fa.fyi&quot;,
   &quot;origin&quot;: &quot;pr-142-web.fly.dev&quot;,
-  &quot;https&quot;: &quot;https://pr-142-web.makes.fyi&quot;
+  &quot;https&quot;: &quot;https://pr-142-web.fa.fyi&quot;
 }</code></pre>
 </div>
         </div>
         <div class="step-card">
           <div><span class="step-num">STEP 4</span><strong>Verify Live HTTPS (200 OK)</strong></div>
           <div class="io-pills">
-            <span class="io-pill req">REQ → HEAD https://pr-142-web.makes.fyi</span>
+            <span class="io-pill req">REQ → HEAD https://pr-142-web.fa.fyi</span>
             <span class="io-pill res">RES ← HTTP/2 200 OK</span>
           </div>
           <div class="code-box">
@@ -336,7 +336,7 @@
     <span>Verify live HTTPS response</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
-  <pre><code>curl -fsSI https://pr-142-web.makes.fyi
+  <pre><code>curl -fsSI https://pr-142-web.fa.fyi
 # HTTP/2 200
 # content-type: application/json
 # strict-transport-security: max-age=31536000</code></pre>
@@ -404,10 +404,10 @@ jobs:
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
-      <a class="btn" href="/search?q=pr-142-web&domain=agentdomains.co" data-umami-event="seo_cta_claim" data-umami-event-location="/use-cases/ephemeral-pr-previews">Claim in Browser →</a>
+      <a class="btn" href="/search?q=pr-142-web&domain=fa.fyi" data-umami-event="seo_cta_claim" data-umami-event-location="/use-cases/ephemeral-pr-previews">Claim in Browser →</a>
       <a class="btn ghost" href="/pricing" data-umami-event="pricing_cta" data-umami-event-location="/use-cases/ephemeral-pr-previews">See Pricing ($10/yr)</a>
     </div>
   </section>
