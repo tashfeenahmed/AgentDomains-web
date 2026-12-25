@@ -234,7 +234,7 @@ function notFound(host) {
 
 function upstreamUnavailable(host) {
   return new Response(
-    page("Check unavailable", `We couldn't reach the proxy service to look up <code>${esc(host)}</code>. This is temporary — try again in a moment.`),
+    page("Check unavailable", `We couldn't reach the proxy service to look up <code>${esc(host)}</code>. This is temporary. Try again in a moment.`),
     {
       status: 502,
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
