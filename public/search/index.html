@@ -165,6 +165,8 @@
   .done p{margin:.3rem 0}
   .got{list-style:none;padding:0;margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:8px}
   .got li{background:var(--mint);color:var(--energy-d);font-weight:700;border-radius:10px;padding:.45rem .75rem;overflow-wrap:anywhere}
+  .got li.wait{background:var(--soft);color:var(--ink)}
+  .got li.wait span{display:block;font-size:.82rem;font-weight:500;color:var(--mute)}
   .got li.bad{background:var(--red-soft);color:var(--red);font-weight:600}
   .keybox{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.6rem}
   .keybox code{flex:1 1 260px;font-size:.88rem;background:var(--night);color:#3ff0a0;border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
@@ -188,6 +190,7 @@
   .point-form .mini-btn::first-letter{text-transform:uppercase}
   .point-ok .ok{color:var(--energy-d);font-weight:700}
   .which{margin:.6rem 0 0}
+  .which[hidden]{display:none}
   .which select{font:600 .95rem 'Inter',sans-serif;padding:.55rem .7rem;border:0;border-radius:10px;background:var(--soft);color:var(--ink);max-width:100%}
   .done pre{margin:.6rem 0 0;background:var(--night);color:#E6EEE9;border-radius:12px;padding:.85rem 1rem;font-size:.8rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
   .done pre .c{color:#7d8b84}
@@ -431,6 +434,10 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
   const termVal = () => (document.querySelector('input[name=term]:checked') || {}).value || 'year';
   const picker = ADPicker.attach($('suffix'), { onChange: d => { $('domain-val').value = d; search(); } });
   const cart = []; // [{label, domain}]
+  // A new account holds one name until its email is confirmed or it pays. The
+  // rest of the cart waits: this page adds it, or Manage does later. Names
+  // only, never the key.
+  const saveWaiting = (account, names) => { try { names.length ? localStorage.setItem('ad-waiting', JSON.stringify({ account, names })) : localStorage.removeItem('ad-waiting'); } catch (e) {} };
   const key = (l, d) => l + '.' + d;
   const inCart = (l, d) => cart.some(c => c.label === l && c.domain === d);
 
@@ -446,7 +453,7 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
     if (!r.ok) {
       let msg = d.error || ('Request failed (' + r.status + ')');
       if (r.status === 429 && d.retry_after) msg += ' (try again in ' + Math.ceil(d.retry_after / 60) + ' min)';
-      const err = new Error(msg); err.status = r.status; throw err;
+      const err = new Error(msg); err.status = r.status; err.code = d.code; throw err;
     }
     return d;
   }
@@ -560,6 +567,10 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
     $('go-fine').innerHTML = t === 'trial'
       ? 'No card needed. We email you a link to confirm. Already have an account? Add names in <a href="/manage">Manage</a>.'
       : 'We claim your names, show your API key, then you pay on Stripe. Already have an account? Use <a href="/manage">Manage</a>.';
+    const rest = n === 2 ? 'the other one' : `the other ${n - 1}`;
+    $('cart-note').textContent = n < 2 ? 'One price covers every name on your account, up to 100.'
+      : t === 'trial' ? `You get the first name now, and ${rest} when you confirm your email.`
+      : `You get the first name now, and ${rest} right after you pay.`;
     const bar = $('cart-bar');
     bar.hidden = n === 0 || !$('done').hidden;
     $('cart-bar-text').textContent = names + ' selected';
@@ -568,7 +579,7 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
   document.querySelectorAll('input[name=term]').forEach(r => r.addEventListener('change', () => { renderCart(); track('term_pick', { term: termVal() }); }));
 
   // ---------- claim ----------
-  let pendingKey = null;
+  let pendingKey = null, account = '';
   $('claim-form').addEventListener('submit', async e => {
     e.preventDefault();
     const err = $('claim-err'), go = $('go'), emailIn = $('email');
@@ -580,10 +591,11 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
     go.disabled = true; emailIn.disabled = true;
     try {
       let k = pendingKey;
-      if (!k) { go.textContent = 'Making your account…'; k = pendingKey = (await api('POST', '/v1/signup')).api_key; }
-      const got = [], failed = [];
+      if (!k) { go.textContent = 'Making your account…'; const su = await api('POST', '/v1/signup'); account = su.account_id; k = pendingKey = su.api_key; }
+      const got = [], failed = [], waiting = [];
       let first = null;
       for (const c of cart) {
+        if (waiting.length) { waiting.push({ label: c.label, domain: c.domain }); continue; }
         go.textContent = `Claiming ${c.label}.${c.domain}…`;
         try {
           const body = { label: c.label, domain: c.domain };
@@ -591,19 +603,20 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
           const r = await api('POST', '/v1/subdomains', k, body);
           got.push({ label: c.label, domain: c.domain, fqdn: r.fqdn || key(c.label, c.domain) });
           if (!first) first = r;
-        } catch (ex) { failed.push({ fqdn: key(c.label, c.domain), why: ex.message }); }
+        } catch (ex) { if (ex.code === 'email_not_confirmed') waiting.push({ label: c.label, domain: c.domain }); else failed.push({ fqdn: key(c.label, c.domain), why: ex.message }); }
       }
       if (!got.length) throw new Error(failed.map(f => f.fqdn + ': ' + f.why).join(' '));
       pendingKey = null;
-      track('browser_claim_done', { names: got.length, term });
-      showDone(k, email, got, failed, first, term);
+      saveWaiting(account, waiting);
+      track('browser_claim_done', { names: got.length, waiting: waiting.length, term });
+      showDone(k, email, got, failed, waiting, first, term);
     } catch (ex) {
       err.textContent = ex.message;
       go.disabled = false; emailIn.disabled = false; renderCart();
     }
   });
 
-  function showDone(k, email, got, failed, first, term) {
+  function showDone(k, email, got, failed, waiting, first, term) {
     const days = (first && first.confirm_within_days) || 30;
     let until = null;
     if (first && first.trial_ends_at != null) {
@@ -614,7 +627,13 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
     const untilTxt = until ? until.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     const paid = term !== 'trial';
     const price = term === 'year' ? '$10/year' : '$1/month';
-    const n = got.length;
+    const n = got.length, w = waiting.length;
+    const when = paid ? 'you pay' : 'you confirm your email';
+    const wNames = w === 1 ? 'other name' : `other ${w} names`;
+    const gotList = () => got.map(g => `<li>${esc(g.fqdn)}</li>`).join('') +
+      waiting.map(c => `<li class="wait">${esc(key(c.label, c.domain))}<span>Added when ${when}</span></li>`).join('') +
+      failed.map(f => `<li class="bad">${esc(f.fqdn)}: ${esc(f.why)}</li>`).join('');
+    const whichOpts = () => got.map((g, i) => `<option value="${i}">${esc(g.fqdn)}</option>`).join('');
     const d0 = got[0];
     const dflag = d0.domain === 'makes.fyi' ? '' : ' --domain ' + d0.domain;
     $('results').hidden = true;
@@ -625,9 +644,9 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
     done.innerHTML = `
       <div class="done-card">
         <p class="s-label">Claimed</p>
-        <h1>${n === 1 ? `<span class="g">${esc(d0.fqdn)}</span> is yours` : `<span class="g">${n} names</span> are yours`}</h1>
-        <ul class="got">${got.map(g => `<li>${esc(g.fqdn)}</li>`).join('')}${failed.map(f => `<li class="bad">${esc(f.fqdn)}: ${esc(f.why)}</li>`).join('')}</ul>
-        <p class="fine">${paid ? `Pay below to make ${n === 1 ? 'it' : 'them'} permanent.` : (untilTxt ? `Free until <b>${esc(untilTxt)}</b>.` : 'Free for 30 days.') + ' We email a reminder 5 days before. Keep them with Pro: $10/year or $1/month.'}</p>
+        <h1 id="got-h">${n === 1 ? `<span class="g">${esc(d0.fqdn)}</span> is yours` : `<span class="g">${n} names</span> are yours`}</h1>
+        <ul class="got" id="got-list">${gotList()}</ul>
+        <p class="fine">${paid ? `Pay below to make ${n + w === 1 ? 'it' : 'them'} permanent.` : (untilTxt ? `Free until <b>${esc(untilTxt)}</b>.` : 'Free for 30 days.') + ' We email a reminder 5 days before. Keep them with Pro: $10/year or $1/month.'}</p>
       </div>
 
       <div class="done-card">
@@ -643,18 +662,20 @@ agentdomains claim my-agent --email you@example.com --domain agentdomains.co</pr
         <p>Your names stay as long as you pay. Up to 100 names, visitor stats and priority support.</p>
         <div class="btn-row" style="margin-top:.9rem"><button class="btn" type="button" id="pay">Copy key and pay ${esc(price)} →</button></div>
         <div class="claim-err" id="pay-err" role="alert"></div>
+        ${w ? `<p id="wait-note">Then we add your ${wNames}. Keep this page open, or open <a href="/manage">Manage</a> later with your key.</p>` : ''}
         <p class="fine">Secure payment on Stripe. Cancel any time from the billing portal.</p>
       </div>` : ''}
 
       <div class="done-card">
         <h3><span class="num">${paid ? 3 : 2}</span>Check your inbox</h3>
         <p>We sent a link to <b>${esc(email)}</b>. Confirm it within <b>${esc(days)} days</b>, or the names and the account are deleted.</p>
+        ${w && !paid ? `<p id="wait-note">Then we add your ${wNames}. Keep this page open, or open <a href="/manage">Manage</a> later with your key.</p>` : ''}
       </div>
 
       <div class="done-card">
         <h3><span class="num">${paid ? 4 : 3}</span>Point ${n === 1 ? 'it' : 'a name'} somewhere</h3>
         <p>Send it to a URL, your server's IP, or the host your app runs on.</p>
-        ${n > 1 ? `<label class="which">Name: <select id="which">${got.map((g, i) => `<option value="${i}">${esc(g.fqdn)}</option>`).join('')}</select></label>` : ''}
+        <label class="which" id="which-l"${n > 1 ? '' : ' hidden'}>Name: <select id="which">${whichOpts()}</select></label>
         <div id="point-slot"></div>
         <p class="fine">Change it later or see all your names in <a href="/manage">Manage</a> with your key. Or use the CLI:</p>
 <pre><span class="c"># install, or grab a binary from github.com/tashfeenahmed/AgentDomains/releases</span>
@@ -702,13 +723,54 @@ agentdomains forward ${esc(d0.label)} https://example.com${esc(dflag)}</pre>
         if (!d.url) throw new Error('No checkout link came back. Try again.');
         track('upgrade_checkout_opened', { interval: term, kind: d.kind || 'checkout', from: 'search' });
         window.dispatchEvent(new CustomEvent('monitoring:action', { detail: 'checkout_opened' }));
+        // names are waiting here: keep this page and pay in a new tab when the browser allows it
+        if (waiting.length && window.open(d.url, '_blank')) { pay.disabled = false; pay.textContent = `Pay ${price} on Stripe →`; return; }
         await new Promise(res => setTimeout(res, 300));
         window.location.href = d.url;
       } catch (ex) { perr.textContent = ex.message; pay.disabled = false; pay.textContent = `Pay ${price} on Stripe →`; }
     });
 
+    // add the waiting names as soon as the email is confirmed or the payment lands
+    if (w) {
+      const stopAt = Date.now() + 2 * 3600e3;
+      let busy = false;
+      const timer = setInterval(tryRest, 8000);
+      document.addEventListener('visibilitychange', tryRest);
+      async function tryRest() {
+        if (busy || document.hidden || !waiting.length) return;
+        if (Date.now() > stopAt) { clearInterval(timer); return; }
+        busy = true;
+        try {
+          const me = await api('GET', '/v1/whoami', k);
+          if (!me.email_verified && me.plan !== 'pro') return;
+          while (waiting.length) {
+            const c = waiting[0];
+            try {
+              const r = await api('POST', '/v1/subdomains', k, { label: c.label, domain: c.domain });
+              got.push({ label: c.label, domain: c.domain, fqdn: r.fqdn || key(c.label, c.domain) });
+            } catch (ex) {
+              if (!ex.status || ex.status === 429 || ex.status >= 500 || ex.code === 'email_not_confirmed') return; // try again later
+              failed.push({ fqdn: key(c.label, c.domain), why: ex.message });
+            }
+            waiting.shift();
+            saveWaiting(account, waiting);
+          }
+          clearInterval(timer);
+          track('waiting_names_added', { names: got.length });
+          $('got-h').innerHTML = got.length === 1 ? `<span class="g">${esc(got[0].fqdn)}</span> is yours` : `<span class="g">${got.length} names</span> are yours`;
+          const note = $('wait-note'); if (note) note.textContent = failed.length ? 'See the list at the top for names we could not add.' : 'All your names are added.';
+        } catch (ex) { /* the next round tries again */ }
+        finally {
+          busy = false;
+          const at = $('which').value;
+          $('got-list').innerHTML = gotList();
+          $('which').innerHTML = whichOpts(); $('which').value = at; $('which-l').hidden = got.length < 2;
+        }
+      }
+    }
+
     const slot = $('point-slot');
-    const cur = () => got[$('which') ? +$('which').value : 0];
+    const cur = () => got[+$('which').value || 0];
     if (window.ADPoint) {
       slot.innerHTML = ADPoint.formHTML('url');
       ADPoint.wireForm(slot.firstElementChild, async (mode, value) => {

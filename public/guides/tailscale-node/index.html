@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HTTPS Domain for Tailscale Node (Funnel) — AgentDomains</title>
-<meta name="description" content="Give Tailscale Node (Funnel) a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes Edge HTTPS Proxy config and live check.">
+<title>Tailscale Node (Funnel): Custom Domain with HTTPS</title>
+<meta name="description" content="Give Tailscale Node (Funnel) a working HTTPS hostname in 3 commands: Edge HTTPS Proxy setup, a config to copy, and a live check. Free for 30 days, no card.">
 <link rel="canonical" href="https://agentdomains.co/guides/tailscale-node">
 <meta property="og:type" content="article">
-<meta property="og:title" content="HTTPS Domain for Tailscale Node (Funnel) — AgentDomains">
-<meta property="og:description" content="Give Tailscale Node (Funnel) a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes Edge HTTPS Proxy config and live check.">
+<meta property="og:title" content="Tailscale Node (Funnel): Custom Domain with HTTPS">
+<meta property="og:description" content="Give Tailscale Node (Funnel) a working HTTPS hostname in 3 commands: Edge HTTPS Proxy setup, a config to copy, and a live check. Free for 30 days, no card.">
 <meta property="og:url" content="https://agentdomains.co/guides/tailscale-node">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTTPS Domain for Tailscale Node (Funnel) — AgentDomains">
-<meta name="twitter:description" content="Give Tailscale Node (Funnel) a live agentdomains.co or makes.fyi HTTPS domain in 3 CLI commands. Includes Edge HTTPS Proxy config and live check.">
+<meta name="twitter:title" content="Tailscale Node (Funnel): Custom Domain with HTTPS">
+<meta name="twitter:description" content="Give Tailscale Node (Funnel) a working HTTPS hostname in 3 commands: Edge HTTPS Proxy setup, a config to copy, and a live check. Free for 30 days, no card.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -360,11 +360,6 @@ agentdomains proxy ts-node mybox.tail9a2f1.ts.net</code></pre>
 
       <h2>Related <span class="g">Host Playbooks</span></h2>
       <div class="grid four">
-        <a class="card" href="/guides/raspberry-pi">
-          <span class="kicker">Homelab &amp; Self-Hosted</span>
-          <h3>Raspberry Pi</h3>
-          <p>With a public IP, set an A record and run Caddy. Behind CGNAT, run Tailscale Funnel or Cloudflare Tunnel behind <code>agentdomains proxy</code>.</p>
-        </a>
         <a class="card" href="/guides/proxmox-homelab">
           <span class="kicker">Homelab &amp; Self-Hosted</span>
           <h3>Proxmox VE Homelab</h3>
@@ -375,13 +370,23 @@ agentdomains proxy ts-node mybox.tail9a2f1.ts.net</code></pre>
           <h3>Synology NAS (DSM)</h3>
           <p>Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.</p>
         </a>
+        <a class="card" href="/guides/raspberry-pi">
+          <span class="kicker">Homelab &amp; Self-Hosted</span>
+          <h3>Raspberry Pi</h3>
+          <p>With a public IP, set an A record and run Caddy. Behind CGNAT, run Tailscale Funnel or Cloudflare Tunnel behind <code>agentdomains proxy</code>.</p>
+        </a>
+        <a class="card" href="/guides/localhost-staging">
+          <span class="kicker">Local Dev</span>
+          <h3>Localhost Staging &amp; Tunnel Fronting</h3>
+          <p>AgentDomains does not run NAT tunnels. Pair <code>cloudflared</code> or Tailscale Funnel with <code>agentdomains proxy</code> for a permanent localhost URL.</p>
+        </a>
       </div>
     
   <section class="cta-band" aria-label="Claim an agent domain">
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/search?q=ts-node&domain=agentdomains.co" data-umami-event="seo_cta_claim" data-umami-event-location="/guides/tailscale-node">Claim in Browser →</a>

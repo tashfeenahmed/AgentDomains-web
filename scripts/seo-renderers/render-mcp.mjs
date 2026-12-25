@@ -223,7 +223,7 @@ export function buildMcpPages() {
       },
       {
         q: `How much does it cost to claim domains from ${c.name}?`,
-        a: 'Start with a 30-day free trial for 10 names with no card. Pro costs $10/yr or $1/mo for up to 100 names.',
+        a: 'Start with a 30-day free trial, no card: one name right away, and up to 10 when you confirm your email. Pro costs $10/yr or $1/mo for up to 100 names.',
       },
     ];
 
@@ -324,7 +324,7 @@ export function buildMcpPages() {
       priority: '0.8',
       html: renderPage({
         path: pagePath,
-        title: fitTitle(`${c.name} MCP Setup — AgentDomains`, `${c.name} MCP | AgentDomains`),
+        title: fitTitle(`${c.name} MCP Setup | AgentDomains`, `${c.name} MCP | AgentDomains`),
         description: `Connect ${c.name} to AgentDomains MCP (${c.transport}). Copy-paste config, first prompt, and troubleshooting notes.`,
         activeNav: 'mcp',
         breadcrumbs,

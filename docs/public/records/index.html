@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DNS records: A, AAAA, CNAME, TXT — AgentDomains Docs</title>
-<meta name="description" content="Add A, AAAA, CNAME and TXT records to a claimed name with one CLI call. Every record has an id, so you can remove one record and keep the name.">
+<title>A, AAAA, CNAME and TXT Records Explained | AgentDomains</title>
+<meta name="description" content="A points a name at an IPv4 address, AAAA at IPv6, CNAME at another hostname, and TXT holds text. See when to use each, with examples and one-line commands.">
 <link rel="canonical" href="https://docs.agentdomains.co/records">
-<meta property="og:title" content="DNS records: A, AAAA, CNAME, TXT — AgentDomains Docs">
-<meta property="og:description" content="Add A, AAAA, CNAME and TXT records to a claimed name with one CLI call. Every record has an id, so you can remove one record and keep the name.">
+<meta property="og:title" content="A, AAAA, CNAME and TXT Records Explained | AgentDomains">
+<meta property="og:description" content="A points a name at an IPv4 address, AAAA at IPv6, CNAME at another hostname, and TXT holds text. See when to use each, with examples and one-line commands.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.agentdomains.co/records">
 <meta property="og:site_name" content="AgentDomains">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for the sites your agents build.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DNS records: A, AAAA, CNAME, TXT — AgentDomains Docs">
-<meta name="twitter:description" content="Add A, AAAA, CNAME and TXT records to a claimed name with one CLI call. Every record has an id, so you can remove one record and keep the name.">
+<meta name="twitter:title" content="A, AAAA, CNAME and TXT Records Explained | AgentDomains">
+<meta name="twitter:description" content="A points a name at an IPv4 address, AAAA at IPv6, CNAME at another hostname, and TXT holds text. See when to use each, with examples and one-line commands.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for the sites your agents build.">
 <script type="application/ld+json">
@@ -27,8 +27,8 @@
     {
       "@type": "TechArticle",
       "@id": "https://docs.agentdomains.co/records#article",
-      "headline": "DNS records: A, AAAA, CNAME, TXT — AgentDomains Docs",
-      "description": "Add A, AAAA, CNAME and TXT records to a claimed name with one CLI call. Every record has an id, so you can remove one record and keep the name.",
+      "headline": "A, AAAA, CNAME and TXT Records Explained | AgentDomains",
+      "description": "A points a name at an IPv4 address, AAAA at IPv6, CNAME at another hostname, and TXT holds text. See when to use each, with examples and one-line commands.",
       "url": "https://docs.agentdomains.co/records",
       "mainEntityOfPage": "https://docs.agentdomains.co/records",
       "inLanguage": "en",
@@ -121,15 +121,20 @@ agentdomains get shop                 # show all records, each with its id
 agentdomains get shop --json          # machine-readable
 agentdomains unrecord shop &lt;record-id&gt;   # remove ONE record, keep the name</code></pre>
     <div class="tablewrap"><table>
-      <tr><th>Type</th><th>Use</th></tr>
-      <tr><td><code>A</code> / <code>AAAA</code></td><td>Point at an IPv4 / IPv6 address.</td></tr>
-      <tr><td><code>CNAME</code></td><td>Alias to another hostname (e.g. a PaaS).</td></tr>
-      <tr><td><code>TXT</code></td><td>Verification / ACME challenges (see <a href="/ssl">Getting HTTPS / SSL</a>).</td></tr>
+      <tr><th>Type</th><th>What it holds</th><th>Example value</th><th>Use it when</th></tr>
+      <tr><td><code>A</code></td><td>An IPv4 address</td><td><code>203.0.113.10</code></td><td>You have a server with a fixed IPv4 address.</td></tr>
+      <tr><td><code>AAAA</code></td><td>An IPv6 address</td><td><code>2001:db8::10</code></td><td>The server has IPv6. Add it next to the A record, not in place of it.</td></tr>
+      <tr><td><code>CNAME</code></td><td>Another hostname</td><td><code>myshop.vercel.app</code></td><td>Your host gives you a hostname and can change the IP behind it.</td></tr>
+      <tr><td><code>TXT</code></td><td>Text</td><td><code>google-site-verification=…</code></td><td>A service asks you to prove you control the name, or for <a href="/ssl">DNS-01 certificates</a>.</td></tr>
     </table></div>
+    <h2 id="a-or-cname">A, AAAA or CNAME?</h2>
+    <p>Use <strong>A</strong> (and <strong>AAAA</strong> for IPv6) if you know the IP address and it stays the same.
+    Use <strong>CNAME</strong> if you were given a hostname. One hostname cannot have a CNAME and other
+    records at the same time, so pick one or the other. Visitors see no difference.</p>
+    <h2 id="record-ids">Remove one record</h2>
     <p>Every record has an <code>id</code>, printed beside it by <code>get</code> and
     returned by <code>claim</code> and <code>record</code>. Pass that id to
-    <code>unrecord</code> to drop a single record while keeping the name — deleting the
-    whole name to undo one wrong IP is no longer the only option.</p>
+    <code>unrecord</code> to drop a single record while keeping the name.</p>
     <div class="note">A claim and its first record stand or fall together. If
     <code>claim --type … --content …</code> is given a record the API can't create, the
     label is <strong>not</strong> claimed: fix the record and run the same command again.

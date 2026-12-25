@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zone Apex vs Subdomain DNS Guide — AgentDomains</title>
-<meta name="description" content="See why myapp.makes.fyi accepts standard CNAME records while root domains need CNAME flattening. Includes DNS anatomy diagram, syntax validator, and CLI,…">
+<title>Zone Apex vs Subdomain DNS Guide | AgentDomains</title>
+<meta name="description" content="See why myapp.makes.fyi accepts standard CNAME records while root domains need CNAME flattening. With examples and a syntax checker.">
 <link rel="canonical" href="https://agentdomains.co/dns/apex-vs-subdomain-dns">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Zone Apex vs Subdomain DNS Guide — AgentDomains">
-<meta property="og:description" content="See why myapp.makes.fyi accepts standard CNAME records while root domains need CNAME flattening. Includes DNS anatomy diagram, syntax validator, and CLI,…">
+<meta property="og:title" content="Zone Apex vs Subdomain DNS Guide | AgentDomains">
+<meta property="og:description" content="See why myapp.makes.fyi accepts standard CNAME records while root domains need CNAME flattening. With examples and a syntax checker.">
 <meta property="og:url" content="https://agentdomains.co/dns/apex-vs-subdomain-dns">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zone Apex vs Subdomain DNS Guide — AgentDomains">
-<meta name="twitter:description" content="See why myapp.makes.fyi accepts standard CNAME records while root domains need CNAME flattening. Includes DNS anatomy diagram, syntax validator, and CLI,…">
+<meta name="twitter:title" content="Zone Apex vs Subdomain DNS Guide | AgentDomains">
+<meta name="twitter:description" content="See why myapp.makes.fyi accepts standard CNAME records while root domains need CNAME flattening. With examples and a syntax checker.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -327,25 +327,25 @@
 
       <h2>Related <span class="g">DNS &amp; SSL Guides</span></h2>
       <div class="grid four">
-        <a class="card" href="/dns/cname-vs-a-record">
-          <span class="kicker">DNS Fundamentals</span>
-          <h3>CNAME vs A Record</h3>
-          <p>Use an A record for static IPv4 servers. Use a CNAME or edge proxy for rotating PaaS hostnames.</p>
-        </a>
-        <a class="card" href="/dns/txt-record-domain-verification">
-          <span class="kicker">DNS Fundamentals</span>
-          <h3>TXT Record Domain Verification</h3>
-          <p>Publish TXT records on your subdomain to verify ownership with Google, Bluesky, GitHub, and SaaS tools.</p>
-        </a>
-        <a class="card" href="/dns/ttl-and-dns-propagation">
-          <span class="kicker">DNS Fundamentals</span>
-          <h3>TTL and DNS Propagation</h3>
-          <p>Learn why new DNS records go live in seconds and how resolver TTL caches cause stale answers.</p>
-        </a>
         <a class="card" href="/dns/aaaa-ipv6-records">
           <span class="kicker">DNS Fundamentals</span>
           <h3>AAAA (IPv6) DNS Records</h3>
           <p>Point your subdomain at IPv6-only VPS servers or run dual-stack routing next to an A record.</p>
+        </a>
+        <a class="card" href="/dns/dns-caching-explained">
+          <span class="kicker">DNS Fundamentals</span>
+          <h3>How DNS Caching Works Across Resolvers</h3>
+          <p>Trace the 4 DNS cache layers to see why <code>dig</code> and Chrome sometimes show different answers.</p>
+        </a>
+        <a class="card" href="/dns/negative-dns-caching">
+          <span class="kicker">DNS Fundamentals</span>
+          <h3>Negative DNS Caching (NXDOMAIN)</h3>
+          <p>Opening a hostname before claiming it caches NXDOMAIN. That can hide your new record for minutes.</p>
+        </a>
+        <a class="card" href="/dns/spf-txt-limits">
+          <span class="kicker">DNS Fundamentals</span>
+          <h3>SPF &amp; TXT Record 10-Lookup Limits</h3>
+          <p>Add <code>v=spf1 -all</code> to block spoofing on non-mail subdomains, and stay under the 10-lookup SPF cap.</p>
         </a>
       </div>
     
@@ -353,7 +353,7 @@
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Start with 10 free HTTPS domains under <code>agentdomains.co</code> or <code>makes.fyi</code> for 30 days. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/#domain-input" data-umami-event="seo_cta_claim" data-umami-event-location="/dns/apex-vs-subdomain-dns">Claim in Browser →</a>

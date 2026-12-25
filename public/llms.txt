@@ -44,10 +44,12 @@ Stated up front, because every subdomain rival states its limits and shoppers co
   have not upgraded stop working. If the account's email is confirmed, the names are kept for it
   for 30 more days, and upgrading in that time puts them back with the same settings. After that
   (or on day 30 with no confirmed email) anyone can claim them. The account and API key stay.
-- **Names per account:** 10 on the trial (every feature on every name), 100 on Pro ($10/year or
+- **Names per account:** 1 until the account's email is confirmed, then 10 on the trial (every feature on every name), 100 on Pro ($10/year or
   $1/month). The cap counts confirmed mailboxes, so throwaway accounts don't multiply it.
   `whoami` reports usage against the cap.
-- **Email confirmation:** the first claim sends a confirmation link. Never confirm it within
+- **Email confirmation:** the first claim sends a confirmation link. Until a person opens it the
+  account can hold one name and cannot use its own nameservers; the API answers 403 with
+  `"code":"email_not_confirmed"`. Paying for Pro lifts both. Never confirm it within
   30 days and the account and its names are deleted automatically.
 - **Pro keeps names:** on Pro, names are kept as long as you pay and are never removed for
   being unused, even when the server behind them goes quiet.
@@ -97,7 +99,7 @@ sub-label and TXT records are untouched. One record can be removed on its own
 
 - [Pricing](https://agentdomains.co/pricing): free for 30 days, then $1/month.
   - **Free trial, 30 days, no card.** A hostname, DNS records (A, AAAA, CNAME, TXT, NS delegation),
-    forwarding, and a reverse proxy with edge HTTPS, for up to 10 names per account. Reminder email
+    forwarding, and a reverse proxy with edge HTTPS, for up to 10 names per account (1 until the email is confirmed). Reminder email
     on day 25. On day 30, names on accounts that have not upgraded stop working. With a
     confirmed email they are kept for 30 more days, and an upgrade puts them back. The account stays.
   - **Pro, $10/year or $1/month** (yearly is the better deal). Names kept as long as you pay;

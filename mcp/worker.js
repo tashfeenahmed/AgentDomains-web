@@ -173,7 +173,7 @@ const TOOLS = [
     description:
       "Show the current account: id, state, attached email and whether it is verified, domains used, and which " +
       "domains are available to claim under. When quotas are disabled the response omits 'quota' and says " +
-      "unlimited:true; 'max_subdomains' is the separate hard cap on how many names one account may hold at once " +
+      "unlimited:true; 'quota' is 1 until the account's email is confirmed; 'max_subdomains' is the separate hard cap on how many names one account may hold at once " +
       "(10 on the trial, 100 on Pro). 'plan' is 'free' or 'pro'; when Pro is on sale a free account also " +
       "gets an 'upgrade' hint (see upgrade_to_pro). A trial account also gets 'trial_days_left' and " +
       "'trial_ends_at': on that date its names stop working unless the account upgrades to Pro. 'held_names' lists names kept " +
@@ -201,6 +201,8 @@ const TOOLS = [
       "Register a subdomain (label.makes.fyi, label.agentdomains.co or label.fa.fyi) on this account, optionally creating its " +
       "first DNS record in the same call. An email is required the first time an account registers a name: pass " +
       "'email' here or call attach_email first; the name is reaped if that email is not confirmed within 30 days. " +
+      "Until the email is confirmed (or the account is on Pro) an account can hold ONE name: a second claim answers " +
+      "403 with code email_not_confirmed. Then ask the user to open the link in their inbox, and claim again. " +
       "On the 30-day free trial, names last until the trial ends ('trial_ends_at' in the response) unless the " +
       "account upgrades to Pro; tell the user that date. " +
       "Returns the fqdn and, when a record was requested, the created record. The claim and its first record " +
@@ -467,7 +469,8 @@ const TOOLS = [
     description:
       "Delegate the subdomain to your own nameservers, handing you full control of it and everything beneath it " +
       "(your own records, MX, deeper sub-domains). AgentDomains stops answering for the name, so its existing " +
-      "records, forwards, and proxies no longer apply. Supply at least two nameservers.",
+      "records, forwards, and proxies no longer apply. Supply at least two nameservers. Needs a confirmed email or Pro " +
+      "(403 with code email_not_confirmed otherwise).",
     inputSchema: {
       type: "object",
       properties: {

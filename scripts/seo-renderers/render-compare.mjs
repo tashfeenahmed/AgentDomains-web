@@ -7,8 +7,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   codeBox,
-  renderFaqs,
-} from '../seo-lib/layout.mjs';
+  renderFaqs, fitDesc } from '../seo-lib/layout.mjs';
 import { renderSpecStrip } from '../seo-lib/visuals.mjs';
 import { COMPARE_RIVALS } from '../seo-data/compare.mjs';
 
@@ -303,8 +302,8 @@ export function buildComparePages() {
       priority: '0.8',
       html: renderPage({
         path: pagePath,
-        title: fitTitle(`AgentDomains vs ${r.name}: Cost, DNS & MCP`, `AgentDomains vs ${r.name}`),
-        description: `Honest comparison of AgentDomains vs ${r.name}: writable DNS, edge HTTPS proxy, ACME DNS-01, MCP server, and 1-year cost.`,
+        title: fitTitle(`${r.name} Alternative: ${r.name} vs AgentDomains`, `${r.name} vs AgentDomains`),
+        description: fitDesc(`${r.name} and AgentDomains side by side: price for 10 and 100 names, DNS records, HTTPS and agent access. ${r.name}: ${r.pricingSummary}.`, `${r.name} and AgentDomains side by side: price for 10 and 100 names, DNS records, HTTPS, agent access, and when to pick each one.`),
         activeNav: 'compare',
         breadcrumbs,
         jsonLdGraph: [
