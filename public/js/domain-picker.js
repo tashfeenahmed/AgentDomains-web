@@ -71,5 +71,18 @@
       set: d => { const i = DOMAINS.findIndex(x => x.d === d); if (i >= 0) { cur = i; render(); } },
     };
   }
-  root.ADPicker = { attach, DOMAINS: DOMAINS.map(x => x.d) };
+
+  // What somebody typed, as a name we can hold: our own domain and a pasted
+  // address around it come off, and a space, dot or underscore becomes a dash.
+  // The page says so when this changes the text (see `changed`).
+  function strip(v) {
+    return String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[/?#].*$/, '')
+      .replace(/\.(agentdomains\.co|makes\.fyi|fa\.fyi)$/, '');
+  }
+  function clean(v) {
+    return strip(v).replace(/[\s._]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '');
+  }
+  // true when the name differs from what was typed by more than case or our domain
+  const changed = v => clean(v) !== strip(v);
+  root.ADPicker = { attach, clean, changed, DOMAINS: DOMAINS.map(x => x.d) };
 })(window);
