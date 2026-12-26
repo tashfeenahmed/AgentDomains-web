@@ -135,7 +135,10 @@
       <tr><td><code>POST /v1/subdomains</code></td><td><code>{"label","email?","domain?","type?","content?","host?"}</code>. <code>email</code> required on first registration. On the trial the response carries <code>trial_ends_at</code>: the day the name stops working unless the account upgrades. After that, <code>whoami</code> lists the names we keep for the account as <code>held_names</code>, each with <code>held_until</code>; an upgrade before then puts them back. The response says <code>serving</code>: a claimed name with no record, forward, proxy, or delegation answers nothing, so when it's <code>false</code> the response also carries a <code>next_step</code> naming the command that points it at something. <code>GET</code> list and single-name views carry the same <code>serving</code> flag.</td></tr>
       <tr><td><code>GET /v1/subdomains</code></td><td>List</td></tr>
       <tr><td><code>GET /v1/subdomains/{label}</code></td><td>Show one</td></tr>
-      <tr><td><code>POST /v1/subdomains/{label}/records</code></td><td>Add a record</td></tr>
+      <tr><td><code>GET /v1/subdomains/{label}/records</code></td><td>List the records</td></tr>
+      <tr><td><code>POST /v1/subdomains/{label}/records</code></td><td>Add a record. The same record again is a <code>200</code></td></tr>
+      <tr><td><code>PUT /v1/subdomains/{label}/records</code></td><td><code>{"type","content","host?"}</code>. Change the record of that type in place, or add it</td></tr>
+      <tr><td><code>PUT /v1/subdomains/{label}/records/{id}</code></td><td><code>{"content"}</code>. Change one record in place</td></tr>
       <tr><td><code>DELETE /v1/subdomains/{label}/records/{id}</code></td><td>Remove one record, keeping the name</td></tr>
       <tr><td><code>PUT /v1/subdomains/{label}/ns</code></td><td><code>{"nameservers":[…]}</code></td></tr>
       <tr><td><code>PUT /v1/subdomains/{label}/forward</code></td><td><code>{"target","permanent?","preserve_path?","cloak?"}</code></td></tr>

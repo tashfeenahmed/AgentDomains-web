@@ -333,8 +333,12 @@ agentdomains record pi-lab --type A --content 203.0.113.42</code></pre>
     <button type="button" class="copy-btn">COPY</button>
   </div>
   <pre><code># Cron script on Raspberry Pi to keep your A record fresh when ISP IP changes:
+# PUT changes the record you have. It does not add a second one.
 IP=$(curl -s https://api.ipify.org)
-agentdomains record pi-lab --type A --content &quot;$IP&quot;</code></pre>
+curl -s -X PUT &quot;https://api.agentdomains.co/v1/subdomains/pi-lab/records&quot; \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &quot;{\&quot;type\&quot;:\&quot;A\&quot;,\&quot;content\&quot;:\&quot;$IP\&quot;}&quot;</code></pre>
 </div>
       <div class="panel warn">
         <h3>Operational Checklist</h3>

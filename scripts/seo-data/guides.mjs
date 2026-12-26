@@ -99,8 +99,12 @@ curl -sS https://render-bot.fa.fyi/health`,
     originHint: 'Your home router public IP (or use Tailscale Funnel + proxy)',
     recommendation: 'With a public IP, set an A record and run Caddy. Behind CGNAT, run Tailscale Funnel or Cloudflare Tunnel behind `agentdomains proxy`.',
     serverSnippet: `# Cron script on Raspberry Pi to keep your A record fresh when ISP IP changes:
+# PUT changes the record you have. It does not add a second one.
 IP=$(curl -s https://api.ipify.org)
-agentdomains record pi-lab --type A --content "$IP"`,
+curl -s -X PUT "https://api.agentdomains.co/v1/subdomains/pi-lab/records" \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d "{\\"type\\":\\"A\\",\\"content\\":\\"$IP\\"}"`,
     notes: [
       'Many home ISPs block port 80. Use `agentdomains txt pi-lab <token>` for ACME DNS-01 certs instead.',
       'The Go CLI compiles cleanly for `linux/arm64` (Raspberry Pi 4/5) and `linux/arm` (Pi Zero 2 W).',
@@ -768,7 +772,7 @@ agentdomains record proxmox-lab --type A --host grafana --content 203.0.113.90`,
     recommendation: 'Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.',
     serverSnippet: `# Synology Task Scheduler DDNS script (runs every 15 minutes):
 IP=$(curl -s https://api.ipify.org)
-curl -s -X POST "https://api.agentdomains.co/v1/subdomains/nas-box/records" \\
+curl -s -X PUT "https://api.agentdomains.co/v1/subdomains/nas-box/records" \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d "{\\"type\\":\\"A\\",\\"content\\":\\"$IP\\"}"`,

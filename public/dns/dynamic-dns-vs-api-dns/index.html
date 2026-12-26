@@ -228,7 +228,7 @@
       <div class="panel warn">
         <h3>Common Pitfalls</h3>
         <ul>
-          <li>Delete the old A record ID with <code>delete_record</code> when changing IPs. That avoids round-robin routing to the stale IP.</li>
+          <li>Use <code>PUT</code> when your IP changes. It changes the record in place. <code>POST</code> adds a second one, and visitors go to either.</li>
         </ul>
       </div>
 
@@ -288,7 +288,7 @@
     <span>REST API via curl</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
-  <pre><code>curl -X POST https://api.agentdomains.co/v1/subdomains/homebox/records \
+  <pre><code>curl -X PUT https://api.agentdomains.co/v1/subdomains/homebox/records \
   -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &#39;{&quot;type&quot;:&quot;A&quot;,&quot;content&quot;:&quot;203.0.113.10&quot;}&#39;</code></pre>

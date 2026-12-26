@@ -506,14 +506,14 @@ export const DNS_TOPICS = [
     summary: 'Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.',
     explanation: 'Legacy DDNS assumes you already created one hostname and only need IP updates. API and MCP DNS lets agents check names, claim labels, write records, and clean up automatically.',
     cli: 'agentdomains record homebox --type A --content "$(curl -s https://api.ipify.org)"',
-    curl: `curl -X POST https://api.agentdomains.co/v1/subdomains/homebox/records \\
+    curl: `curl -X PUT https://api.agentdomains.co/v1/subdomains/homebox/records \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"type":"A","content":"203.0.113.10"}'`,
     mcpTool: 'add_dns_record',
     mcpArgs: { label: 'homebox', type: 'A', content: '203.0.113.10' },
     pitfalls: [
-      'Delete the old A record ID with `delete_record` when changing IPs. That avoids round-robin routing to the stale IP.',
+      'Use `PUT` when your IP changes. It changes the record in place. `POST` adds a second one, and visitors go to either.',
     ],
   },
   {
