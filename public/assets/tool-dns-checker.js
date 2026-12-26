@@ -47,7 +47,12 @@
       .replace(/[/?#].*$/, '')
       .replace(/:\d+$/, '')
       .replace(/\.+$/, '');
-    if (!host || !host.includes('.')) {
+    const labels = host.split('.');
+    if (labels.length < 2 || host.length > 253 || !labels.every((l) => /^[a-z0-9_\u0080-\uffff]([a-z0-9_\u0080-\uffff-]{0,61}[a-z0-9_\u0080-\uffff])?$/.test(l))) {
+      // the results below belong to the host before this one
+      summaryEl.innerHTML = '';
+      resultsEl.innerHTML = '';
+      runBtn.disabled = false;
       statusEl.className = 'status-line status-err';
       statusEl.textContent = 'Enter a valid hostname (e.g. myapp.makes.fyi or agentdomains.co).';
       return;
@@ -68,6 +73,14 @@
       { label: 'ACME DNS-01 (_acme-challenge)', name: `_acme-challenge.${host}`, type: 'TXT', isAcme: true },
     ];
 
+    // Every name under our own domains resolves, claimed or not: unclaimed ones
+    // open a "claim this name" page. Ask our API which of the two this is.
+    const own = host.match(/^([^.]+)\.(fa\.fyi|agentdomains\.co|makes\.fyi)$/);
+    const freeName = own
+      ? fetch(`https://api.agentdomains.co/v1/available?label=${encodeURIComponent(own[1])}&domain=${own[2]}`)
+          .then((r) => r.json()).then((d) => d.reason === 'available').catch(() => false)
+      : Promise.resolve(false);
+
     try {
       const rows = await Promise.all(
         checks.map(async (c) => {
@@ -82,6 +95,7 @@
           return { ...c, cf, gg, cfOk, ggOk, cfAns, ggAns, synced: cfOk && ggOk && sameSet(cfAns, ggAns) };
         })
       );
+      const unclaimed = await freeName;
       if (seq !== runSeq) return;
 
       const failedQueries = rows.reduce((n, r) => n + (r.cfOk ? 0 : 1) + (r.ggOk ? 0 : 1), 0);
@@ -98,11 +112,13 @@
         : acmeValues.length > 0;
 
       summaryEl.innerHTML = `
-        <div class="panel ${hasRouting ? 'mint' : 'warn'}" style="margin:0">
+        <div class="panel ${hasRouting && !unclaimed ? 'mint' : 'warn'}" style="margin:0">
           <div class="kicker">DNS Routing &amp; Propagation</div>
-          <h3 style="margin:.25rem 0">${hasRouting ? 'PASS — Host Resolves' : 'NO A/AAAA/CNAME FOUND'}</h3>
+          <h3 style="margin:.25rem 0">${unclaimed ? 'NOT CLAIMED YET' : hasRouting ? 'PASS: Host Resolves' : 'NO A/AAAA/CNAME FOUND'}</h3>
           <p style="margin:0;font-size:.9rem">${
-            failedQueries > 0
+            unclaimed
+              ? `Nobody holds this name, so the records below are our own "claim this name" page. <a href="/search?q=${encodeURIComponent(own[1])}&amp;domain=${own[2]}">Claim ${esc(host)}</a>`
+              : failedQueries > 0
               ? `${failedQueries} of ${rows.length * 2} DoH queries failed — resolver comparison is incomplete.`
               : allSynced
                 ? '1.1.1.1 and 8.8.8.8 answers match across all checked types.'

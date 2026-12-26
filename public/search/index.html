@@ -215,6 +215,13 @@
     .r-price{text-align:left;flex:1}
   }
   .s-grid[hidden],.s-top[hidden]{display:none}
+  .changed{margin:0 0 .7rem;color:var(--mute);font-size:.95rem;overflow-wrap:anywhere}
+  .changed[hidden],.known[hidden]{display:none}
+  .changed b{color:var(--ink)}
+  .known{background:var(--mint);border-radius:14px;padding:.85rem 1rem;margin:0 0 1rem;font-size:.95rem}
+  .known b{display:block}
+  .known p{margin:.15rem 0 .6rem;color:var(--mute)}
+  .known .btn{padding:.6rem 1rem;font-size:.92rem;border-radius:10px}
   /* for AI agents */
   .agents[hidden]{display:none}
   .agents{padding-top:clamp(36px,4.4vw,56px)}
@@ -280,6 +287,7 @@
     <div>
       <section class="s-sec" id="sec-exact">
         <p class="s-label">Your search</p>
+        <p class="changed" id="changed" role="status" hidden></p>
         <div id="exact"></div>
       </section>
       <section class="s-sec" id="sec-other" hidden>
@@ -294,6 +302,11 @@
 
     <aside class="cart" id="cart" aria-labelledby="cart-title">
       <h2 id="cart-title">Your names</h2>
+      <div class="known" id="known" hidden>
+        <b>You already have an account</b>
+        <p>Add names to it in Manage. If you claim here, you get a second account with its own key and plan.</p>
+        <a class="btn" href="/manage" data-to-manage>Add to my account</a>
+      </div>
       <p class="cart-empty" id="cart-empty">Add a name to get started.</p>
       <ul class="cart-items" id="cart-items"></ul>
 
@@ -428,11 +441,12 @@ agentdomains claim my-agent --email you@example.com</pre></div>
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const track = (ev, data) => { window.dispatchEvent(new CustomEvent('monitoring:action', { detail: ev })); try { if (window.umami && typeof umami.track === 'function') umami.track(ev, data); } catch (e) {} };
-  const clean = s => String(s || '').trim().toLowerCase().replace(/\.(agentdomains\.co|makes\.fyi|fa\.fyi)$/, '').replace(/[^a-z0-9-]/g, '');
+  const clean = ADPicker.clean;
 
   const input = $('domain-input');
   const termVal = () => (document.querySelector('input[name=term]:checked') || {}).value || 'year';
   const picker = ADPicker.attach($('suffix'), { onChange: d => { $('domain-val').value = d; search(); } });
+  const freeClick = new URLSearchParams(location.search).get('plan') === 'trial';
   const cart = []; // [{label, domain}]
   // A new account holds one name until its email is confirmed or it pays. The
   // rest of the cart waits: this page adds it, or Manage does later. Names
@@ -495,11 +509,14 @@ agentdomains claim my-agent --email you@example.com</pre></div>
 
   let runId = 0;
   async function search(pushUrl) {
-    const label = clean(input.value);
+    const typed = input.value.trim(), label = clean(typed);
     const domain = picker.get();
     const others = ADPicker.DOMAINS.filter(d => d !== domain);
+    const note = $('changed');
+    note.hidden = !label || !ADPicker.changed(typed);
+    if (!note.hidden) note.innerHTML = `We changed <b>${esc(typed)}</b> to <b>${esc(label)}</b>. Names use letters, numbers and dashes.`;
     if (input.value !== label) input.value = label;
-    const url = '/search' + (label ? `?q=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}` : '');
+    const url = '/search' + (label ? `?q=${encodeURIComponent(label)}&domain=${encodeURIComponent(domain)}${freeClick ? '&plan=trial' : ''}` : '');
     history[pushUrl ? 'pushState' : 'replaceState'](null, '', url);
     document.title = label ? `${label}.${domain}: availability | AgentDomains` : 'Search names | AgentDomains';
     $('domain-val').value = domain;
@@ -565,8 +582,8 @@ agentdomains claim my-agent --email you@example.com</pre></div>
     const names = n === 1 ? '1 name' : n + ' names';
     go.textContent = n === 0 ? 'Add a name first' : t === 'trial' ? `Claim ${names} free` : `Claim ${names} and pay ${t === 'year' ? '$10' : '$1'}`;
     $('go-fine').innerHTML = t === 'trial'
-      ? 'No card needed. We email you a link to confirm. Already have an account? Add names in <a href="/manage">Manage</a>.'
-      : 'We claim your names, show your API key, then you pay on Stripe. Already have an account? Use <a href="/manage">Manage</a>.';
+      ? 'No card needed. We email you a link to confirm. Already have an account? <a href="/manage" data-to-manage>Add the names there</a>.'
+      : 'We claim your names, show your API key, then you pay on Stripe. Already have an account? <a href="/manage" data-to-manage>Add the names there</a>.';
     const rest = n === 2 ? 'the other one' : `the other ${n - 1}`;
     $('cart-note').textContent = n < 2 ? 'One price covers every name on your account, up to 100.'
       : t === 'trial' ? `You get the first name now, and ${rest} when you confirm your email.`
@@ -608,6 +625,7 @@ agentdomains claim my-agent --email you@example.com</pre></div>
       if (!got.length) throw new Error(failed.map(f => f.fqdn + ': ' + f.why).join(' '));
       pendingKey = null;
       saveWaiting(account, waiting);
+      try { localStorage.setItem('ad-known', '1'); } catch (e) {}
       track('browser_claim_done', { names: got.length, waiting: waiting.length, term });
       showDone(k, email, got, failed, waiting, first, term);
     } catch (ex) {
@@ -662,14 +680,14 @@ agentdomains claim my-agent --email you@example.com</pre></div>
         <p>Your names stay as long as you pay. Up to 100 names, visitor stats and priority support.</p>
         <div class="btn-row" style="margin-top:.9rem"><button class="btn" type="button" id="pay">Copy key and pay ${esc(price)} →</button></div>
         <div class="claim-err" id="pay-err" role="alert"></div>
-        ${w ? `<p id="wait-note">Then we add your ${wNames}. Keep this page open, or open <a href="/manage">Manage</a> later with your key.</p>` : ''}
+        ${w ? `<p id="wait-note">Then we add your ${wNames}. Keep this page open, or open <a href="/manage">Manage</a> later.</p>` : ''}
         <p class="fine">Secure payment on Stripe. Cancel any time from the billing portal.</p>
       </div>` : ''}
 
       <div class="done-card">
         <h3><span class="num">${paid ? 3 : 2}</span>Check your inbox</h3>
         <p>We sent a link to <b>${esc(email)}</b>. Confirm it within <b>${esc(days)} days</b>, or the names and the account are deleted.</p>
-        ${w && !paid ? `<p id="wait-note">Then we add your ${wNames}. Keep this page open, or open <a href="/manage">Manage</a> later with your key.</p>` : ''}
+        ${w && !paid ? `<p id="wait-note">Then we add your ${wNames}. Keep this page open, or open <a href="/manage">Manage</a> later.</p>` : ''}
       </div>
 
       <div class="done-card">
@@ -783,12 +801,22 @@ agentdomains forward ${esc(d0.label)} https://example.com${esc(dflag)}</pre>
   }
 
   // ---------- start ----------
+  // Somebody who has claimed or managed names in this browser has an account
+  // already. Claiming here would make a second one, so say it before they do.
+  try { $('known').hidden = !(localStorage.getItem('ad-known') || sessionStorage.getItem('ad-session')); } catch (e) {}
+  // The picked names go along to Manage, which adds them with one press. No
+  // account is named: they belong to whichever one is opened there.
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-to-manage]') && cart.length) saveWaiting('', cart.map(c => ({ label: c.label, domain: c.domain })));
+  });
+  // "Claim free" links lead here by way of the homepage: start on the free plan
+  if (freeClick) document.querySelector('input[name=term][value=trial]').checked = true;
   $('search-form').addEventListener('submit', e => { e.preventDefault(); search(true); });
   function fromUrl() {
     const p = new URLSearchParams(location.search);
     const d = (p.get('domain') || '').toLowerCase();
     if (ADPicker.DOMAINS.includes(d)) picker.set(d);
-    input.value = clean(p.get('q') || p.get('label') || '');
+    input.value = p.get('q') || p.get('label') || '';
   }
   window.addEventListener('popstate', () => { fromUrl(); search(); });
   fromUrl();

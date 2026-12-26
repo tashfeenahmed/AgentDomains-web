@@ -412,7 +412,7 @@
         <input type="hidden" name="domain" id="domain-val" value="fa.fyi">
         <button type="submit" class="check-go" id="check-go">Check availability <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-      <p class="search-note">10 names free for 30 days<span>·</span><b>No card required</b><span>·</span><b>Then $10/year or $1/month</b></p>
+      <p class="search-note">1 free name now, 10 with a confirmed email<span>·</span><b>30 days, no card</b><span>·</span><b>Then $10/year or $1/month</b></p>
     </form>
   </div>
 </header>
@@ -662,14 +662,18 @@
   const track = (ev, data) => { window.dispatchEvent(new CustomEvent("monitoring:action", { detail: ev })); try { if (window.umami && typeof umami.track === 'function') umami.track(ev, data); } catch (e) {} };
   const picker = ADPicker.attach(document.getElementById('suffix'), { onChange: d => { document.getElementById('domain-val').value = d; document.dispatchEvent(new Event('domainchange')); } });
   const curDomain = () => picker.get();
-  const cleanLabel = v => String(v || '').trim().toLowerCase().replace(/\.(agentdomains\.co|makes\.fyi|fa\.fyi)$/, '').replace(/[^a-z0-9-]/g, '');
+  const cleanLabel = ADPicker.clean;
 
   // Check availability opens the results page for both domains
   function goSearch(replace){
-    const label = cleanLabel(input.value);
-    if (!label) { input.focus(); return; }
+    const typed = input.value.trim();
+    if (!cleanLabel(typed)) { input.focus(); return; }
     track('signup_click', { location: 'hero-search' });
-    const url = '/search?q=' + encodeURIComponent(label) + '&domain=' + encodeURIComponent(curDomain());
+    // The text goes along as typed: the results page cleans it and says what it
+    // changed. Every "claim free" link lands on #domain-input, so somebody who
+    // came by one starts on the free plan there.
+    const free = location.hash === '#domain-input' ? '&plan=trial' : '';
+    const url = '/search?q=' + encodeURIComponent(typed) + '&domain=' + encodeURIComponent(curDomain()) + free;
     if (replace) location.replace(url); else location.href = url;
   }
   document.getElementById('search-form').addEventListener('submit', e => { e.preventDefault(); goSearch(); });
@@ -677,7 +681,7 @@
   // Old links (?q=label&domain=...) from SEO pages and search engines go to the results page
   (function initFromQuery(){
     const params = new URLSearchParams(window.location.search);
-    const q = cleanLabel(params.get('q') || params.get('label'));
+    const q = (params.get('q') || params.get('label') || '').trim();
     const dom = (params.get('domain') || '').trim().toLowerCase();
     if (dom) { picker.set(dom); document.getElementById('domain-val').value = picker.get(); }
     if (q) { input.value = q; goSearch(true); }
@@ -694,13 +698,13 @@
     let plainSnippet = '';
 
     function renderDemo(){
-      const raw = (input.value || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || 'my-agent';
+      const raw = ADPicker.clean(input.value) || 'my-agent';
       const dom = curDomain();
       const dflag = dom === 'fa.fyi' ? '' : ' --domain ' + dom;
       urlEl.textContent = 'https://' + raw + '.' + dom;
       if (mode === 'cli') {
-        plainSnippet = `agentdomains signup\nagentdomains claim ${raw}${dflag}`;
-        codeEl.innerHTML = `<span class="c"># Get your API key</span>\n<span class="p">$</span> agentdomains signup\n\n<span class="c"># Claim a domain</span>\n<span class="p">$</span> agentdomains claim ${esc(raw)}${esc(dflag)}`;
+        plainSnippet = `agentdomains signup\nagentdomains claim ${raw}${dflag} --email you@example.com`;
+        codeEl.innerHTML = `<span class="c"># Get your API key</span>\n<span class="p">$</span> agentdomains signup\n\n<span class="c"># Claim a domain</span>\n<span class="p">$</span> agentdomains claim ${esc(raw)}${esc(dflag)} --email you@example.com`;
       } else {
         plainSnippet = JSON.stringify({
           endpoint: 'https://mcp.agentdomains.co',

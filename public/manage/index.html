@@ -231,7 +231,18 @@
     .name{padding:1rem}
     .plan-btns .mini-btn{flex:1 1 100%}
   }
+  /* add a name, and fix the email */
+  .add-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:stretch;margin-top:.8rem}
+  .add-row input{flex:1 1 220px;font:500 1rem 'JetBrains Mono',monospace;padding:.8rem .95rem;border:0;border-radius:12px;background:var(--soft);color:var(--ink);outline:none}
+  .add-row input:focus{box-shadow:0 0 0 3px rgba(0,204,116,.35)}
+  .add-row input:disabled{opacity:.6}
+  .add-row .dp{display:flex}
+  .add-row .suffix{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;background:var(--soft);color:var(--ink);font:600 .98rem 'Inter',sans-serif;padding:.8rem 1rem;border-radius:12px;white-space:nowrap}
+  .add-row .suffix::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-left:.2rem}
+  .mail-fix{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+  .waiting .acts{display:flex;gap:.9rem;align-items:center}
 </style>
+<link rel="stylesheet" href="/assets/domain-picker.css">
 <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="agentdomains.co,www.agentdomains.co,makes.fyi,www.makes.fyi"></script>
 <script defer src="/monitoring.js"></script>
 </head>
@@ -319,6 +330,18 @@
           <div class="stat"><div class="metadata">Email</div><div class="v email" id="s-email">-</div></div>
         </div>
         <p class="fine" id="s-note"></p>
+        <div id="mail-tools" hidden>
+          <div class="mail-fix">
+            <button type="button" class="mini-btn ghost small" id="mail-again">Send the link again</button>
+            <button type="button" class="linkish" id="mail-change">Change email</button>
+          </div>
+          <form class="claim-row" id="mail-new" novalidate hidden>
+            <input type="email" id="mail-new-in" placeholder="you@example.com" autocomplete="email" aria-label="new email">
+            <button class="mini-btn" type="submit">Send link →</button>
+          </form>
+          <div class="claim-err" id="mail-tools-err" role="alert"></div>
+          <p class="fine sent" id="mail-tools-ok" role="status" hidden></p>
+        </div>
       </div>
 
       <div class="panel pro-up" id="upgrade" hidden>
@@ -344,13 +367,25 @@
         <div class="claim-err" id="portal-err" role="alert"></div>
       </div>
 
+      <form class="panel" id="add-form" novalidate>
+        <h2>Add a <span class="g">name</span></h2>
+        <div class="add-row">
+          <input type="text" id="add-in" placeholder="my-agent" aria-label="name to add" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="suffix" id="add-suffix">.fa.fyi</button>
+          <button class="mini-btn" type="submit" id="add-go">Add name</button>
+        </div>
+        <p class="fine" id="add-note" hidden></p>
+        <div class="claim-err" id="add-err" role="alert"></div>
+        <p class="fine sent" id="add-ok" role="status" hidden></p>
+      </form>
+
       <div class="names-head">
         <h2>Your <span class="g">names</span></h2>
-        <p>A name is <b>working</b> when it has a record, a forward or a proxy. Names that are
+        <p>A name is <b>working</b> when it has an address record, a forward or a proxy. Names that are
         <b>not set up yet</b> point nowhere: pick a URL, a server IP or an app host to fix that.
         A forward or proxy replaces the name's A, AAAA and CNAME records.</p>
       </div>
-      <div class="waiting" id="waiting" hidden><p id="waiting-t"></p><button class="btn sm" type="button" id="waiting-go">Add them now</button></div>
+      <div class="waiting" id="waiting" hidden><p id="waiting-t"></p><div class="acts"><button class="btn sm" type="button" id="waiting-go">Add them now</button><button class="linkish" type="button" id="waiting-no">Not now</button></div></div>
       <div class="claim-err" id="list-err" role="alert"></div>
       <div class="names" id="names"></div>
     </section>
@@ -421,10 +456,13 @@
   </footer>
 
 <script src="/js/point.js"></script>
+<script src="/js/domain-picker.js"></script>
 <script>
   // The key lives in `key` below and nowhere else: never localStorage,
   // sessionStorage, a cookie or the URL. Reloading the page forgets it. An
-  // emailed link gives a 12-hour session instead of a key, kept the same way.
+  // emailed link gives a 12-hour session instead of a key. That one is kept in
+  // sessionStorage, so a reload or a trip to Stripe does not sign anyone out;
+  // it is gone when the tab closes, and it can not close the account.
   (function(){
     const API = 'https://api.agentdomains.co';
     let key = null;
@@ -455,12 +493,14 @@
         let msg = d.error || ('request failed (' + r.status + ')');
         if (r.status === 429 && d.retry_after) msg += ' (try again in ' + Math.ceil(d.retry_after / 60) + ' min)';
         if (r.status === 401 && isSession(k)) msg = 'you were signed out after 12 hours. Reload the page and ask for a new link';
-        const err = new Error(msg); err.status = r.status; throw err;
+        const err = new Error(msg); err.status = r.status; err.code = d.code; throw err;
       }
       return d;
     }
 
     const isSession = k => String(k || '').startsWith('adoms_');
+    const savedSession = () => { try { return sessionStorage.getItem('ad-session') || ''; } catch (e) { return ''; } };
+    const saveSession = k => { try { k ? sessionStorage.setItem('ad-session', k) : sessionStorage.removeItem('ad-session'); } catch (e) {} };
 
     // ---- ways in: an emailed link, or the agent's key ----
     // Email comes first when the server offers it. An older server does not
@@ -481,6 +521,8 @@
     async function openWith(k, how){
       const w = await api('GET', '/v1/whoami', k);
       key = k; keyIn.value = '';
+      saveSession(isSession(k) ? k : '');
+      try { localStorage.setItem('ad-known', '1'); } catch (e) {} // the search page offers Manage to people with an account
       mailForm.hidden = keyForm.hidden = $('recover').hidden = $('opening').hidden = true;
       $('sign-out').textContent = isSession(k) ? 'Sign out' : 'Forget key';
       renderAccount(w);
@@ -502,10 +544,19 @@
           track('manage_link_failed', { status: ex.status || 0 });
         }
       }
+      const saved = token ? '' : savedSession();
+      if (saved) {
+        try { return await openWith(saved, 'session'); }
+        catch (ex) {
+          // only a refusal ends the session; a dropped connection must not
+          if (ex.status === 401) { saveSession(''); failed = 'You were signed out after 12 hours. Send yourself a new link.'; }
+          else failed = ex.message;
+        }
+      }
       mailOn = await emailOffered();
       if (key) return; // a key was pasted while we waited
       showWaysIn(false);
-      if (failed) (mailOn ? mailErr : keyErr).textContent = mailOn ? failed : 'That link did not open. Paste your API key.';
+      if (failed) (mailOn ? mailErr : keyErr).textContent = mailOn ? failed : 'That did not open. Paste your API key.';
       if (location.hash === '#recover') showRecover();
     }
     mailForm.addEventListener('submit', async e => {
@@ -543,7 +594,7 @@
     });
 
     $('sign-out').addEventListener('click', () => {
-      key = null; names = [];
+      key = null; names = []; saveSession('');
       $('names').innerHTML = '';
       $('account').hidden = true;
       showWaysIn(true);
@@ -608,6 +659,13 @@
       if (who.email && !who.email_verified) note = 'Confirm the link we emailed you to hold more than one name. Without it, the account and its names are deleted.';
       if (who.expires_at && !who.email_verified) note += ' Deadline: ' + new Date(who.expires_at * 1000).toLocaleDateString() + '.';
       $('s-note').textContent = note.trim();
+      // resend or correct the address while nobody has confirmed it. A session
+      // comes from a confirmed address and may not change it, so keys only.
+      const fixMail = !who.email_verified && !isSession(key);
+      $('mail-tools').hidden = !fixMail;
+      $('mail-again').hidden = !who.email;
+      $('mail-change').textContent = who.email ? 'Change email' : 'Add your email';
+      renderAdd();
       $('upgrade').hidden = pro;
       $('billing').hidden = !pro;
     }
@@ -617,6 +675,75 @@
       const d = new Date(typeof t === 'number' ? (t < 1e12 ? t * 1000 : t) : t);
       return isNaN(d) ? null : d;
     }
+    // ---- the unconfirmed email ----
+    async function sendConfirm(email, btn){
+      const err = $('mail-tools-err'), ok = $('mail-tools-ok'), label = btn.textContent;
+      err.textContent = ''; ok.hidden = true;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        await api('POST', '/v1/account/email', key, { email });
+        $('mail-new').hidden = true; $('mail-new-in').value = '';
+        renderAccount(await api('GET', '/v1/whoami', key));
+        ok.textContent = 'Sent to ' + email + '. Open the link in that email, then reload your names here.';
+        ok.hidden = false;
+        track('manage_confirm_sent');
+      } catch (ex) { err.textContent = ex.message; }
+      btn.disabled = false; btn.textContent = label;
+    }
+    $('mail-again').addEventListener('click', e => sendConfirm(who.email, e.currentTarget));
+    $('mail-change').addEventListener('click', () => { $('mail-new').hidden = false; $('mail-new-in').focus(); });
+    $('mail-new').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = $('mail-new-in').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('mail-tools-err').textContent = "That email doesn't look right."; $('mail-new-in').focus(); return; }
+      sendConfirm(v, e.currentTarget.querySelector('button'));
+    });
+
+    // ---- add a name ----
+    const addPicker = ADPicker.attach($('add-suffix'), {});
+    const usedNow = () => typeof who.used === 'number' ? who.used : names.length;
+    const isPro = () => who.plan === 'pro';
+    // why this account can not take another name now, or ''
+    function addBlocked(){
+      const ends = trialEnd(who.trial_ends_at);
+      if (!isPro() && ends && ends < Date.now()) return 'Your free trial has ended. Upgrade to add names.';
+      if (!cap() || usedNow() < cap()) return '';
+      if (!isPro() && !who.email_verified) return 'You can hold one name until you confirm your email. Then you can hold ' + (who.max_subdomains || 10) + '.';
+      return isPro() ? 'You hold ' + cap() + ' names, the most one account can have. Delete one to add another.'
+        : 'You hold ' + cap() + ' names, the most on the trial. Delete one, or upgrade for 100.';
+    }
+    function renderAdd(){
+      const why = addBlocked();
+      $('add-in').disabled = $('add-go').disabled = !!why;
+      $('add-note').textContent = why; $('add-note').hidden = !why;
+    }
+    const plainWhy = ex => ex.code === 'email_not_confirmed' ? 'You can hold one name until you confirm your email.'
+      : ex.code === 'trial_ended' ? 'Your free trial has ended. Upgrade to add names.' : ex.message;
+    $('add-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const inp = $('add-in'), err = $('add-err'), ok = $('add-ok'), btn = $('add-go');
+      const typed = inp.value.trim(), label = ADPicker.clean(typed), domain = addPicker.get();
+      err.textContent = ''; ok.hidden = true;
+      if (!label) { err.textContent = 'Type a name first. Letters, numbers and dashes, like my-agent.'; inp.focus(); return; }
+      if (ADPicker.changed(typed)) { // never claim a name nobody has read
+        inp.value = label;
+        err.textContent = 'Names use letters, numbers and dashes, so we changed it to ' + label + '. Press Add name again to claim it.';
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Adding…';
+      try {
+        const r = await api('POST', '/v1/subdomains', key, { label, domain });
+        inp.value = '';
+        ok.textContent = (r.fqdn || label + '.' + domain) + ' is yours. Point it somewhere below.';
+        ok.hidden = false;
+        track('manage_name_added', { domain });
+        renderAccount(await api('GET', '/v1/whoami', key));
+        await loadNames();
+      } catch (ex) { err.textContent = plainWhy(ex); }
+      btn.textContent = 'Add name';
+      renderAdd();
+    });
+
     function cap(){ return Math.min(who.quota || Infinity, who.max_subdomains || Infinity) % Infinity || 0; }
     function renderUsage(){
       const used = typeof who.used === 'number' ? who.used : names.length;
@@ -686,15 +813,16 @@
     // Names picked on /search that the account could not hold yet (one name
     // until the email is confirmed or the account pays).
     function waitingNames(){
-      try { const w = JSON.parse(localStorage.getItem('ad-waiting')); return w && who && w.account === who.account_id && Array.isArray(w.names) ? w.names : []; } catch (e) { return []; }
+      try { const w = JSON.parse(localStorage.getItem('ad-waiting')); return w && who && (!w.account || w.account === who.account_id) && Array.isArray(w.names) ? w.names : []; } catch (e) { return []; }
     }
     function renderWaiting(){
-      const w = waitingNames(), ready = who && (who.email_verified || who.plan === 'pro');
+      const w = waitingNames(), ready = who && !addBlocked();
       $('waiting').hidden = !w.length;
       const list = w.map(c => c.label + '.' + c.domain).join(', ');
-      $('waiting-t').textContent = ready ? 'Ready to add: ' + list : 'Waiting for you to confirm your email: ' + list;
+      $('waiting-t').textContent = ready ? 'Ready to add: ' + list : 'Not added yet: ' + list + '. ' + (w.length ? addBlocked() : '');
       $('waiting-go').hidden = !ready;
     }
+    $('waiting-no').addEventListener('click', () => { try { localStorage.removeItem('ad-waiting'); } catch (e) {} renderWaiting(); });
     $('waiting-go').addEventListener('click', async () => {
       const b = $('waiting-go'), bad = [];
       const left = waitingNames();
@@ -702,10 +830,11 @@
       while (left.length) {
         const c = left[0];
         try { await api('POST', '/v1/subdomains', key, { label: c.label, domain: c.domain }); }
-        catch (ex) { bad.push(c.label + '.' + c.domain + ': ' + ex.message); if (!ex.status || ex.status === 429 || ex.status >= 500) break; }
+        catch (ex) { bad.push(c.label + '.' + c.domain + ': ' + plainWhy(ex)); if (!ex.status || ex.status === 429 || ex.status >= 500 || ex.code) break; }
         left.shift();
         try { left.length ? localStorage.setItem('ad-waiting', JSON.stringify({ account: who.account_id, names: left })) : localStorage.removeItem('ad-waiting'); } catch (e) {}
       }
+      try { renderAccount(await api('GET', '/v1/whoami', key)); } catch (ex) {}
       await loadNames();
       $('list-err').textContent = bad.join(' ');
       b.disabled = false;
@@ -714,9 +843,9 @@
     function renderNames(){
       const box = $('names');
       $('s-idle').textContent = names.length ? String(names.filter(sd => !working(sd)).length) : '-';
-      renderUsage(); renderWaiting();
+      renderUsage(); renderWaiting(); renderAdd();
       if (!names.length) {
-        box.innerHTML = '<p class="empty">No names yet. <a href="/" style="text-decoration:underline;text-decoration-color:var(--energy);text-underline-offset:4px">Check a name on the homepage</a> and claim it with this key\'s email.</p>';
+        box.innerHTML = '<p class="empty">No names yet. Add your first one above.</p>';
         return;
       }
       box.innerHTML = '';

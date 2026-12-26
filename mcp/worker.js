@@ -19,7 +19,7 @@
 
 const DEFAULT_API_BASE = "https://api.agentdomains.co";
 const PROTOCOL_VERSION = "2024-11-05";
-const SERVER_INFO = { name: "agentdomains", version: "0.1.4" };
+const SERVER_INFO = { name: "agentdomains", version: "0.1.8" };
 
 // What the origin sees in User-Agent for every call this Worker makes on a
 // caller's behalf, so audit rows can tell hosted-MCP traffic apart from the CLI
@@ -198,7 +198,7 @@ const TOOLS = [
   {
     name: "claim_domain",
     description:
-      "Register a subdomain (label.fa.fyi, label.agentdomains.co or label.fa.fyi) on this account, optionally creating its " +
+      "Register a subdomain (label.fa.fyi, label.agentdomains.co or label.makes.fyi) on this account, optionally creating its " +
       "first DNS record in the same call. An email is required the first time an account registers a name: pass " +
       "'email' here or call attach_email first; the name is reaped if that email is not confirmed within 30 days. " +
       "Until the email is confirmed (or the account is on Pro) an account can hold ONE name: a second claim answers " +
