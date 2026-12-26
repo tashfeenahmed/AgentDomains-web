@@ -334,7 +334,7 @@ agentdomains record nas-box --type A --content 203.0.113.91</code></pre>
   </div>
   <pre><code># Synology Task Scheduler DDNS script (runs every 15 minutes):
 IP=$(curl -s https://api.ipify.org)
-curl -s -X POST &quot;https://api.agentdomains.co/v1/subdomains/nas-box/records&quot; \
+curl -s -X PUT &quot;https://api.agentdomains.co/v1/subdomains/nas-box/records&quot; \
   -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &quot;{\&quot;type\&quot;:\&quot;A\&quot;,\&quot;content\&quot;:\&quot;$IP\&quot;}&quot;</code></pre>

@@ -131,6 +131,14 @@ agentdomains unrecord shop &lt;record-id&gt;   # remove ONE record, keep the nam
     <p>Use <strong>A</strong> (and <strong>AAAA</strong> for IPv6) if you know the IP address and it stays the same.
     Use <strong>CNAME</strong> if you were given a hostname. One hostname cannot have a CNAME and other
     records at the same time, so pick one or the other. Visitors see no difference.</p>
+    <h2 id="change-record">Change a record</h2>
+    <p>Use the API with <code>PUT</code> to change a record in place, for example when your home IP address
+    changes. <code>agentdomains record</code> adds a record, so a second address goes next to the first and
+    visitors go to either.</p>
+    <pre><code>curl -X PUT https://api.agentdomains.co/v1/subdomains/shop/records \
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"type":"A","content":"203.0.113.20"}'</code></pre>
     <h2 id="record-ids">Remove one record</h2>
     <p>Every record has an <code>id</code>, printed beside it by <code>get</code> and
     returned by <code>claim</code> and <code>record</code>. Pass that id to
