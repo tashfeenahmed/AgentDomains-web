@@ -96,15 +96,17 @@ curl -sS https://render-bot.fa.fyi/health`,
     mode: 'record',
     defaultLabel: 'pi-lab',
     defaultOrigin: '203.0.113.42',
-    originHint: 'Your home router public IP (or use Tailscale Funnel + proxy)',
-    recommendation: 'With a public IP, set an A record and run Caddy. Behind CGNAT, run Tailscale Funnel or Cloudflare Tunnel behind `agentdomains proxy`.',
-    serverSnippet: `# Cron script on Raspberry Pi to keep your A record fresh when ISP IP changes:
-# PUT changes the record you have. It does not add a second one.
-IP=$(curl -s https://api.ipify.org)
-curl -s -X PUT "https://api.agentdomains.co/v1/subdomains/pi-lab/records" \\
-  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d "{\\"type\\":\\"A\\",\\"content\\":\\"$IP\\"}"`,
+    originHint: 'Your home router public IP',
+    recommendation: 'With a public IP address, use dynamic DNS and run Caddy. Behind CGNAT, use an AgentDomains tunnel: it needs no public IP and no open router port.',
+    serverSnippet: `# 1. Switch on dynamic DNS. The answer has the password (confirm your email first):
+curl -X PUT https://api.agentdomains.co/v1/subdomains/pi-lab/ddns \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY"
+# 2. Add this line to cron (crontab -e). It sends your address every 5 minutes:
+*/5 * * * * curl -4 -s -u "pi-lab.fa.fyi:PASSWORD" "https://api.agentdomains.co/nic/update?hostname=pi-lab.fa.fyi"
+
+# No public IP (CGNAT)? Use a tunnel, not dynamic DNS:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/pi-lab/tunnel \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" -d '{"target":3000}'`,
     notes: [
       'Many home ISPs block port 80. Use `agentdomains txt pi-lab <token>` for ACME DNS-01 certs instead.',
       'The Go CLI compiles cleanly for `linux/arm64` (Raspberry Pi 4/5) and `linux/arm` (Pi Zero 2 W).',
@@ -769,34 +771,43 @@ agentdomains record proxmox-lab --type A --host grafana --content 203.0.113.90`,
     defaultLabel: 'nas-box',
     defaultOrigin: '203.0.113.91',
     originHint: 'Your home WAN IPv4',
-    recommendation: 'Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.',
-    serverSnippet: `# Synology Task Scheduler DDNS script (runs every 15 minutes):
-IP=$(curl -s https://api.ipify.org)
-curl -s -X PUT "https://api.agentdomains.co/v1/subdomains/nas-box/records" \\
-  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d "{\\"type\\":\\"A\\",\\"content\\":\\"$IP\\"}"`,
+    recommendation: 'Point an A record at your home IP. DSM keeps it up to date with its own DDNS page. Route apps in DSM Reverse Proxy.',
+    serverSnippet: `# 1. Switch on dynamic DNS. The answer has the password (confirm your email first):
+curl -X PUT https://api.agentdomains.co/v1/subdomains/nas-box/ddns \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY"
+
+# 2. DSM: Control Panel > External Access > DDNS > Customize Provider. Query URL:
+https://api.agentdomains.co/nic/update?hostname=__HOSTNAME__&myip=__MYIP__&password=__PASSWORD__
+
+# 3. Add the provider. Hostname and user name: nas-box.fa.fyi`,
     notes: [
-      'If your ISP blocks port 80, use `acme.sh` DNS-01 or Tailscale Funnel behind `agentdomains proxy`.',
+      'If your ISP blocks port 80, use `acme.sh` DNS-01. If you have no public IP address (CGNAT), use an AgentDomains tunnel.',
       'Always enable DSM 2FA and Auto Block before exposing any NAS web app.',
     ],
   },
   {
     slug: 'localhost-staging',
-    name: 'Localhost Staging & Tunnel Fronting',
+    name: 'Localhost (Your Own Computer)',
     group: 'Local Dev',
-    mode: 'proxy',
+    mode: 'tunnel',
     defaultLabel: 'local-dev',
-    defaultOrigin: 'random-words.trycloudflare.com',
-    originHint: 'Your Cloudflare Quick Tunnel / Tailscale Funnel / ngrok host',
-    recommendation: 'AgentDomains does not run NAT tunnels. Pair `cloudflared` or Tailscale Funnel with `agentdomains proxy` for a permanent localhost URL.',
-    serverSnippet: `# Terminal 1: start a free zero-account Cloudflare Quick Tunnel
-cloudflared tunnel --url http://localhost:3000
-# Terminal 2: point your stable AgentDomains hostname at the generated *.trycloudflare.com host
-agentdomains proxy local-dev random-words.trycloudflare.com`,
+    defaultOrigin: 'localhost:3000',
+    originHint: 'The port of your app, for example 3000',
+    recommendation: 'Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart.',
+    serverSnippet: `# 1. Install cloudflared (free, no Cloudflare account needed)
+brew install cloudflared                          # macOS
+winget install --id Cloudflare.cloudflared        # Windows
+
+# 2. Start your app, then run the command from the answer of the tunnel call:
+cloudflared tunnel run --token eyJ...
+
+# 3. Is it online?
+curl https://api.agentdomains.co/v1/subdomains/local-dev/tunnel \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY"`,
     notes: [
-      'When `cloudflared` generates a new URL, run `agentdomains proxy` once. Your `local-dev.fa.fyi` URL never changes.',
-      'Zero interstitial warning page, valid HTTPS, and 100% free during the 30-day trial.',
+      'A tunnel needs a confirmed email or Pro. The free trial has 1 tunnel, and Pro has 10.',
+      'Does Vite or webpack refuse the host? Add `"rewrite_host":true` to the tunnel call.',
+      'Keep the token private. A person who has it can answer for your name.',
     ],
   },
 ];

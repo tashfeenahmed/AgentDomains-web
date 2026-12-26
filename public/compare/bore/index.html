@@ -330,7 +330,7 @@
             <span class="badge free">AGENT-FIRST</span>
           </div>
           <ul>
-            <li>You need HTTPS on port 443 with a real DNS hostname for browsers, OAuth callbacks, or Stripe/GitHub webhooks.</li>
+            <li>You want a tunnel with HTTPS on port 443 and a real name, for browsers, OAuth callbacks, or Stripe/GitHub webhooks.</li>
             <li>You want an agent-driven CLI and MCP server to manage hostnames and DNS records.</li>
           </ul>
         </div>
@@ -345,7 +345,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim tcp-web --email you@example.com
-agentdomains record tcp-web --type A --content 203.0.113.10</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/tcp-web/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; -d &#39;{&quot;target&quot;:3000}&#39;
+# then run the cloudflared command from the answer</code></pre>
 </div>
 
       <div class="btn-row">

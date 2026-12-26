@@ -120,6 +120,11 @@
         },
         {
           "@type": "Question",
+          "name": "Can I use a name for an app on my own computer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A tunnel connects the name to a port on your computer, with HTTPS and no open router port. If your home server has a public IP address that changes, use dynamic DNS. Both need a confirmed email." }
+        },
+        {
+          "@type": "Question",
           "name": "Do I own the domain I claim?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. You claim a subdomain under fa.fyi, agentdomains.co or makes.fyi, which we operate. There is no transfer out or registrar record; use a real registrar for long-term brand domains." }
         },
@@ -309,6 +314,7 @@
   .mcp-links a:hover,.limits-links a:hover,.feature-link:hover{text-decoration:underline;text-underline-offset:4px}
 
   .features,.limits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;margin-top:2rem}
+  @media(min-width:900px){.features{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .feature-card,.limit-card{background:var(--card);border-radius:18px;padding:1.6rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
   .band.alt .feature-card,.band.alt .limit-card{background:var(--paper);box-shadow:none}
   .feature-card:hover,.limit-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(11,19,16,.05),0 18px 40px rgba(11,19,16,.1)}
@@ -484,6 +490,18 @@
           <a class="feature-link" href="/guides">45 host playbooks →</a>
         </div>
         <div class="feature-card">
+          <div class="metadata">Your own computer</div>
+          <h3>Tunnels</h3>
+          <p>Give an app on your laptop a stable HTTPS address. No open router port, no public IP, and the same name after a restart.</p>
+          <a class="feature-link" href="https://docs.agentdomains.co/tunnel">Set up a tunnel →</a>
+        </div>
+        <div class="feature-card">
+          <div class="metadata">Home server</div>
+          <h3>Dynamic DNS</h3>
+          <p>Home IP address changes? Your router, NAS or a small script updates the name for you.</p>
+          <a class="feature-link" href="https://docs.agentdomains.co/dynamic-dns">Set up dynamic DNS →</a>
+        </div>
+        <div class="feature-card">
           <div class="metadata">Agent-native</div>
           <h3>Zero-friction signup</h3>
           <p>Call <code>signup</code> for an instant API key with no card, and clean <code>--json</code> output for autonomous workflows.</p>
@@ -562,6 +580,10 @@
         <details class="faq-item" open>
           <summary>Is AgentDomains free, or is there a catch?</summary>
           <p>Every new account gets a 30-day free trial with all features and no card. You get one name right away, and up to 10 when you confirm your email. We email you on day 25. Upgrade to Pro ($10/year or $1/month) to keep your names after day 30. <a href="/pricing">See full pricing</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use a name for an app on my own computer?</summary>
+          <p>Yes. A <a href="https://docs.agentdomains.co/tunnel">tunnel</a> connects the name to a port on your computer, with HTTPS and no open router port. If your home server has a public IP address that changes, use <a href="https://docs.agentdomains.co/dynamic-dns">dynamic DNS</a>. Both need a confirmed email.</p>
         </details>
         <details class="faq-item">
           <summary>Do I own the domain I claim?</summary>

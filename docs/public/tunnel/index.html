@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunnels: a name for an app on your computer | AgentDomains Docs</title>
+<meta name="description" content="Give an app on your own computer a stable HTTPS address. No open router port and no public IP. One API call, one cloudflared command, same name after a restart.">
+<link rel="canonical" href="https://docs.agentdomains.co/tunnel">
+<meta property="og:title" content="Tunnels: a name for an app on your computer | AgentDomains Docs">
+<meta property="og:description" content="Give an app on your own computer a stable HTTPS address. No open router port and no public IP. One API call, one cloudflared command, same name after a restart.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.agentdomains.co/tunnel">
+<meta property="og:site_name" content="AgentDomains">
+<meta property="og:image" content="https://agentdomains.co/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgentDomains: real domains for the sites your agents build.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tunnels: a name for an app on your computer | AgentDomains Docs">
+<meta name="twitter:description" content="Give an app on your own computer a stable HTTPS address. No open router port and no public IP. One API call, one cloudflared command, same name after a restart.">
+<meta name="twitter:image" content="https://agentdomains.co/og.png">
+<meta name="twitter:image:alt" content="AgentDomains: real domains for the sites your agents build.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://docs.agentdomains.co/tunnel#article",
+      "headline": "Tunnels: a name for an app on your computer | AgentDomains Docs",
+      "description": "Give an app on your own computer a stable HTTPS address. No open router port and no public IP. One API call, one cloudflared command, same name after a restart.",
+      "url": "https://docs.agentdomains.co/tunnel",
+      "mainEntityOfPage": "https://docs.agentdomains.co/tunnel",
+      "inLanguage": "en",
+      "author": { "@id": "https://agentdomains.co/#organization" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://agentdomains.co/#organization",
+        "name": "AgentDomains",
+        "url": "https://agentdomains.co/",
+        "logo": { "@type": "ImageObject", "url": "https://agentdomains.co/logo.svg" }
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://docs.agentdomains.co/#website",
+        "name": "AgentDomains Docs",
+        "url": "https://docs.agentdomains.co/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://docs.agentdomains.co/tunnel#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AgentDomains", "item": "https://agentdomains.co/" },
+        { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://docs.agentdomains.co/" },
+        { "@type": "ListItem", "position": 3, "name": "Tunnels", "item": "https://docs.agentdomains.co/tunnel" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='8' fill='%230A0A0A'/><path d='M9 10 L16 16 L9 22' fill='none' stroke='%2300CC74' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><rect x='17.5' y='19.8' width='7.6' height='3.2' rx='1.6' fill='%2300CC74'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs.css?v=20261208">
+<script>document.documentElement.className+=" js"</script>
+<script defer src="/docs.js?v=20261208"></script>
+  <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="docs.agentdomains.co,docs.makes.fyi"></script>
+<script defer src="/monitoring.js"></script>
+</head>
+<body>
+<nav class="topnav" aria-label="Site">
+  <div class="topnav-inner">
+    <a class="logo" href="https://agentdomains.co">agent<span class="dot">·</span>domains<span class="tag">Docs</span></a>
+    <div class="topnav-links">
+      <a href="/">Docs home</a>
+      <a class="nav-secondary" href="https://agentdomains.co/pricing" data-umami-event="pricing_cta" data-umami-event-location="docs-nav">Pricing</a>
+      <a class="nav-secondary" href="https://agentdomains.co/manage">Manage</a>
+      <a class="nav-cta" href="https://agentdomains.co/#domain-input" data-umami-event="signup_click" data-umami-event-location="docs-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</nav>
+<div class="layout">
+  <aside>
+    <button class="sidetoggle" type="button" aria-expanded="false" aria-controls="sidenav"><span class="lbl">Menu</span><span class="now">Tunnels</span><span class="chev" aria-hidden="true"></span></button>
+    <nav class="sidenav" id="sidenav" aria-label="Docs pages">
+    <div class="grp">Docs</div>
+    <a href="/">Introduction</a>
+    <a href="/install">Install</a>
+    <a href="/quickstart">Quickstart</a>
+    <div class="grp">Guides</div>
+    <a href="/accounts">Accounts &amp; trial</a>
+    <a href="/records">DNS records</a>
+    <a href="/ssl">Getting HTTPS / SSL</a>
+    <a href="/forwarding">URL forwarding</a>
+    <a href="/proxy">Reverse proxy</a>
+    <a class="cur" aria-current="page" href="/tunnel">Tunnels</a>
+    <a href="/dynamic-dns">Dynamic DNS</a>
+    <a href="/delegation">Nameserver delegation</a>
+    <a href="/agents">Using it from agents</a>
+    <div class="grp">Reference</div>
+    <a href="/commands">CLI commands</a>
+    <a href="/mcp">MCP server</a>
+    <a href="/api">HTTP API</a>
+    <div class="grp">More</div>
+    <a href="https://agentdomains.co/#domain-input">← Claim a Domain</a>
+    <a href="https://agentdomains.co/manage">Manage Names</a>
+    <a href="https://agentdomains.co/tools">Free Tools</a>
+    <a href="https://agentdomains.co/mcp">MCP Setup Guides</a>
+    <a href="https://agentdomains.co/guides">Host Playbooks</a>
+    <a href="https://agentdomains.co/pricing" data-umami-event="pricing_cta" data-umami-event-location="docs-sidebar">Pricing</a>
+    <a href="https://agentdomains.co/compare">Compare</a>
+    <a href="https://github.com/tashfeenahmed/AgentDomains">GitHub</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1 id="tunnel">Tunnels</h1>
+    <p>A tunnel gives a name to an app that runs on <strong>your own computer</strong>. You do not open a
+    router port, and you do not need a public IP address. HTTPS works immediately. The name stays the
+    same each time you restart the app or the tunnel.</p>
+    <h2 id="before">Before you start</h2>
+    <ul>
+      <li><strong>Confirm your email</strong>, or use Pro. A tunnel needs one of these. See <a href="/accounts">Accounts</a>.</li>
+      <li><strong>Get your API key.</strong> The CLI saves it in <code>~/.agentdomains/config.json</code>.</li>
+      <li><strong>Install <code>cloudflared</code></strong>, the free program that makes the connection:
+      <code>brew install cloudflared</code> on macOS, <code>winget install --id Cloudflare.cloudflared</code> on Windows, or
+      <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/">a download for Linux</a>.
+      You do not need a Cloudflare account.</li>
+    </ul>
+    <h2 id="make">Make a tunnel</h2>
+    <p>Send the port of your app as <code>target</code>. If you do not have the name yet, this call claims it.</p>
+    <pre><code>curl -X PUT https://api.agentdomains.co/v1/subdomains/myapp/tunnel \
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \
+  -d '{"target":3000}'
+
+# {
+#   "url": "https://myapp.fa.fyi",
+#   "tunnel": {"target": "http://localhost:3000", "status": "waiting", …},
+#   "run": {"command": "cloudflared tunnel run --token eyJ…", …}
+# }</code></pre>
+    <p>Start your app. Then run the command from <code>run.command</code> on the same computer:</p>
+    <pre><code>cloudflared tunnel run --token eyJ…</code></pre>
+    <p>Open <code>https://myapp.fa.fyi</code>. The name works while the command runs. If you stop the
+    command, visitors see an error page. Start it again and the same address works again.</p>
+    <div class="note"><strong>Keep the token private.</strong> A person who has the token can answer for this
+    name. To replace the token, remove the tunnel and make it again.</div>
+    <h2 id="options">Options</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Field</th><th>What it does</th></tr>
+      <tr><td><code>target</code></td><td>Where your app listens: a port (<code>3000</code>), a host and port (<code>"app:3000"</code>), or a local address (<code>"http://localhost:3000"</code>).</td></tr>
+      <tr><td><code>rewrite_host</code></td><td>Set it to <code>true</code> if your app refuses unknown hosts, as the Vite and webpack development servers do. Your app then sees the local address as its host.</td></tr>
+      <tr><td><code>domain</code></td><td><code>fa.fyi</code> (default), <code>agentdomains.co</code> or <code>makes.fyi</code>.</td></tr>
+    </table></div>
+    <p>To start the tunnel each time the computer starts, use the command in <code>run.service</code>. If
+    your app runs in Docker, read <code>run.docker_note</code> in the answer: inside a container,
+    <code>localhost</code> is the container.</p>
+    <h2 id="change">Check, change or remove it</h2>
+    <pre><code># is it online? this also shows the run command again
+curl https://api.agentdomains.co/v1/subdomains/myapp/tunnel \
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY"
+
+# use another port: the command can continue to run
+curl -X PUT https://api.agentdomains.co/v1/subdomains/myapp/tunnel \
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" -d '{"target":8080}'
+
+# remove the tunnel and keep the name
+curl -X DELETE https://api.agentdomains.co/v1/subdomains/myapp/tunnel \
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY"</code></pre>
+    <p>The <code>status</code> is <code>waiting</code> (the command did not run yet), <code>online</code>,
+    <code>offline</code> or <code>unknown</code>. You can also see and remove a tunnel in
+    <a href="https://agentdomains.co/manage">Manage</a>.</p>
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li><strong>How many:</strong> 1 tunnel for each person on the free trial, 10 on
+      <a href="https://agentdomains.co/pricing">Pro</a>.</li>
+      <li><strong>Web traffic only.</strong> A tunnel serves <code>http</code> and <code>https</code> apps.</li>
+      <li><strong>One use for each name.</strong> A tunnel replaces the A, AAAA and CNAME records on the name.
+      Remove a forward, a proxy or custom nameservers first. TXT records and records on sub-labels stay.</li>
+      <li><strong>Offline names:</strong> if a tunnel stays offline for 30 days, we send you an email. After
+      45 days we release the name. On Pro, we never release it.</li>
+    </ul>
+    <p class="muted">Tunnels are in the HTTP API. The CLI and the MCP server have no tunnel command, but an agent
+    that can run <code>curl</code> can do all the steps on this page. Is your app already online at a host?
+    Use a <a href="/proxy">reverse proxy</a>.</p>
+  </main>
+</div>
+<footer class="docfoot">
+  <p class="foot-brand">Real domains for the sites <span class="g">agents build.</span></p>
+  <p class="foot-links">agent·domains · <a href="https://agentdomains.co">agentdomains.co</a> · <a href="https://agentdomains.co/pricing" data-umami-event="pricing_cta" data-umami-event-location="docs-footer">Pricing</a> · <a href="https://agentdomains.co/compare">Compare</a> · <a href="https://github.com/tashfeenahmed/AgentDomains">GitHub</a></p>
+</footer>
+<script>
+// The docs were split into per-topic pages; old single-page anchors move over.
+(function(){
+  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",tunnel:"/tunnel","dynamic-dns":"/dynamic-dns",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
+  var h=location.hash.slice(1);
+  if(m[h])location.replace(m[h]);
+})();
+</script>
+</body>
+</html>

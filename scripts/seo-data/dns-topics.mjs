@@ -503,8 +503,8 @@ export const DNS_TOPICS = [
     defaultType: 'A',
     defaultHost: '@',
     defaultValue: '203.0.113.10',
-    summary: 'Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.',
-    explanation: 'Legacy DDNS assumes you already created one hostname and only need IP updates. API and MCP DNS lets agents check names, claim labels, write records, and clean up automatically.',
+    summary: 'DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.',
+    explanation: 'DDNS keeps one hostname on an IP address that changes. AgentDomains has it built in: your router or NAS sends the new address with dyndns2. API and MCP DNS does more. It lets agents check names, claim labels, write records, and clean up automatically.',
     cli: 'agentdomains record homebox --type A --content "$(curl -s https://api.ipify.org)"',
     curl: `curl -X PUT https://api.agentdomains.co/v1/subdomains/homebox/records \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
@@ -513,6 +513,7 @@ export const DNS_TOPICS = [
     mcpTool: 'add_dns_record',
     mcpArgs: { label: 'homebox', type: 'A', content: '203.0.113.10' },
     pitfalls: [
+      'Do not put your API key on a router. `PUT /v1/subdomains/homebox/ddns` gives you a password that can only change the address of that name.',
       'Use `PUT` when your IP changes. It changes the record in place. `POST` adds a second one, and visitors go to either.',
     ],
   },

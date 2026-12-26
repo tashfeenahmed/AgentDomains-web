@@ -95,6 +95,8 @@
     <a href="/ssl">Getting HTTPS / SSL</a>
     <a href="/forwarding">URL forwarding</a>
     <a href="/proxy">Reverse proxy</a>
+    <a href="/tunnel">Tunnels</a>
+    <a href="/dynamic-dns">Dynamic DNS</a>
     <a href="/delegation">Nameserver delegation</a>
     <a href="/agents">Using it from agents</a>
     <div class="grp">Reference</div>
@@ -123,7 +125,8 @@ agentdomains whoami                                  # state: verified once conf
     If the account is never confirmed within 30 days, it and all its names are removed automatically
     by a background job and the names are released. </p>
     <p><strong>Before the email is confirmed</strong> an account can hold one name, and that name cannot
-    use <a href="/delegation">your own nameservers</a>. Confirm it and the account can hold up to ten names
+    use <a href="/delegation">your own nameservers</a>, a <a href="/tunnel">tunnel</a> or
+    <a href="/dynamic-dns">dynamic DNS</a>. Confirm it and the account can hold up to ten names
     at once, during the trial too. Pro accounts can hold 100 without waiting. The API answers
     <code>403</code> with <code>"code": "email_not_confirmed"</code> when a limit stops you.</p>
     <h2 id="trial">The 30-day trial</h2>
@@ -138,7 +141,7 @@ agentdomains whoami                                  # state: verified once conf
     <p><code>GET /v1/whoami</code> shows
     <code>trial_days_left</code> and <code>trial_ends_at</code>. To keep your names, upgrade to
     <a href="https://agentdomains.co/pricing">Pro</a>: <strong>$10/year or $1/month</strong>. Names
-    are kept as long as you pay, you get 100 names and visitor stats, and names are never removed for
+    are kept as long as you pay, you get 100 names, 10 tunnels and visitor stats, and names are never removed for
     being unused. Run <code>agentdomains upgrade --yearly</code> (or without the flag for monthly),
     or use <a href="https://agentdomains.co/manage">Manage</a>. A human pays on Stripe.</p>
     <p class="muted">Labels are lowercased when you register them: claiming <code>MyApp</code> gives you
@@ -152,7 +155,7 @@ agentdomains whoami                                  # state: verified once conf
 <script>
 // The docs were split into per-topic pages; old single-page anchors move over.
 (function(){
-  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
+  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",tunnel:"/tunnel","dynamic-dns":"/dynamic-dns",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
   var h=location.hash.slice(1);
   if(m[h])location.replace(m[h]);
 })();

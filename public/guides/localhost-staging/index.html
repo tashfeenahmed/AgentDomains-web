@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Localhost Staging &amp; Tunnel Fronting: Custom Domain with…</title>
-<meta name="description" content="Give Localhost Staging &amp; Tunnel Fronting a working HTTPS hostname in 3 commands, with a config to copy. Free for 30 days, no card.">
+<title>Localhost (Your Own Computer): Custom Domain with HTTPS</title>
+<meta name="description" content="Give Localhost (Your Own Computer) a working HTTPS hostname in 3 commands: Tunnel setup, a config to copy, and a live check. Free for 30 days, no card.">
 <link rel="canonical" href="https://agentdomains.co/guides/localhost-staging">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Localhost Staging &amp; Tunnel Fronting: Custom Domain with…">
-<meta property="og:description" content="Give Localhost Staging &amp; Tunnel Fronting a working HTTPS hostname in 3 commands, with a config to copy. Free for 30 days, no card.">
+<meta property="og:title" content="Localhost (Your Own Computer): Custom Domain with HTTPS">
+<meta property="og:description" content="Give Localhost (Your Own Computer) a working HTTPS hostname in 3 commands: Tunnel setup, a config to copy, and a live check. Free for 30 days, no card.">
 <meta property="og:url" content="https://agentdomains.co/guides/localhost-staging">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Localhost Staging &amp; Tunnel Fronting: Custom Domain with…">
-<meta name="twitter:description" content="Give Localhost Staging &amp; Tunnel Fronting a working HTTPS hostname in 3 commands, with a config to copy. Free for 30 days, no card.">
+<meta name="twitter:title" content="Localhost (Your Own Computer): Custom Domain with HTTPS">
+<meta name="twitter:description" content="Give Localhost (Your Own Computer) a working HTTPS hostname in 3 commands: Tunnel setup, a config to copy, and a live check. Free for 30 days, no card.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -62,7 +62,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Localhost Staging & Tunnel Fronting",
+          "name": "Localhost (Your Own Computer)",
           "item": "https://agentdomains.co/guides/localhost-staging"
         }
       ]
@@ -70,8 +70,8 @@
     {
       "@type": "TechArticle",
       "@id": "https://agentdomains.co/guides/localhost-staging#article",
-      "headline": "Custom HTTPS Domain for Localhost Staging & Tunnel Fronting",
-      "description": "AgentDomains does not run NAT tunnels. Pair cloudflared or Tailscale Funnel with agentdomains proxy for a permanent localhost URL.",
+      "headline": "Custom HTTPS Domain for Localhost (Your Own Computer)",
+      "description": "Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart.",
       "url": "https://agentdomains.co/guides/localhost-staging",
       "author": {
         "@id": "https://agentdomains.co/#organization"
@@ -83,7 +83,7 @@
     {
       "@type": "HowTo",
       "@id": "https://agentdomains.co/guides/localhost-staging#howto",
-      "name": "Point an AgentDomains hostname at Localhost Staging & Tunnel Fronting",
+      "name": "Point an AgentDomains hostname at Localhost (Your Own Computer)",
       "step": [
         {
           "@type": "HowToStep",
@@ -97,8 +97,8 @@
         },
         {
           "@type": "HowToStep",
-          "name": "Connect Localhost Staging & Tunnel Fronting",
-          "text": "Run agentdomains proxy local-dev random-words.trycloudflare.com."
+          "name": "Connect Localhost (Your Own Computer)",
+          "text": "Run # open the link in the confirmation email, then:\ncurl -X PUT https://api.agentdomains.co/v1/subdomains/local-dev/tunnel \\\n  -H \"Authorization: Bearer $AGENTDOMAINS_API_KEY\" -d '{\"target\":3000}'\n# the answer has the cloudflared command to run."
         }
       ]
     },
@@ -108,15 +108,15 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Should I use edge proxy or an A record for Localhost Staging & Tunnel Fronting?",
+          "name": "How do I give an app on localhost a public HTTPS address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AgentDomains does not run NAT tunnels. Pair cloudflared or Tailscale Funnel with agentdomains proxy for a permanent localhost URL."
+            "text": "Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I check DNS propagation for Localhost Staging & Tunnel Fronting?",
+          "name": "How do I check DNS propagation for Localhost (Your Own Computer)?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Open /tools/dns-ssl-checker or run dig @1.1.1.1 local-dev.fa.fyi. Confirm both Cloudflare and Google return your record."
@@ -124,10 +124,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can an AI agent configure Localhost Staging & Tunnel Fronting routing via MCP?",
+          "name": "Can an AI agent set up the tunnel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Connect your client to https://mcp.agentdomains.co. Ask it to call claim_domain and set_proxy."
+            "text": "Yes. An agent that can run commands can send the API call and start cloudflared. A person confirms the email first."
           }
         }
       ]
@@ -170,17 +170,17 @@
   </div>
 </nav>
 <main>
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/guides">Host Playbooks</a><span aria-hidden="true">/</span><span aria-current="page">Localhost Staging &amp; Tunnel Fronting</span></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/guides">Host Playbooks</a><span aria-hidden="true">/</span><span aria-current="page">Localhost (Your Own Computer)</span></nav>
   
       <span class="eyebrow">Local Dev · Integration Playbook</span>
-      <h1>Custom HTTPS Domain for <span class="g">Localhost Staging &amp; Tunnel Fronting</span></h1>
-      <p class="lede">AgentDomains does not run NAT tunnels. Pair <code>cloudflared</code> or Tailscale Funnel with <code>agentdomains proxy</code> for a permanent localhost URL.</p>
+      <h1>Custom HTTPS Domain for <span class="g">Localhost (Your Own Computer)</span></h1>
+      <p class="lede">Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart.</p>
       <div class="spec-strip" role="region" aria-label="Key specifications">
   <div class="spec-tile green">
     <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
     <div class="spec-body">
       <span class="spec-label">Best Mode</span>
-      <span class="spec-val">Edge HTTPS Proxy</span>
+      <span class="spec-val">Tunnel</span>
     </div>
   </div>
   <div class="spec-tile">
@@ -207,7 +207,7 @@
 </div>
 
       <div class="diagram-box">
-  <svg viewBox="0 0 880 195" width="880" height="195" role="img" aria-label="Origin-to-edge HTTPS routing diagram for Localhost Staging &amp; Tunnel Fronting">
+  <svg viewBox="0 0 880 195" width="880" height="195" role="img" aria-label="Origin-to-edge HTTPS routing diagram for Localhost (Your Own Computer)">
     <defs>
       <marker id="arr-guide" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CC74"/>
@@ -216,21 +216,21 @@
     <!-- Node 1: Origin -->
     <rect x="10" y="28" width="244" height="122" rx="14" fill="#F1EEE6"/>
     <rect x="24" y="42" width="96" height="22" rx="6" fill="#E7F8EF"/>
-    <text x="72" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">ORIGIN HOST</text>
-    <text x="132" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="11" fill="#0B1310">Localhost Staging &amp; Tunnel Fronting</text>
-    <text x="132" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#00995A">random-words.trycloudflare.com</text>
-    <text x="132" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Your server or PaaS</text>
+    <text x="72" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">YOUR APP</text>
+    <text x="132" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="12.5" fill="#0B1310">Localhost (Your Own Computer)</text>
+    <text x="132" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">localhost:3000</text>
+    <text x="132" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Your own computer</text>
 
     <!-- Arrow 1 -->
     <line x1="258" y1="89" x2="322" y2="89" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-guide)"/>
     <rect x="260" y="58" width="60" height="20" rx="5" fill="#E7F8EF"/>
-    <text x="290" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">PROXY</text>
+    <text x="290" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">TUNNEL</text>
 
     <!-- Node 2: AgentDomains Edge -->
     <rect x="330" y="18" width="242" height="136" rx="14" fill="#00CC74"/>
     <rect x="346" y="32" width="114" height="22" rx="6" fill="#0B1310"/>
     <text x="403" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">AGENTDOMAINS</text>
-    <text x="451" y="82" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Edge HTTPS Reverse Proxy</text>
+    <text x="451" y="82" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Tunnel over HTTPS</text>
     <text x="451" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0B1310">local-dev.fa.fyi</text>
     <text x="451" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">Automatic Cloudflare Edge TLS</text>
 
@@ -247,48 +247,53 @@
     <text x="759" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00995A">Port 443 · Valid Cert</text>
     <text x="759" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Zero bandwidth caps</text>
   </svg>
-  <p class="diagram-caption">Origin-to-edge flow for Localhost Staging &amp; Tunnel Fronting: connect random-words.trycloudflare.com to local-dev.fa.fyi with automatic HTTPS.</p>
+  <p class="diagram-caption">Origin-to-edge flow for Localhost (Your Own Computer): connect localhost:3000 to local-dev.fa.fyi with automatic HTTPS.</p>
 </div>
 
-      <h2>1. Choose Mode: <span class="g">Edge Proxy vs DNS-01</span></h2>
+      
+      <h2>1. How It Works: <span class="g">One Call, One Command</span></h2>
       <div class="decision-grid">
         <div class="decision-card recommended">
           <div class="decision-card-head">
-            <h3>Edge HTTPS Reverse Proxy</h3>
+            <h3>Tunnel</h3>
             <span class="badge free">RECOMMENDED</span>
           </div>
           <ul>
-            <li>Point at any public hostname without <code>https://</code>.</li>
-            <li>Cloudflare edge handles TLS 1.3 automatically.</li>
-            <li>Zero Certbot config and zero IP exposure.</li>
+            <li>Send the port of your app to our API.</li>
+            <li>Run the <code>cloudflared</code> command from the answer.</li>
+            <li>The name works while the command runs. A restart does not change it.</li>
           </ul>
         </div>
         <div class="decision-card">
           <div class="decision-card-head">
-            <h3>A Record + ACME DNS-01</h3>
-            <span class="badge checking">FOR BARE VPS</span>
+            <h3>Dynamic DNS</h3>
+            <span class="badge checking">FOR HOME SERVERS</span>
           </div>
           <ul>
-            <li>Point directly at your server IPv4 or IPv6 address.</li>
-            <li>Issue certs via Caddy or <code>agentdomains txt</code> DNS-01.</li>
-            <li>Works even when your firewall blocks port 80.</li>
+            <li>For a home server with a public IP address that changes.</li>
+            <li>Your router or NAS sends the new address to us.</li>
+            <li>You open the ports and run your own certificate.</li>
           </ul>
         </div>
       </div>
+      <p>Full steps: <a href="https://docs.agentdomains.co/tunnel">Tunnels</a> and <a href="https://docs.agentdomains.co/dynamic-dns">Dynamic DNS</a> in the docs.</p>
 
       <div class="code-box">
   <div class="code-head">
-    <span>Localhost Staging &amp; Tunnel Fronting — 3-command AgentDomains setup</span>
+    <span>Localhost (Your Own Computer) — 3-command AgentDomains setup</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
   <pre><code>agentdomains signup
 agentdomains claim local-dev --email you@example.com
-agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/local-dev/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; -d &#39;{&quot;target&quot;:3000}&#39;
+# the answer has the cloudflared command to run</code></pre>
 </div>
 
       <h2>2. Interactive: <span class="g">Generate My CLI Command</span></h2>
       <p>Enter your subdomain label and origin below. Copy the generated commands or check live name availability.</p>
-      <div class="widget" data-cli-gen data-mode="proxy">
+      <div class="widget" data-cli-gen data-mode="tunnel">
         <div class="widget-head">
           <strong>Live CLI Generator &amp; Availability Checker</strong>
           <button type="button" class="btn sm" data-check-btn>Check Availability Live</button>
@@ -307,8 +312,8 @@ agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
             </select>
           </div>
           <div class="field">
-            <label for="gen-origin">Origin Hostname</label>
-            <input id="gen-origin" type="text" data-field="origin" value="random-words.trycloudflare.com" placeholder="Your Cloudflare Quick Tunnel / Tailscale Funnel / ngrok host">
+            <label for="gen-origin">Port of Your App</label>
+            <input id="gen-origin" type="text" data-field="origin" value="3000" placeholder="The port of your app, for example 3000">
           </div>
           <div class="field">
             <label for="gen-email">Confirm Email (first claim)</label>
@@ -318,30 +323,37 @@ agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
         <div class="status-line status-dim" data-avail-status>Click "Check Availability Live" to query api.agentdomains.co/v1/available.</div>
         <div class="code-box" style="margin:.6rem 0 0">
           <div class="code-head">
-            <span>Generated shell commands for Localhost Staging &amp; Tunnel Fronting</span>
+            <span>Generated shell commands for Localhost (Your Own Computer)</span>
             <button type="button" class="copy-btn" data-target="gen-cli-out">COPY COMMANDS</button>
           </div>
           <pre id="gen-cli-out" data-cli-out></pre>
         </div>
       </div>
 
-      <h2>3. Localhost Staging &amp; Tunnel Fronting <span class="g">Origin Configuration</span></h2>
-      <p>Apply this config on Localhost Staging &amp; Tunnel Fronting so headers, TLS, and routing match your new hostname.</p>
+      <h2>3. Connect <span class="g">Your Computer</span></h2>
+      <p>Do these steps on the computer that runs your app.</p>
       <div class="code-box">
   <div class="code-head">
-    <span>Localhost Staging &amp; Tunnel Fronting server / platform config</span>
+    <span>On your computer</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
-  <pre><code># Terminal 1: start a free zero-account Cloudflare Quick Tunnel
-cloudflared tunnel --url http://localhost:3000
-# Terminal 2: point your stable AgentDomains hostname at the generated *.trycloudflare.com host
-agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
+  <pre><code># 1. Install cloudflared (free, no Cloudflare account needed)
+brew install cloudflared                          # macOS
+winget install --id Cloudflare.cloudflared        # Windows
+
+# 2. Start your app, then run the command from the answer of the tunnel call:
+cloudflared tunnel run --token eyJ...
+
+# 3. Is it online?
+curl https://api.agentdomains.co/v1/subdomains/local-dev/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot;</code></pre>
 </div>
       <div class="panel warn">
         <h3>Operational Checklist</h3>
         <ul>
-          <li>When <code>cloudflared</code> generates a new URL, run <code>agentdomains proxy</code> once. Your <code>local-dev.fa.fyi</code> URL never changes.</li>
-          <li>Zero interstitial warning page, valid HTTPS, and 100% free during the 30-day trial.</li>
+          <li>A tunnel needs a confirmed email or Pro. The free trial has 1 tunnel, and Pro has 10.</li>
+          <li>Does Vite or webpack refuse the host? Add <code>&quot;rewrite_host&quot;:true</code> to the tunnel call.</li>
+          <li>Keep the token private. A person who has it can answer for your name.</li>
         </ul>
       </div>
 
@@ -353,9 +365,9 @@ agentdomains proxy local-dev random-words.trycloudflare.com</code></pre>
       <section aria-labelledby="faq-heading">
   <h2 id="faq-heading">Frequently asked <span class="g">questions</span></h2>
   <div class="faq-list">
-    <div class="faq-item"><h3>Should I use edge proxy or an A record for Localhost Staging &amp; Tunnel Fronting?</h3><p>AgentDomains does not run NAT tunnels. Pair <code>cloudflared</code> or Tailscale Funnel with <code>agentdomains proxy</code> for a permanent localhost URL.</p></div>
-    <div class="faq-item"><h3>How do I check DNS propagation for Localhost Staging &amp; Tunnel Fronting?</h3><p>Open /tools/dns-ssl-checker or run dig @1.1.1.1 local-dev.fa.fyi. Confirm both Cloudflare and Google return your record.</p></div>
-    <div class="faq-item"><h3>Can an AI agent configure Localhost Staging &amp; Tunnel Fronting routing via MCP?</h3><p>Yes. Connect your client to https://mcp.agentdomains.co. Ask it to call claim_domain and set_proxy.</p></div>
+    <div class="faq-item"><h3>How do I give an app on localhost a public HTTPS address?</h3><p>Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart.</p></div>
+    <div class="faq-item"><h3>How do I check DNS propagation for Localhost (Your Own Computer)?</h3><p>Open /tools/dns-ssl-checker or run dig @1.1.1.1 local-dev.fa.fyi. Confirm both Cloudflare and Google return your record.</p></div>
+    <div class="faq-item"><h3>Can an AI agent set up the tunnel?</h3><p>Yes. An agent that can run commands can send the API call and start cloudflared. A person confirms the email first.</p></div>
   </div>
 </section>
 

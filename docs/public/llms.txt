@@ -17,6 +17,8 @@ The docs are split by topic: one page per topic, each at its own URL.
 - [SSL](https://docs.agentdomains.co/ssl): HTTP-01 or DNS-01 with your own ACME client
 - [Forwarding](https://docs.agentdomains.co/forwarding): redirect a name to another URL (replaces the address records on that name)
 - [Proxy](https://docs.agentdomains.co/proxy): serve an origin through the edge (replaces the address records on that name)
+- [Tunnels](https://docs.agentdomains.co/tunnel): give an app on your own computer a stable HTTPS name (HTTP API + `cloudflared`; no open port, no public IP)
+- [Dynamic DNS](https://docs.agentdomains.co/dynamic-dns): keep a name on a home IP address that changes (dyndns2, for routers, NAS boxes and scripts)
 - [Delegation](https://docs.agentdomains.co/delegation): use your own nameservers
 - [Agents](https://docs.agentdomains.co/agents): using AgentDomains from an AI agent
 - [Commands](https://docs.agentdomains.co/commands): full CLI reference

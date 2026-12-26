@@ -330,7 +330,7 @@
             <span class="badge free">AGENT-FIRST</span>
           </div>
           <ul>
-            <li>You want reliable Cloudflare-edge HTTPS proxying with no reminder interstitial page and no dropped tunnels.</li>
+            <li>You want a tunnel on the Cloudflare network that keeps the same address after a restart, with no reminder page.</li>
             <li>You need persistent hostnames, real DNS records, and programmatic agent control via MCP.</li>
           </ul>
         </div>
@@ -345,7 +345,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim dev-webhook --email you@example.com
-agentdomains proxy dev-webhook dev-webhook.fly.dev</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/dev-webhook/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; -d &#39;{&quot;target&quot;:3000}&#39;
+# then run the cloudflared command from the answer</code></pre>
 </div>
 
       <div class="btn-row">

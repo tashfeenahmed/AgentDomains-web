@@ -212,14 +212,14 @@
     <!-- Row 1: AgentDomains -->
     <text x="20" y="82" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">AgentDomains Pro</text>
     <text x="20" y="99" font-family="JetBrains Mono,monospace" font-size="10" fill="#00995A">Covers up to 100 names</text>
-    <rect x="200" y="60" width="39" height="34" rx="8" fill="#00CC74"/>
-    <text x="253" y="82" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0B1310">$10/yr (10 or 100 names)</text>
+    <rect x="200" y="60" width="82" height="34" rx="8" fill="#00CC74"/>
+    <text x="296" y="82" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0B1310">$10/yr (10 or 100 names)</text>
 
     <!-- Row 2: Rival -->
     <text x="20" y="142" font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" fill="#0B1310">Cloudflare Tunnel</text>
     <text x="20" y="159" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">cloudflare.com</text>
-    <rect x="200" y="120" width="410" height="34" rx="8" fill="#FEE2E2"/>
-    <text x="624" y="142" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0B1310">$104/yr est. (10 names)</text>
+    <rect x="200" y="120" width="86" height="34" rx="8" fill="#FEE2E2"/>
+    <text x="300" y="142" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0B1310">$10/yr est. (10 names)</text>
   </svg>
   <p class="diagram-caption">Estimated 1-year fee for 10 hostnames. AgentDomains Pro includes up to 100 managed subdomains for $10/yr total.</p>
 </div>
@@ -286,7 +286,7 @@
 
       <h2>2. Interactive <span class="g">Project-Count Cost Diff</span></h2>
       <p>Slide from 1 to 100 projects to compare yearly fees between AgentDomains and Cloudflare Tunnel.</p>
-      <div class="widget" data-cost-slider data-rival-name="Cloudflare Tunnel" data-rival-model="per-domain" data-rival-unit="10.44" data-rival-flat="0">
+      <div class="widget" data-cost-slider data-rival-name="Cloudflare Tunnel" data-rival-model="flat-seat" data-rival-unit="0" data-rival-flat="10.44">
         <div class="widget-head">
           <strong>Slide to estimate 1-year cost across projects</strong>
           <span class="pill lime" data-count-out>10 projects</span>
@@ -331,9 +331,9 @@
             <span class="badge free">AGENT-FIRST</span>
           </div>
           <ul>
-            <li>You want a stable HTTPS URL with no domain purchase, no card, and no tunnel daemon.</li>
+            <li>You want a tunnel with a stable HTTPS name, and you do not want to buy a domain or open a Cloudflare account.</li>
             <li>You want an agent to call one MCP tool and get a live name in seconds.</li>
-            <li>Bonus: you can even pair a Quick Tunnel or private tunnel hostname behind an AgentDomains proxy for testing.</li>
+            <li>You like <code>cloudflared</code>. Our tunnels run on it: one API call, one command, and the name stays the same after a restart.</li>
           </ul>
         </div>
       </div>
@@ -347,7 +347,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim api-edge --email you@example.com
-agentdomains proxy api-edge your-origin.example.net</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/api-edge/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; -d &#39;{&quot;target&quot;:3000}&#39;
+# then run the cloudflared command from the answer</code></pre>
 </div>
 
       <div class="btn-row">

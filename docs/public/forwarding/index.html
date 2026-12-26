@@ -95,6 +95,8 @@
     <a href="/ssl">Getting HTTPS / SSL</a>
     <a class="cur" aria-current="page" href="/forwarding">URL forwarding</a>
     <a href="/proxy">Reverse proxy</a>
+    <a href="/tunnel">Tunnels</a>
+    <a href="/dynamic-dns">Dynamic DNS</a>
     <a href="/delegation">Nameserver delegation</a>
     <a href="/agents">Using it from agents</a>
     <div class="grp">Reference</div>
@@ -154,7 +156,7 @@ agentdomains unforward me                                   # remove the forward
 <script>
 // The docs were split into per-topic pages; old single-page anchors move over.
 (function(){
-  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
+  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",tunnel:"/tunnel","dynamic-dns":"/dynamic-dns",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
   var h=location.hash.slice(1);
   if(m[h])location.replace(m[h]);
 })();

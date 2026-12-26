@@ -321,7 +321,7 @@
             <span class="badge checking">ALTERNATIVE</span>
           </div>
           <ul>
-            <li>You have legacy router firmware hardcoded specifically for DynDNS2 protocol credentials.</li>
+            <li>Your router has DynDNS in a fixed list and does not let you type another server.</li>
           </ul>
         </div>
         <div class="decision-card recommended">
@@ -330,6 +330,7 @@
             <span class="badge free">AGENT-FIRST</span>
           </div>
           <ul>
+            <li>Your router or NAS speaks dyndns2. Type our server, and it updates your name with the same protocol.</li>
             <li>You want a JSON API, Go CLI, and 20-tool MCP server for $10/yr (100 names).</li>
             <li>You need CNAME records, NS delegation, ACME DNS-01 TXT automation, and automatic edge HTTPS proxying.</li>
           </ul>
@@ -345,7 +346,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim router-box --email you@example.com
-agentdomains record router-box --type A --content 203.0.113.10</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/router-box/ddns \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot;
+# then put the server, user name and password into your router</code></pre>
 </div>
 
       <div class="btn-row">

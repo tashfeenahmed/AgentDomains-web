@@ -330,7 +330,7 @@
             <span class="badge free">AGENT-FIRST</span>
           </div>
           <ul>
-            <li>You need reserved hostnames tied to your account that stay yours across deploys and restarts.</li>
+            <li>You want a tunnel on a name that stays yours after you disconnect.</li>
             <li>You need writable DNS records, ACME DNS-01, visitor stats (Pro), and MCP automation.</li>
           </ul>
         </div>
@@ -345,7 +345,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim live-demo --email you@example.com
-agentdomains proxy live-demo live-demo.onrender.com</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/live-demo/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; -d &#39;{&quot;target&quot;:3000}&#39;
+# then run the cloudflared command from the answer</code></pre>
 </div>
 
       <div class="btn-row">

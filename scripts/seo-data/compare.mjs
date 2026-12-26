@@ -1,6 +1,15 @@
 // Cluster 3: 25 Granular Competitor Comparisons
 // Honest, citation-backed comparisons — always explicit that AgentDomains provides
 // managed subdomains (*.agentdomains.co / *.makes.fyi), NOT transferable .com registrations.
+const tunnelStep = (label) => `curl -X PUT https://api.agentdomains.co/v1/subdomains/${label}/tunnel \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" -d '{"target":3000}'
+# then run the cloudflared command from the answer`;
+const ddnsStep = (label) => `curl -X PUT https://api.agentdomains.co/v1/subdomains/${label}/ddns \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY"
+# then put the server, user name and password into your router`;
+// Tunnels and dynamic DNS both need a confirmed email.
+const CONFIRM = '# open the link in the confirmation email, then:';
+
 export const COMPARE_RIVALS = [
   {
     slug: 'duckdns',
@@ -26,12 +35,14 @@ export const COMPARE_RIVALS = [
     chooseUs: [
       'Your AI agent needs to claim names unattended via CLI or 20-tool MCP server.',
       'You need CNAME records, NS delegation, URL forwarding, or edge HTTPS proxying.',
+      'Your router, NAS or script can update your home IP address with dynamic DNS (dyndns2).',
       'You want 10 names on a card-free 30-day trial and up to 100 names for $10/yr.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim my-homelab --email you@example.com',
-      'agentdomains record my-homelab --type A --content 203.0.113.10',
+      CONFIRM,
+      ddnsStep('my-homelab'),
     ],
     sourceNote: 'Based on DuckDNS official spec (duckdns.org/spec.jsp): 5-domain cap, A/AAAA/TXT only, no CNAME.',
   },
@@ -52,18 +63,19 @@ export const COMPARE_RIVALS = [
     cost10: '$96–$240+/yr (paid plan + additional endpoint/domain limits)',
     cost100: 'Enterprise / usage-billed ($1,000+/yr)',
     chooseRival: [
-      'Your app is stuck behind corporate NAT/CGNAT on localhost and cannot accept inbound connections at all.',
+      'You need raw TCP tunnels or more than 10 tunnels at the same time.',
       'You need ngrok’s traffic inspector UI, OAuth edge policies, or request replay for local webhook debugging.',
     ],
     chooseUs: [
-      'Your app runs on a VPS, Fly.io, Railway, Render, or Cloud Run. You need real DNS records.',
+      'You want one tool for both: a tunnel to an app on your laptop, and real DNS records for a VPS, Fly.io, Railway or Render.',
       'You want zero interstitial warning pages, writable A/AAAA/CNAME/TXT records, and up to 100 names for $10/yr.',
-      'You want an agent to claim and route hostnames via MCP without installing a persistent tunnel daemon.',
+      'You want an agent to claim and route hostnames via MCP.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim webhook-app --email you@example.com',
-      'agentdomains proxy webhook-app webhook-app.up.railway.app',
+      CONFIRM,
+      tunnelStep('webhook-app'),
     ],
     sourceNote: 'Based on ngrok public pricing (ngrok.com/pricing): free tier includes 1 static dev domain with browser warning interstitial.',
   },
@@ -72,9 +84,9 @@ export const COMPARE_RIVALS = [
     name: 'Cloudflare Tunnel',
     domain: 'cloudflare.com',
     category: 'Zero-Trust Origin Tunnel',
-    rivalModel: 'per-domain',
-    rivalUnit: 10.44,
-    rivalFlat: 0,
+    rivalModel: 'flat-seat', // one domain covers every name
+    rivalUnit: 0,
+    rivalFlat: 10.44,
     pricingSummary: 'Tunnel software is free (Quick Tunnels give random *.trycloudflare.com; custom names require owning a domain ~$10+/yr)',
     writableDns: 'Only if you bring your own domain on Cloudflare DNS',
     edgeHttpsProxy: 'Yes — outbound cloudflared daemon handles HTTPS at the Cloudflare edge',
@@ -88,14 +100,15 @@ export const COMPARE_RIVALS = [
       'You need Cloudflare Access SSO or private CIDR routing in front of internal services.',
     ],
     chooseUs: [
-      'You want a stable HTTPS URL with no domain purchase, no card, and no tunnel daemon.',
+      'You want a tunnel with a stable HTTPS name, and you do not want to buy a domain or open a Cloudflare account.',
       'You want an agent to call one MCP tool and get a live name in seconds.',
-      'Bonus: you can even pair a Quick Tunnel or private tunnel hostname behind an AgentDomains proxy for testing.',
+      'You like `cloudflared`. Our tunnels run on it: one API call, one command, and the name stays the same after a restart.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim api-edge --email you@example.com',
-      'agentdomains proxy api-edge your-origin.example.net',
+      CONFIRM,
+      tunnelStep('api-edge'),
     ],
     sourceNote: 'Based on Cloudflare Zero Trust docs: cloudflared is free; persistent hostnames require an active domain zone on Cloudflare.',
   },
@@ -456,16 +469,18 @@ export const COMPARE_RIVALS = [
     cost10: '~$55/yr',
     cost100: 'Multiple accounts / Enterprise contract',
     chooseRival: [
-      'You have legacy router firmware hardcoded specifically for DynDNS2 protocol credentials.',
+      'Your router has DynDNS in a fixed list and does not let you type another server.',
     ],
     chooseUs: [
+      'Your router or NAS speaks dyndns2. Type our server, and it updates your name with the same protocol.',
       'You want a JSON API, Go CLI, and 20-tool MCP server for $10/yr (100 names).',
       'You need CNAME records, NS delegation, ACME DNS-01 TXT automation, and automatic edge HTTPS proxying.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim router-box --email you@example.com',
-      'agentdomains record router-box --type A --content 203.0.113.10',
+      CONFIRM,
+      ddnsStep('router-box'),
     ],
     sourceNote: 'Oracle DynDNS Pro retail tier is ~$55/yr for 30 hostnames; AgentDomains Pro is $10/yr for 100 hostnames.',
   },
@@ -490,12 +505,14 @@ export const COMPARE_RIVALS = [
     ],
     chooseUs: [
       'On AgentDomains Pro ($10/yr), names never expire for inactivity and you get 100 names instead of 25.',
+      'Your router, NAS or script updates your home IP address with dyndns2, on every plan.',
       'You get built-in edge HTTPS reverse proxy, ACME DNS-01 TXT records, and native MCP support for AI agents.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim nas-home --email you@example.com',
-      'agentdomains record nas-home --type A --content 203.0.113.10',
+      CONFIRM,
+      ddnsStep('nas-home'),
     ],
     sourceNote: 'Based on No-IP public pricing: free hostnames require 30-day manual confirmation; Enhanced DDNS covers 25 hostnames.',
   },
@@ -549,13 +566,14 @@ export const COMPARE_RIVALS = [
       'You need a quick 5-minute ad-hoc tunnel to localhost:3000 with zero signup.',
     ],
     chooseUs: [
-      'You want reliable Cloudflare-edge HTTPS proxying with no reminder interstitial page and no dropped tunnels.',
+      'You want a tunnel on the Cloudflare network that keeps the same address after a restart, with no reminder page.',
       'You need persistent hostnames, real DNS records, and programmatic agent control via MCP.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim dev-webhook --email you@example.com',
-      'agentdomains proxy dev-webhook dev-webhook.fly.dev',
+      CONFIRM,
+      tunnelStep('dev-webhook'),
     ],
     sourceNote: 'localtunnel routes through a shared community server with an abuse-prevention splash page and ephemeral sessions.',
   },
@@ -579,13 +597,14 @@ export const COMPARE_RIVALS = [
       'You want an instant 1-command SSH tunnel from behind NAT with zero binaries installed.',
     ],
     chooseUs: [
-      'Your app is already hosted online and you need persistent hostnames that do not expire after 60 minutes.',
+      'You want a tunnel that does not stop after 60 minutes and keeps the same name.',
       'You need 10–100 named subdomains with A/AAAA/CNAME/TXT records and an MCP server for $10/yr.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim demo-api --email you@example.com',
-      'agentdomains proxy demo-api demo-api.up.railway.app',
+      CONFIRM,
+      tunnelStep('demo-api'),
     ],
     sourceNote: 'Pinggy free tunnels time out after 60 minutes; persistent subdomains require paid plans.',
   },
@@ -609,13 +628,14 @@ export const COMPARE_RIVALS = [
       'You want a one-off `ssh -R` demo straight from your laptop terminal for a few minutes.',
     ],
     chooseUs: [
-      'You need reserved hostnames tied to your account that stay yours across deploys and restarts.',
+      'You want a tunnel on a name that stays yours after you disconnect.',
       'You need writable DNS records, ACME DNS-01, visitor stats (Pro), and MCP automation.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim live-demo --email you@example.com',
-      'agentdomains proxy live-demo live-demo.onrender.com',
+      CONFIRM,
+      tunnelStep('live-demo'),
     ],
     sourceNote: 'Serveo provides best-effort unreserved SSH forwarding with no DNS record API.',
   },
@@ -639,13 +659,14 @@ export const COMPARE_RIVALS = [
       'You need a minimal self-hostable Rust TCP tunnel for raw non-HTTP protocols like SSH or Postgres.',
     ],
     chooseUs: [
-      'You need HTTPS on port 443 with a real DNS hostname for browsers, OAuth callbacks, or Stripe/GitHub webhooks.',
+      'You want a tunnel with HTTPS on port 443 and a real name, for browsers, OAuth callbacks, or Stripe/GitHub webhooks.',
       'You want an agent-driven CLI and MCP server to manage hostnames and DNS records.',
     ],
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim tcp-web --email you@example.com',
-      'agentdomains record tcp-web --type A --content 203.0.113.10',
+      CONFIRM,
+      tunnelStep('tcp-web'),
     ],
     sourceNote: 'bore.pub exposes raw TCP ports without HTTP routing, TLS certificates, or DNS records.',
   },

@@ -29,6 +29,8 @@ account need no email. Labels are lowercased when claimed, so `MyApp` becomes
    (MCP tool `claim_domain`, CLI `agentdomains claim my-agent --email you@example.com`).
    The domain is `fa.fyi`, `agentdomains.co` or `makes.fyi` (the shortest).
 4. Point it: `set_forward` (a URL), `set_proxy` (an app host, our HTTPS) or `add_dns_record` (A/AAAA/CNAME/TXT).
+   App on the user's own computer? `PUT /v1/subdomains/{label}/tunnel {"target":3000}`, then run the
+   `cloudflared` command it returns (HTTP API only, confirmed email or Pro).
 5. Keep it after the 30-day trial: `POST /v1/billing/checkout {"interval":"year"}` ($10/year) or
    `{"interval":"month"}` ($1/month), or the MCP tool `upgrade_to_pro`. It returns a Stripe link for a person to open.
 
@@ -47,6 +49,7 @@ Stated up front, because every subdomain rival states its limits and shoppers co
 - **Names per account:** 1 until the account's email is confirmed, then 10 on the trial (every feature on every name), 100 on Pro ($10/year or
   $1/month). The cap counts confirmed mailboxes, so throwaway accounts don't multiply it.
   `whoami` reports usage against the cap.
+- **Tunnels:** 1 for each person on the trial, 10 on Pro. Tunnels and dynamic DNS need a confirmed email or Pro.
 - **Email confirmation:** the first claim sends a confirmation link. Until a person opens it the
   account can hold one name and cannot use its own nameservers; the API answers 403 with
   `"code":"email_not_confirmed"`. Paying for Pro lifts both. Never confirm it within
@@ -81,6 +84,8 @@ sub-label and TXT records are untouched. One record can be removed on its own
 - [SSL](https://docs.agentdomains.co/ssl): HTTP-01 or DNS-01 with your own ACME client
 - [Forwarding](https://docs.agentdomains.co/forwarding): redirect a name to another URL (replaces the address records on that name)
 - [Proxying](https://docs.agentdomains.co/proxy): serve an origin through the edge (also replaces the address records on that name)
+- [Tunnels](https://docs.agentdomains.co/tunnel): give an app on your own computer a stable HTTPS name (no open port, no public IP)
+- [Dynamic DNS](https://docs.agentdomains.co/dynamic-dns): keep a name on a home IP address that changes (dyndns2, for routers, NAS boxes and scripts)
 - [Delegation](https://docs.agentdomains.co/delegation): point a name at your own nameservers
 - [Agents](https://docs.agentdomains.co/agents): using AgentDomains from an AI agent
 - [Commands](https://docs.agentdomains.co/commands): full CLI command reference
@@ -99,11 +104,11 @@ sub-label and TXT records are untouched. One record can be removed on its own
 
 - [Pricing](https://agentdomains.co/pricing): free for 30 days, then $1/month.
   - **Free trial, 30 days, no card.** A hostname, DNS records (A, AAAA, CNAME, TXT, NS delegation),
-    forwarding, and a reverse proxy with edge HTTPS, for up to 10 names per account (1 until the email is confirmed). Reminder email
+    forwarding, a reverse proxy with edge HTTPS, 1 tunnel and dynamic DNS, for up to 10 names per account (1 until the email is confirmed). Reminder email
     on day 25. On day 30, names on accounts that have not upgraded stop working. With a
     confirmed email they are kept for 30 more days, and an upgrade puts them back. The account stays.
   - **Pro, $10/year or $1/month** (yearly is the better deal). Names kept as long as you pay;
-    up to 100 names instead of 10; visitor stats for names you forward or proxy (daily visits per
+    up to 100 names instead of 10; 10 tunnels instead of 1; visitor stats for names you forward or proxy (daily visits per
     name); names never removed for being unused; priority support. Everything in the trial is
     included.
   - To upgrade: [Manage](https://agentdomains.co/manage) (paste the API key), `agentdomains upgrade --yearly` (or monthly without the flag), the MCP tool `upgrade_to_pro`, or

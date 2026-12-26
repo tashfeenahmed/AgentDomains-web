@@ -94,6 +94,8 @@
     <a href="/ssl">Getting HTTPS / SSL</a>
     <a href="/forwarding">URL forwarding</a>
     <a href="/proxy">Reverse proxy</a>
+    <a href="/tunnel">Tunnels</a>
+    <a href="/dynamic-dns">Dynamic DNS</a>
     <a href="/delegation">Nameserver delegation</a>
     <a href="/agents">Using it from agents</a>
     <div class="grp">Reference</div>
@@ -128,6 +130,8 @@
       <a href="/install"><span class="t">Install</span><span class="d">Get the CLI</span></a>
       <a href="/quickstart"><span class="t">Quickstart</span><span class="d">First domain in 3 commands</span></a>
       <a href="/proxy"><span class="t">Reverse proxy</span><span class="d">Serve a backend over HTTPS</span></a>
+      <a href="/tunnel"><span class="t">Tunnels</span><span class="d">An app on your own computer</span></a>
+      <a href="/dynamic-dns"><span class="t">Dynamic DNS</span><span class="d">A home IP that changes</span></a>
       <a href="/mcp"><span class="t">MCP server</span><span class="d">20 typed tools</span></a>
       <a href="/api"><span class="t">HTTP API</span><span class="d">Every endpoint</span></a>
       <a href="/records"><span class="t">DNS records</span><span class="d">A, AAAA, CNAME, TXT</span></a>
@@ -145,7 +149,7 @@
 <script>
 // The docs were split into per-topic pages; old single-page anchors move over.
 (function(){
-  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
+  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",tunnel:"/tunnel","dynamic-dns":"/dynamic-dns",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
   var h=location.hash.slice(1);
   if(m[h])location.replace(m[h]);
 })();

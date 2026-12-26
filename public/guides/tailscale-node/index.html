@@ -369,17 +369,17 @@ agentdomains proxy ts-node mybox.tail9a2f1.ts.net</code></pre>
         <a class="card" href="/guides/synology-nas">
           <span class="kicker">Homelab &amp; Self-Hosted</span>
           <h3>Synology NAS (DSM)</h3>
-          <p>Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.</p>
+          <p>Point an A record at your home IP. DSM keeps it up to date with its own DDNS page. Route apps in DSM Reverse Proxy.</p>
         </a>
         <a class="card" href="/guides/raspberry-pi">
           <span class="kicker">Homelab &amp; Self-Hosted</span>
           <h3>Raspberry Pi</h3>
-          <p>With a public IP, set an A record and run Caddy. Behind CGNAT, run Tailscale Funnel or Cloudflare Tunnel behind <code>agentdomains proxy</code>.</p>
+          <p>With a public IP address, use dynamic DNS and run Caddy. Behind CGNAT, use an AgentDomains tunnel: it needs no public IP and no open router port.</p>
         </a>
         <a class="card" href="/guides/localhost-staging">
           <span class="kicker">Local Dev</span>
-          <h3>Localhost Staging &amp; Tunnel Fronting</h3>
-          <p>AgentDomains does not run NAT tunnels. Pair <code>cloudflared</code> or Tailscale Funnel with <code>agentdomains proxy</code> for a permanent localhost URL.</p>
+          <h3>Localhost (Your Own Computer)</h3>
+          <p>Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart.</p>
         </a>
       </div>
     
