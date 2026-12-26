@@ -595,6 +595,10 @@
 
     $('sign-out').addEventListener('click', () => {
       key = null; names = []; saveSession('');
+      // nothing said to this account may greet the next one
+      for (const id of ['mail-tools-ok', 'add-ok', 'mail-new']) $(id).hidden = true;
+      for (const id of ['mail-tools-err', 'add-err']) $(id).textContent = '';
+      $('add-in').value = $('mail-new-in').value = '';
       $('names').innerHTML = '';
       $('account').hidden = true;
       showWaysIn(true);
@@ -684,12 +688,31 @@
         await api('POST', '/v1/account/email', key, { email });
         $('mail-new').hidden = true; $('mail-new-in').value = '';
         renderAccount(await api('GET', '/v1/whoami', key));
-        ok.textContent = 'Sent to ' + email + '. Open the link in that email, then reload your names here.';
+        ok.textContent = 'Sent to ' + email + '. Open the link in that email. This page updates when you come back to it.';
         ok.hidden = false;
         track('manage_confirm_sent');
       } catch (ex) { err.textContent = ex.message; }
       btn.disabled = false; btn.textContent = label;
     }
+    // The link opens in another tab. Coming back here is the moment to look
+    // again: a reload would forget the API key.
+    let looking = false;
+    async function lookConfirmed(){
+      if (looking || !key || !who || who.email_verified || document.visibilityState !== 'visible') return;
+      looking = true;
+      const k = key;
+      try {
+        const w = await api('GET', '/v1/whoami', k);
+        if (k === key && w.email_verified) {
+          renderAccount(w); renderWaiting();
+          $('add-ok').textContent = 'Email confirmed. You can hold ' + cap() + ' names now.';
+          $('add-ok').hidden = false;
+        }
+      } catch (ex) {}
+      looking = false;
+    }
+    document.addEventListener('visibilitychange', lookConfirmed);
+    window.addEventListener('focus', lookConfirmed);
     $('mail-again').addEventListener('click', e => sendConfirm(who.email, e.currentTarget));
     $('mail-change').addEventListener('click', () => { $('mail-new').hidden = false; $('mail-new-in').focus(); });
     $('mail-new').addEventListener('submit', e => {
@@ -707,6 +730,7 @@
     function addBlocked(){
       const ends = trialEnd(who.trial_ends_at);
       if (!isPro() && ends && ends < Date.now()) return 'Your free trial has ended. Upgrade to add names.';
+      if (!isPro() && !who.email) return 'Add your email above first. We send you a link to confirm it.';
       if (!cap() || usedNow() < cap()) return '';
       if (!isPro() && !who.email_verified) return 'You can hold one name until you confirm your email. Then you can hold ' + (who.max_subdomains || 10) + '.';
       return isPro() ? 'You hold ' + cap() + ' names, the most one account can have. Delete one to add another.'
