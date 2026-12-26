@@ -105,6 +105,8 @@
     <a href="/ssl">Getting HTTPS / SSL</a>
     <a href="/forwarding">URL forwarding</a>
     <a href="/proxy">Reverse proxy</a>
+    <a href="/tunnel">Tunnels</a>
+    <a href="/dynamic-dns">Dynamic DNS</a>
     <a href="/delegation">Nameserver delegation</a>
     <a href="/agents">Using it from agents</a>
     <div class="grp">Reference</div>
@@ -132,7 +134,7 @@
       <tr><td><code>POST /v1/signup</code></td><td>Create a provisional account with a 30-day free trial, returns <code>api_key</code></td></tr>
       <tr><td><code>GET /v1/whoami</code></td><td>Account info. On the trial it carries <code>trial_days_left</code> and <code>trial_ends_at</code></td></tr>
       <tr><td><code>POST /v1/account/email</code></td><td><code>{"email":"…"}</code>, sends a validation link</td></tr>
-      <tr><td><code>POST /v1/subdomains</code></td><td><code>{"label","email?","domain?","type?","content?","host?"}</code>. <code>email</code> required on first registration. On the trial the response carries <code>trial_ends_at</code>: the day the name stops working unless the account upgrades. After that, <code>whoami</code> lists the names we keep for the account as <code>held_names</code>, each with <code>held_until</code>; an upgrade before then puts them back. The response says <code>serving</code>: a claimed name with no record, forward, proxy, or delegation answers nothing, so when it's <code>false</code> the response also carries a <code>next_step</code> naming the command that points it at something. <code>GET</code> list and single-name views carry the same <code>serving</code> flag.</td></tr>
+      <tr><td><code>POST /v1/subdomains</code></td><td><code>{"label","email?","domain?","type?","content?","host?"}</code>. <code>email</code> required on first registration. On the trial the response carries <code>trial_ends_at</code>: the day the name stops working unless the account upgrades. After that, <code>whoami</code> lists the names we keep for the account as <code>held_names</code>, each with <code>held_until</code>; an upgrade before then puts them back. The response says <code>serving</code>: a claimed name with no record, forward, proxy, tunnel, or delegation answers nothing, so when it's <code>false</code> the response also carries a <code>next_step</code> naming the command that points it at something. <code>GET</code> list and single-name views carry the same <code>serving</code> flag.</td></tr>
       <tr><td><code>GET /v1/subdomains</code></td><td>List</td></tr>
       <tr><td><code>GET /v1/subdomains/{label}</code></td><td>Show one</td></tr>
       <tr><td><code>GET /v1/subdomains/{label}/records</code></td><td>List the records</td></tr>
@@ -145,6 +147,13 @@
       <tr><td><code>DELETE /v1/subdomains/{label}/forward</code></td><td>Remove a forward</td></tr>
       <tr><td><code>PUT /v1/subdomains/{label}/proxy</code></td><td><code>{"origin","domain?"}</code> — reverse-proxy the name to a backend host</td></tr>
       <tr><td><code>DELETE /v1/subdomains/{label}/proxy</code></td><td>Remove a reverse proxy</td></tr>
+      <tr><td><code>PUT /v1/subdomains/{label}/tunnel</code></td><td><code>{"target","rewrite_host?","domain?"}</code>. Serve an app on your own computer. The answer has the command to run. See <a href="/tunnel">Tunnels</a></td></tr>
+      <tr><td><code>GET /v1/subdomains/{label}/tunnel</code></td><td>Whether the tunnel is online, and the command again</td></tr>
+      <tr><td><code>DELETE /v1/subdomains/{label}/tunnel</code></td><td>Remove the tunnel, keeping the name</td></tr>
+      <tr><td><code>PUT /v1/subdomains/{label}/ddns</code></td><td>Switch dynamic DNS on, or get a new password. See <a href="/dynamic-dns">Dynamic DNS</a></td></tr>
+      <tr><td><code>GET /v1/subdomains/{label}/ddns</code></td><td>Whether it is on, and when your router last called</td></tr>
+      <tr><td><code>DELETE /v1/subdomains/{label}/ddns</code></td><td>Switch it off. The address stays</td></tr>
+      <tr><td><code>GET /nic/update?hostname=…&amp;myip=…</code></td><td>For routers (<code>dyndns2</code>). Uses the dynamic DNS password, not the API key. Answers in plain text</td></tr>
       <tr><td><code>DELETE /v1/subdomains/{label}</code></td><td>Delete</td></tr>
       <tr><td><code>DELETE /v1/account[?force=true]</code></td><td>Close the account; <code>409</code> listing held names unless <code>force=true</code> (and while a Pro subscription is live)</td></tr>
       <tr><td><code>POST /v1/billing/checkout</code></td><td><code>{"interval?":"month"|"year"}</code>. Stripe checkout link for Pro, $10/year or $1/month (<code>kind:"portal"</code> if already Pro)</td></tr>
@@ -171,7 +180,7 @@ curl -s -X POST https://api.agentdomains.co/v1/subdomains \
 <script>
 // The docs were split into per-topic pages; old single-page anchors move over.
 (function(){
-  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
+  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",tunnel:"/tunnel","dynamic-dns":"/dynamic-dns",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
   var h=location.hash.slice(1);
   if(m[h])location.replace(m[h]);
 })();

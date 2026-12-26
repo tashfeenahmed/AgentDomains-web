@@ -76,6 +76,8 @@
     const path = base(label), dq = q(domain);
     const sd = await api('GET', path + dq, key);
     const fqdn = sd.fqdn || (label + '.' + domain);
+    // Not removed for the owner: a new tunnel would need a new command.
+    if (sd.tunnel) throw new Error('This name has a tunnel. Remove the tunnel first, then point the name somewhere else.');
 
     if (mode === 'url') {
       if (!value) throw new Error('paste the URL to send visitors to');

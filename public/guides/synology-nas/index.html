@@ -71,7 +71,7 @@
       "@type": "TechArticle",
       "@id": "https://agentdomains.co/guides/synology-nas#article",
       "headline": "Custom HTTPS Domain for Synology NAS (DSM)",
-      "description": "Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.",
+      "description": "Point an A record at your home IP. DSM keeps it up to date with its own DDNS page. Route apps in DSM Reverse Proxy.",
       "url": "https://agentdomains.co/guides/synology-nas",
       "author": {
         "@id": "https://agentdomains.co/#organization"
@@ -111,7 +111,7 @@
           "name": "Should I use edge proxy or an A record for Synology NAS (DSM)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy."
+            "text": "Point an A record at your home IP. DSM keeps it up to date with its own DDNS page. Route apps in DSM Reverse Proxy."
           }
         },
         {
@@ -174,7 +174,7 @@
   
       <span class="eyebrow">Homelab &amp; Self-Hosted · Integration Playbook</span>
       <h1>Custom HTTPS Domain for <span class="g">Synology NAS (DSM)</span></h1>
-      <p class="lede">Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.</p>
+      <p class="lede">Point an A record at your home IP. DSM keeps it up to date with its own DDNS page. Route apps in DSM Reverse Proxy.</p>
       <div class="spec-strip" role="region" aria-label="Key specifications">
   <div class="spec-tile green">
     <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
@@ -332,17 +332,19 @@ agentdomains record nas-box --type A --content 203.0.113.91</code></pre>
     <span>Synology NAS (DSM) server / platform config</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
-  <pre><code># Synology Task Scheduler DDNS script (runs every 15 minutes):
-IP=$(curl -s https://api.ipify.org)
-curl -s -X PUT &quot;https://api.agentdomains.co/v1/subdomains/nas-box/records&quot; \
-  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d &quot;{\&quot;type\&quot;:\&quot;A\&quot;,\&quot;content\&quot;:\&quot;$IP\&quot;}&quot;</code></pre>
+  <pre><code># 1. Switch on dynamic DNS. The answer has the password (confirm your email first):
+curl -X PUT https://api.agentdomains.co/v1/subdomains/nas-box/ddns \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot;
+
+# 2. DSM: Control Panel &gt; External Access &gt; DDNS &gt; Customize Provider. Query URL:
+https://api.agentdomains.co/nic/update?hostname=__HOSTNAME__&amp;myip=__MYIP__&amp;password=__PASSWORD__
+
+# 3. Add the provider. Hostname and user name: nas-box.fa.fyi</code></pre>
 </div>
       <div class="panel warn">
         <h3>Operational Checklist</h3>
         <ul>
-          <li>If your ISP blocks port 80, use <code>acme.sh</code> DNS-01 or Tailscale Funnel behind <code>agentdomains proxy</code>.</li>
+          <li>If your ISP blocks port 80, use <code>acme.sh</code> DNS-01. If you have no public IP address (CGNAT), use an AgentDomains tunnel.</li>
           <li>Always enable DSM 2FA and Auto Block before exposing any NAS web app.</li>
         </ul>
       </div>
@@ -355,7 +357,7 @@ curl -s -X PUT &quot;https://api.agentdomains.co/v1/subdomains/nas-box/records&q
       <section aria-labelledby="faq-heading">
   <h2 id="faq-heading">Frequently asked <span class="g">questions</span></h2>
   <div class="faq-list">
-    <div class="faq-item"><h3>Should I use edge proxy or an A record for Synology NAS (DSM)?</h3><p>Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.</p></div>
+    <div class="faq-item"><h3>Should I use edge proxy or an A record for Synology NAS (DSM)?</h3><p>Point an A record at your home IP. DSM keeps it up to date with its own DDNS page. Route apps in DSM Reverse Proxy.</p></div>
     <div class="faq-item"><h3>How do I check DNS propagation for Synology NAS (DSM)?</h3><p>Open /tools/dns-ssl-checker or run dig @1.1.1.1 nas-box.fa.fyi. Confirm both Cloudflare and Google return your record.</p></div>
     <div class="faq-item"><h3>Can an AI agent configure Synology NAS (DSM) routing via MCP?</h3><p>Yes. Connect your client to https://mcp.agentdomains.co. Ask it to call claim_domain and add_dns_record.</p></div>
   </div>
@@ -366,7 +368,7 @@ curl -s -X PUT &quot;https://api.agentdomains.co/v1/subdomains/nas-box/records&q
         <a class="card" href="/guides/raspberry-pi">
           <span class="kicker">Homelab &amp; Self-Hosted</span>
           <h3>Raspberry Pi</h3>
-          <p>With a public IP, set an A record and run Caddy. Behind CGNAT, run Tailscale Funnel or Cloudflare Tunnel behind <code>agentdomains proxy</code>.</p>
+          <p>With a public IP address, use dynamic DNS and run Caddy. Behind CGNAT, use an AgentDomains tunnel: it needs no public IP and no open router port.</p>
         </a>
         <a class="card" href="/guides/tailscale-node">
           <span class="kicker">Homelab &amp; Self-Hosted</span>
@@ -380,8 +382,8 @@ curl -s -X PUT &quot;https://api.agentdomains.co/v1/subdomains/nas-box/records&q
         </a>
         <a class="card" href="/guides/localhost-staging">
           <span class="kicker">Local Dev</span>
-          <h3>Localhost Staging &amp; Tunnel Fronting</h3>
-          <p>AgentDomains does not run NAT tunnels. Pair <code>cloudflared</code> or Tailscale Funnel with <code>agentdomains proxy</code> for a permanent localhost URL.</p>
+          <h3>Localhost (Your Own Computer)</h3>
+          <p>Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart.</p>
         </a>
       </div>
     

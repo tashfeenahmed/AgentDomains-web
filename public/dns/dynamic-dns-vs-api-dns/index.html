@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dynamic DNS (DDNS) vs Programmatic API DNS | AgentDomains</title>
-<meta name="description" content="Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies. With examples and a syntax checker.">
+<meta name="description" content="DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies. With examples and a syntax checker.">
 <link rel="canonical" href="https://agentdomains.co/dns/dynamic-dns-vs-api-dns">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Dynamic DNS (DDNS) vs Programmatic API DNS | AgentDomains">
-<meta property="og:description" content="Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies. With examples and a syntax checker.">
+<meta property="og:description" content="DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies. With examples and a syntax checker.">
 <meta property="og:url" content="https://agentdomains.co/dns/dynamic-dns-vs-api-dns">
 <meta property="og:site_name" content="AgentDomains">
 <meta property="og:image" content="https://agentdomains.co/og.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dynamic DNS (DDNS) vs Programmatic API DNS | AgentDomains">
-<meta name="twitter:description" content="Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies. With examples and a syntax checker.">
+<meta name="twitter:description" content="DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies. With examples and a syntax checker.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for AI agents. Free for 30 days, then $1/month.">
 <script type="application/ld+json">
@@ -71,7 +71,7 @@
       "@type": "TechArticle",
       "@id": "https://agentdomains.co/dns/dynamic-dns-vs-api-dns#article",
       "headline": "Dynamic DNS (DDNS) vs Programmatic API DNS Explained",
-      "description": "Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.",
+      "description": "DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.",
       "url": "https://agentdomains.co/dns/dynamic-dns-vs-api-dns",
       "author": {
         "@id": "https://agentdomains.co/#organization"
@@ -84,7 +84,7 @@
       "@type": "DefinedTerm",
       "@id": "https://agentdomains.co/dns/dynamic-dns-vs-api-dns#term",
       "name": "Dynamic DNS vs API DNS",
-      "description": "Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.",
+      "description": "DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.",
       "inDefinedTermSet": "https://agentdomains.co/dns"
     },
     {
@@ -96,7 +96,7 @@
           "name": "What is Dynamic DNS vs API DNS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies."
+            "text": "DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies."
           }
         },
         {
@@ -151,7 +151,7 @@
   
       <span class="eyebrow">Automation · DNS &amp; TLS Reference</span>
       <h1>Dynamic DNS (DDNS) vs Programmatic API DNS <span class="g">Explained</span></h1>
-      <p class="lede">Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.</p>
+      <p class="lede">DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.</p>
       <div class="spec-strip" role="region" aria-label="Key specifications">
   <div class="spec-tile green">
     <div class="spec-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42L12 2Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg></div>
@@ -223,11 +223,12 @@
 
       <h2>1. Engineering <span class="g">Breakdown</span></h2>
       <div class="panel accent">
-        <p style="margin:0">Legacy DDNS assumes you already created one hostname and only need IP updates. API and MCP DNS lets agents check names, claim labels, write records, and clean up automatically.</p>
+        <p style="margin:0">DDNS keeps one hostname on an IP address that changes. AgentDomains has it built in: your router or NAS sends the new address with dyndns2. API and MCP DNS does more. It lets agents check names, claim labels, write records, and clean up automatically.</p>
       </div>
       <div class="panel warn">
         <h3>Common Pitfalls</h3>
         <ul>
+          <li>Do not put your API key on a router. <code>PUT /v1/subdomains/homebox/ddns</code> gives you a password that can only change the address of that name.</li>
           <li>Use <code>PUT</code> when your IP changes. It changes the record in place. <code>POST</code> adds a second one, and visitors go to either.</li>
         </ul>
       </div>
@@ -320,7 +321,7 @@
       <section aria-labelledby="faq-heading">
   <h2 id="faq-heading">Frequently asked <span class="g">questions</span></h2>
   <div class="faq-list">
-    <div class="faq-item"><h3>What is Dynamic DNS vs API DNS?</h3><p>Legacy DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.</p></div>
+    <div class="faq-item"><h3>What is Dynamic DNS vs API DNS?</h3><p>DDNS only updates one IP. API and MCP DNS creates hostnames, records, ACME tokens, and proxies.</p></div>
     <div class="faq-item"><h3>How do I automate Dynamic DNS (DDNS) vs Programmatic API DNS with AgentDomains?</h3><p>Use the Go CLI snippet above, send a REST curl call, or invoke add_dns_record on https://mcp.agentdomains.co.</p></div>
   </div>
 </section>

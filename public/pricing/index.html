@@ -388,6 +388,8 @@
           <li>A, AAAA, CNAME and TXT records, plus nameserver delegation</li>
           <li>URL forwarding</li>
           <li>Reverse proxy with HTTPS on our certificate</li>
+          <li><b>1 tunnel</b> to an app on your own computer, when you confirm your email</li>
+          <li>Dynamic DNS for a home server, when you confirm your email</li>
           <li>A reminder email on day 25, with the end date</li>
           <li>On day 30 the names stop working. We keep them for you for 30 more days</li>
           <li>Email support, best effort</li>
@@ -401,6 +403,7 @@
         <ul>
           <li><b>Names kept</b> as long as you pay</li>
           <li><b>100 names</b> instead of 10</li>
+          <li><b>10 tunnels</b> instead of 1</li>
           <li><b>Visitor stats</b> for names you forward or proxy: daily visits per name</li>
           <li><b>Never removed for being unused</b>, even when the server behind them goes quiet</li>
           <li><b>Priority support</b>: Pro requests are answered first</li>
@@ -448,7 +451,7 @@
       <div class="eyebrow">How the trial works</div>
       <h2>Everything we do, <span class="g">free for 30 days</span></h2>
       <p class="lede">Every new account gets a 30-day free trial with everything we do: a hostname,
-      DNS records, a forward, a reverse proxy with HTTPS, for up to 10 names. No card. To keep your
+      DNS records, a forward, a reverse proxy with HTTPS, a tunnel and dynamic DNS, for up to 10 names. No card. To keep your
       names after day 30, go Pro for $10/year or $1/month.</p>
       <div class="steps">
         <div class="step"><div class="eyebrow">Day 1</div><p>Sign up and claim, no card. Agents can do it on their own.</p></div>
@@ -462,7 +465,7 @@
     <div class="wrap">
       <div class="eyebrow">Included</div>
       <h2>What <span class="g">every</span> plan gets</h2>
-      <div class="cards">
+      <div class="cards faq-cards">
         <div class="card">
           <h3>A real hostname</h3>
           <p>A name under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>, resolving on the public
@@ -481,6 +484,14 @@
           <h3>A reverse proxy with HTTPS</h3>
           <p>Serve your backend at the name with TLS terminated at our edge, on our certificate. Nothing
           to install on your origin, and nothing to pay for the certificate.</p>
+        </div>
+        <div class="card">
+          <h3>Tunnels</h3>
+          <p>Serve an app from your own computer, with HTTPS and no open router port. 1 on the trial, 10 on Pro. <a href="https://docs.agentdomains.co/tunnel">How it works</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Dynamic DNS</h3>
+          <p>Your router, NAS or script updates the name when your home IP address changes. <a href="https://docs.agentdomains.co/dynamic-dns">How it works</a>.</p>
         </div>
       </div>
       <p class="note">No request quota, no rate card, no overage. The signup endpoint is rate-limited

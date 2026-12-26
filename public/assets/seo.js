@@ -123,7 +123,11 @@
       const email = (emailIn && emailIn.value.trim()) || 'you@example.com';
       const dflag = domain === 'fa.fyi' ? '' : ' --domain ' + domain;
       let step3;
-      if (mode === 'record') {
+      if (mode === 'tunnel') {
+        const port = (originIn.value.match(/\d{1,5}/) || ['3000'])[0];
+        const body = domain === 'fa.fyi' ? `{"target":${port}}` : `{"target":${port},"domain":"${domain}"}`;
+        step3 = `# open the link in the confirmation email first\ncurl -X PUT https://api.agentdomains.co/v1/subdomains/${label}/tunnel \\\n  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" -d '${body}'\n# then run the cloudflared command from the answer`;
+      } else if (mode === 'record') {
         step3 = `agentdomains record ${label} --type A --content ${origin}${dflag}`;
       } else if (mode === 'forward') {
         const url = originIn.value.trim().startsWith('http') ? originIn.value.trim() : 'https://' + origin;
@@ -138,7 +142,7 @@
         `# 2. Claim ${label}.${domain}`,
         `agentdomains claim ${label} --email ${email}${dflag}`,
         '',
-        `# 3. Connect your origin (${mode === 'record' ? 'DNS A record' : mode === 'forward' ? 'HTTPS redirect' : 'Edge HTTPS reverse proxy'})`,
+        `# 3. Connect your origin (${mode === 'tunnel' ? 'tunnel to your computer' : mode === 'record' ? 'DNS A record' : mode === 'forward' ? 'HTTPS redirect' : 'Edge HTTPS reverse proxy'})`,
         step3
       ].join('\n');
     }

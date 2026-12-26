@@ -381,7 +381,7 @@
 
       <div class="names-head">
         <h2>Your <span class="g">names</span></h2>
-        <p>A name is <b>working</b> when it has an address record, a forward or a proxy. Names that are
+        <p>A name is <b>working</b> when it has an address record, a forward, a proxy or a tunnel. Names that are
         <b>not set up yet</b> point nowhere: pick a URL, a server IP or an app host to fix that.
         A forward or proxy replaces the name's A, AAAA and CNAME records.</p>
       </div>
@@ -816,7 +816,7 @@
     // ---- names ----
     const sdPath = sd => '/v1/subdomains/' + encodeURIComponent(sd.label);
     const dq = sd => '?domain=' + encodeURIComponent(sd.domain);
-    const working = sd => sd.serving !== undefined ? !!sd.serving : !!(sd.delegated || sd.forward || sd.proxy || (sd.records || []).length);
+    const working = sd => sd.serving !== undefined ? !!sd.serving : !!(sd.delegated || sd.forward || sd.proxy || sd.tunnel || (sd.records || []).length);
 
     async function loadNames(){
       const activeKey = key;
@@ -882,6 +882,8 @@
       const rows = [];
       if (sd.forward) rows.push({ kind: 'forward', html: 'Forwards to <code>' + esc(sd.forward.target) + '</code>' });
       if (sd.proxy) rows.push({ kind: 'proxy', html: 'Serves <code>' + esc(sd.proxy.origin) + '</code> over HTTPS' });
+      if (sd.tunnel) rows.push({ kind: 'tunnel', html: 'Tunnel to <code>' + esc(sd.tunnel.target) + '</code> on your computer' });
+      if (sd.ddns) rows.push({ kind: 'ddns', html: 'Dynamic DNS: ' + (sd.ddns.status === 'in use' ? 'in use' : 'waiting for your router') });
       if (sd.delegated) rows.push({ kind: null, html: 'Uses your own nameservers' });
       for (const r of (sd.records || [])) {
         const at = r.name && r.name !== sd.fqdn ? ' on <code>' + esc(r.name) + '</code>' : '';
@@ -933,7 +935,7 @@
         '<div class="claim-err row-err" role="alert"></div>' +
         '<div class="name-foot"><button type="button" class="mini-btn danger small del">Delete name</button></div>' +
         '<div class="confirm" hidden>' +
-          '<b>Delete ' + esc(sd.fqdn) + '?</b> Its records, forward and proxy go too, and someone else can claim it. This can\'t be undone.' +
+          '<b>Delete ' + esc(sd.fqdn) + '?</b> Its records, forward, proxy and tunnel go too, and someone else can claim it. This can\'t be undone.' +
           '<div class="plan-btns"><button type="button" class="mini-btn danger small yes">Yes, delete it</button>' +
           '<button type="button" class="mini-btn ghost small no">Keep it</button></div>' +
         '</div>';
@@ -958,7 +960,7 @@
         return msg;
       });
 
-      // remove one record / the forward / the proxy
+      // remove one record / the forward / the proxy / the tunnel / dynamic DNS
       el.querySelectorAll('[data-row]').forEach(b => b.addEventListener('click', async () => {
         const r = rows[+b.dataset.row];
         rowErr.textContent = '';
@@ -966,6 +968,7 @@
         try {
           if (r.kind === 'forward') await api('DELETE', sdPath(sd) + '/forward' + dq(sd), key);
           else if (r.kind === 'proxy') await api('DELETE', sdPath(sd) + '/proxy' + dq(sd), key);
+          else if (r.kind === 'tunnel' || r.kind === 'ddns') await api('DELETE', sdPath(sd) + '/' + r.kind + dq(sd), key);
           else await api('DELETE', sdPath(sd) + '/records/' + encodeURIComponent(r.id) + dq(sd), key);
           await refresh(sd);
         } catch (ex) {

@@ -84,6 +84,14 @@
         },
         {
           "@type": "Question",
+          "name": "What if my app runs on my own computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a tunnel. It connects the name to a port on your computer, with HTTPS and no open router port. See https://docs.agentdomains.co/tunnel."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Does AgentDomains host my app code or containers?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -257,7 +265,7 @@
           <span class="badge checking">A + TLS</span>
         </div>
         <h3>Raspberry Pi</h3>
-        <p>With a public IP, set an A record and run Caddy. Behind CGNAT, run Tailscale Funnel or Cloudflare Tunnel behind <code>agentdomains proxy</code>.</p>
+        <p>With a public IP address, use dynamic DNS and run Caddy. Behind CGNAT, use an AgentDomains tunnel: it needs no public IP and no open router port.</p>
       </a>
       <a class="card" href="/guides/docker-compose" data-cat="containers &amp; orchestration" data-search="docker compose docker-compose containers &amp; orchestration record">
         <div class="card-top">
@@ -561,21 +569,22 @@
           <span class="badge checking">A + TLS</span>
         </div>
         <h3>Synology NAS (DSM)</h3>
-        <p>Point an A record at your home IP. Update dynamic IPs with Task Scheduler and route apps in DSM Reverse Proxy.</p>
+        <p>Point an A record at your home IP. DSM keeps it up to date with its own DDNS page. Route apps in DSM Reverse Proxy.</p>
       </a>
-      <a class="card" href="/guides/localhost-staging" data-cat="local dev" data-search="localhost staging &amp; tunnel fronting localhost-staging local dev proxy">
+      <a class="card" href="/guides/localhost-staging" data-cat="local dev" data-search="localhost (your own computer) localhost-staging local dev tunnel">
         <div class="card-top">
           <span class="kicker">Local Dev</span>
-          <span class="badge free">PROXY</span>
+          <span class="badge free">TUNNEL</span>
         </div>
-        <h3>Localhost Staging &amp; Tunnel Fronting</h3>
-        <p>AgentDomains does not run NAT tunnels. Pair <code>cloudflared</code> or Tailscale Funnel with <code>agentdomains proxy</code> for a permanent localhost URL.</p>
+        <h3>Localhost (Your Own Computer)</h3>
+        <p>Use a tunnel. It connects your name to a port on your computer, with HTTPS and no open router port. The address stays the same after a restart.</p>
       </a>
     </div>
     <section aria-labelledby="faq-heading">
   <h2 id="faq-heading">Frequently asked <span class="g">questions</span></h2>
   <div class="faq-list">
     <div class="faq-item"><h3>Should I use edge proxy or an A record?</h3><p>Use edge proxy when your host gives you a public hostname like Fly.io or Railway. Use an A record plus Caddy when you own a bare IPv4 VPS.</p></div>
+    <div class="faq-item"><h3>What if my app runs on my own computer?</h3><p>Use a tunnel. It connects the name to a port on your computer, with HTTPS and no open router port. See https://docs.agentdomains.co/tunnel.</p></div>
     <div class="faq-item"><h3>Does AgentDomains host my app code or containers?</h3><p>No. AgentDomains hosts no app code. It gives your server a real hostname with writable DNS, forwards, and an HTTPS edge proxy.</p></div>
     <div class="faq-item"><h3>Are there bandwidth or request caps on proxied origins?</h3><p>No. Neither the 30-day free trial nor the $10/yr Pro plan has request quotas or bandwidth bills.</p></div>
   </div>

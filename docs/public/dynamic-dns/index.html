@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic DNS for a changing home IP | AgentDomains Docs</title>
+<meta name="description" content="Keep a name on your home IP address when it changes. Your router, NAS or a small script sends the new address with dyndns2, and the name follows it.">
+<link rel="canonical" href="https://docs.agentdomains.co/dynamic-dns">
+<meta property="og:title" content="Dynamic DNS for a changing home IP | AgentDomains Docs">
+<meta property="og:description" content="Keep a name on your home IP address when it changes. Your router, NAS or a small script sends the new address with dyndns2, and the name follows it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.agentdomains.co/dynamic-dns">
+<meta property="og:site_name" content="AgentDomains">
+<meta property="og:image" content="https://agentdomains.co/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgentDomains: real domains for the sites your agents build.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dynamic DNS for a changing home IP | AgentDomains Docs">
+<meta name="twitter:description" content="Keep a name on your home IP address when it changes. Your router, NAS or a small script sends the new address with dyndns2, and the name follows it.">
+<meta name="twitter:image" content="https://agentdomains.co/og.png">
+<meta name="twitter:image:alt" content="AgentDomains: real domains for the sites your agents build.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://docs.agentdomains.co/dynamic-dns#article",
+      "headline": "Dynamic DNS for a changing home IP | AgentDomains Docs",
+      "description": "Keep a name on your home IP address when it changes. Your router, NAS or a small script sends the new address with dyndns2, and the name follows it.",
+      "url": "https://docs.agentdomains.co/dynamic-dns",
+      "mainEntityOfPage": "https://docs.agentdomains.co/dynamic-dns",
+      "inLanguage": "en",
+      "author": { "@id": "https://agentdomains.co/#organization" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://agentdomains.co/#organization",
+        "name": "AgentDomains",
+        "url": "https://agentdomains.co/",
+        "logo": { "@type": "ImageObject", "url": "https://agentdomains.co/logo.svg" }
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://docs.agentdomains.co/#website",
+        "name": "AgentDomains Docs",
+        "url": "https://docs.agentdomains.co/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://docs.agentdomains.co/dynamic-dns#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AgentDomains", "item": "https://agentdomains.co/" },
+        { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://docs.agentdomains.co/" },
+        { "@type": "ListItem", "position": 3, "name": "Dynamic DNS", "item": "https://docs.agentdomains.co/dynamic-dns" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='8' fill='%230A0A0A'/><path d='M9 10 L16 16 L9 22' fill='none' stroke='%2300CC74' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><rect x='17.5' y='19.8' width='7.6' height='3.2' rx='1.6' fill='%2300CC74'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs.css?v=20261208">
+<script>document.documentElement.className+=" js"</script>
+<script defer src="/docs.js?v=20261208"></script>
+  <script defer src="https://analytics.planintel.ie/script.js" data-website-id="102f4202-1f39-4df0-809e-f5509df99085" data-domains="docs.agentdomains.co,docs.makes.fyi"></script>
+<script defer src="/monitoring.js"></script>
+</head>
+<body>
+<nav class="topnav" aria-label="Site">
+  <div class="topnav-inner">
+    <a class="logo" href="https://agentdomains.co">agent<span class="dot">·</span>domains<span class="tag">Docs</span></a>
+    <div class="topnav-links">
+      <a href="/">Docs home</a>
+      <a class="nav-secondary" href="https://agentdomains.co/pricing" data-umami-event="pricing_cta" data-umami-event-location="docs-nav">Pricing</a>
+      <a class="nav-secondary" href="https://agentdomains.co/manage">Manage</a>
+      <a class="nav-cta" href="https://agentdomains.co/#domain-input" data-umami-event="signup_click" data-umami-event-location="docs-nav">Claim free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</nav>
+<div class="layout">
+  <aside>
+    <button class="sidetoggle" type="button" aria-expanded="false" aria-controls="sidenav"><span class="lbl">Menu</span><span class="now">Dynamic DNS</span><span class="chev" aria-hidden="true"></span></button>
+    <nav class="sidenav" id="sidenav" aria-label="Docs pages">
+    <div class="grp">Docs</div>
+    <a href="/">Introduction</a>
+    <a href="/install">Install</a>
+    <a href="/quickstart">Quickstart</a>
+    <div class="grp">Guides</div>
+    <a href="/accounts">Accounts &amp; trial</a>
+    <a href="/records">DNS records</a>
+    <a href="/ssl">Getting HTTPS / SSL</a>
+    <a href="/forwarding">URL forwarding</a>
+    <a href="/proxy">Reverse proxy</a>
+    <a href="/tunnel">Tunnels</a>
+    <a class="cur" aria-current="page" href="/dynamic-dns">Dynamic DNS</a>
+    <a href="/delegation">Nameserver delegation</a>
+    <a href="/agents">Using it from agents</a>
+    <div class="grp">Reference</div>
+    <a href="/commands">CLI commands</a>
+    <a href="/mcp">MCP server</a>
+    <a href="/api">HTTP API</a>
+    <div class="grp">More</div>
+    <a href="https://agentdomains.co/#domain-input">← Claim a Domain</a>
+    <a href="https://agentdomains.co/manage">Manage Names</a>
+    <a href="https://agentdomains.co/tools">Free Tools</a>
+    <a href="https://agentdomains.co/mcp">MCP Setup Guides</a>
+    <a href="https://agentdomains.co/guides">Host Playbooks</a>
+    <a href="https://agentdomains.co/pricing" data-umami-event="pricing_cta" data-umami-event-location="docs-sidebar">Pricing</a>
+    <a href="https://agentdomains.co/compare">Compare</a>
+    <a href="https://github.com/tashfeenahmed/AgentDomains">GitHub</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1 id="dynamic-dns">Dynamic DNS</h1>
+    <p>Many home connections get a new IP address from time to time. With dynamic DNS, your router, NAS or
+    a small script sends us the new address, and your name follows it. It uses
+    <code>dyndns2</code>, a protocol that many routers already have.</p>
+    <h2 id="on">Switch it on</h2>
+    <p>You need a <a href="/accounts">confirmed email</a> or Pro, and a name that you own:</p>
+    <pre><code>agentdomains claim home
+
+curl -X PUT https://api.agentdomains.co/v1/subdomains/home/ddns \
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY"</code></pre>
+    <p>The answer has the fields that your router asks for. We show the password one time only, so save it now.</p>
+    <h2 id="router">Set up your router</h2>
+    <p>Open the dynamic DNS page of your router. Choose a <strong>custom</strong> or
+    <strong>dyndns2</strong> service, and fill in these fields:</p>
+    <div class="tablewrap"><table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Server</td><td><code>api.agentdomains.co</code></td></tr>
+      <tr><td>Hostname</td><td><code>home.fa.fyi</code></td></tr>
+      <tr><td>User name</td><td><code>home.fa.fyi</code></td></tr>
+      <tr><td>Password</td><td>The <code>password</code> from the answer</td></tr>
+    </table></div>
+    <p>The password can only change the address of this one name. Your API key does not go on the router.</p>
+    <h3 id="synology">Synology NAS</h3>
+    <p>Go to Control Panel, External Access, DDNS. Choose <strong>Customize Provider</strong> and use this query URL.
+    Then add the provider with the hostname, user name and password above.</p>
+    <pre><code>https://api.agentdomains.co/nic/update?hostname=__HOSTNAME__&amp;myip=__MYIP__&amp;password=__PASSWORD__</code></pre>
+    <h3 id="script">No router support? Use a script</h3>
+    <p>Run this command every 5 minutes on a computer that is always on, for example with <code>cron</code>.
+    Without <code>myip</code>, we use the address that the call comes from.</p>
+    <pre><code>*/5 * * * * curl -4 -s -u "home.fa.fyi:PASSWORD" "https://api.agentdomains.co/nic/update?hostname=home.fa.fyi"</code></pre>
+    <h2 id="answers">Answers</h2>
+    <p>The answers are plain text, as the protocol requires.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Answer</th><th>Meaning</th></tr>
+      <tr><td><code>good 203.0.113.10</code></td><td>The address changed.</td></tr>
+      <tr><td><code>nochg 203.0.113.10</code></td><td>The address is the same. Nothing to do.</td></tr>
+      <tr><td><code>badauth</code></td><td>The password is wrong, or dynamic DNS is off for this name.</td></tr>
+      <tr><td><code>nohost</code></td><td>The hostname is not the name of this password, or the name now has a forward, a proxy, a tunnel, a CNAME record or custom nameservers.</td></tr>
+      <tr><td><code>notfqdn</code></td><td>The hostname is not complete. Use <code>home.fa.fyi</code>, not <code>home</code>.</td></tr>
+      <tr><td><code>badip</code></td><td>The address is not a public IP address.</td></tr>
+      <tr><td><code>911</code></td><td>Try again later. You sent too many changes, the name is paused after the trial, or we have a problem.</td></tr>
+    </table></div>
+    <h2 id="good-to-know">Good to know</h2>
+    <ul>
+      <li><strong>IPv4 and IPv6:</strong> send both in one call as <code>myip=203.0.113.10,2001:db8::10</code>.</li>
+      <li><strong>Speed:</strong> the address has a TTL of 60 seconds, so visitors get the new one quickly.</li>
+      <li><strong>Changes:</strong> 20 in an hour and 60 in a day for each name. Calls with the same address do not count.</li>
+      <li><strong>HTTPS:</strong> your server needs its own certificate. See <a href="/ssl">Getting HTTPS / SSL</a>.</li>
+      <li><strong>Check it:</strong> <code>GET /v1/subdomains/home/ddns</code> shows <code>last_seen_at</code>.</li>
+      <li><strong>New password:</strong> send the <code>PUT</code> again. The old password stops.</li>
+      <li><strong>Switch it off:</strong> <code>DELETE /v1/subdomains/home/ddns</code>. The address stays as it is.</li>
+    </ul>
+    <div class="note"><strong>Your provider gives you no public address (CGNAT), or you can't open a router port?</strong>
+    Use a <a href="/tunnel">tunnel</a>. It needs neither of them.</div>
+  </main>
+</div>
+<footer class="docfoot">
+  <p class="foot-brand">Real domains for the sites <span class="g">agents build.</span></p>
+  <p class="foot-links">agent·domains · <a href="https://agentdomains.co">agentdomains.co</a> · <a href="https://agentdomains.co/pricing" data-umami-event="pricing_cta" data-umami-event-location="docs-footer">Pricing</a> · <a href="https://agentdomains.co/compare">Compare</a> · <a href="https://github.com/tashfeenahmed/AgentDomains">GitHub</a></p>
+</footer>
+<script>
+// The docs were split into per-topic pages; old single-page anchors move over.
+(function(){
+  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",tunnel:"/tunnel","dynamic-dns":"/dynamic-dns",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
+  var h=location.hash.slice(1);
+  if(m[h])location.replace(m[h]);
+})();
+</script>
+</body>
+</html>

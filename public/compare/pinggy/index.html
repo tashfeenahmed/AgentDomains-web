@@ -330,7 +330,7 @@
             <span class="badge free">AGENT-FIRST</span>
           </div>
           <ul>
-            <li>Your app is already hosted online and you need persistent hostnames that do not expire after 60 minutes.</li>
+            <li>You want a tunnel that does not stop after 60 minutes and keeps the same name.</li>
             <li>You need 10–100 named subdomains with A/AAAA/CNAME/TXT records and an MCP server for $10/yr.</li>
           </ul>
         </div>
@@ -345,7 +345,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim demo-api --email you@example.com
-agentdomains proxy demo-api demo-api.up.railway.app</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/demo-api/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; -d &#39;{&quot;target&quot;:3000}&#39;
+# then run the cloudflared command from the answer</code></pre>
 </div>
 
       <div class="btn-row">

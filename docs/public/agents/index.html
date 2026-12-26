@@ -95,6 +95,8 @@
     <a href="/ssl">Getting HTTPS / SSL</a>
     <a href="/forwarding">URL forwarding</a>
     <a href="/proxy">Reverse proxy</a>
+    <a href="/tunnel">Tunnels</a>
+    <a href="/dynamic-dns">Dynamic DNS</a>
     <a href="/delegation">Nameserver delegation</a>
     <a class="cur" aria-current="page" href="/agents">Using it from agents</a>
     <div class="grp">Reference</div>
@@ -118,9 +120,11 @@
     credentials from the environment so no interactive setup is needed:</p>
     <pre><code>export AGENTDOMAINS_API_KEY=adom_...           # skip local config
 agentdomains claim $NAME --email you@example.com --type A --content $IP --json | jq -r .fqdn</code></pre>
-    <p>You can also call the <a href="/api">HTTP API</a> directly, which is handy inside sandboxes.</p>
+    <p>You can also call the <a href="/api">HTTP API</a> directly, which is handy inside sandboxes.
+    Two features are only in the API: <a href="/tunnel">tunnels</a>, for an app on your own computer, and
+    <a href="/dynamic-dns">dynamic DNS</a>, for a home IP address that changes.</p>
     <p>If your agent speaks <a href="/mcp">MCP</a>, skip the shell entirely: the
-    <a href="/mcp">MCP server</a> exposes every operation as a typed tool, over stdio
+    <a href="/mcp">MCP server</a> has the other operations as typed tools, over stdio
     (<code>npx -y agentdomains-mcp</code>) or the hosted endpoint at
     <code>mcp.agentdomains.co</code>.</p>
   </main>
@@ -132,7 +136,7 @@ agentdomains claim $NAME --email you@example.com --type A --content $IP --json |
 <script>
 // The docs were split into per-topic pages; old single-page anchors move over.
 (function(){
-  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
+  var m={install:"/install",quickstart:"/quickstart",accounts:"/accounts",records:"/records",ssl:"/ssl",forwarding:"/forwarding",proxy:"/proxy",tunnel:"/tunnel","dynamic-dns":"/dynamic-dns",delegation:"/delegation",agents:"/agents",commands:"/commands",mcp:"/mcp",api:"/api"};
   var h=location.hash.slice(1);
   if(m[h])location.replace(m[h]);
 })();

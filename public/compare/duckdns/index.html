@@ -334,6 +334,7 @@
           <ul>
             <li>Your AI agent needs to claim names unattended via CLI or 20-tool MCP server.</li>
             <li>You need CNAME records, NS delegation, URL forwarding, or edge HTTPS proxying.</li>
+            <li>Your router, NAS or script can update your home IP address with dynamic DNS (dyndns2).</li>
             <li>You want 10 names on a card-free 30-day trial and up to 100 names for $10/yr.</li>
           </ul>
         </div>
@@ -348,7 +349,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim my-homelab --email you@example.com
-agentdomains record my-homelab --type A --content 203.0.113.10</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/my-homelab/ddns \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot;
+# then put the server, user name and password into your router</code></pre>
 </div>
 
       <div class="btn-row">

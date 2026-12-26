@@ -17,16 +17,20 @@ function renderRoutingSvg(g) {
   const midTitle =
     g.mode === 'record'
       ? 'Authoritative A Record'
+      : g.mode === 'tunnel'
+        ? 'Tunnel over HTTPS'
       : g.mode === 'forward'
         ? 'Edge 302 / 301 Forward'
         : 'Edge HTTPS Reverse Proxy';
   const midSub =
     g.mode === 'record'
       ? 'DNS-01 TXT + Caddy / Certbot'
+      : g.mode === 'tunnel'
+        ? 'Automatic Cloudflare Edge TLS'
       : g.mode === 'forward'
         ? 'Path Preserved · Auto TLS'
         : 'Automatic Cloudflare Edge TLS';
-  const rightTag = g.mode === 'record' ? 'ORIGIN IP' : 'ORIGIN HOST';
+  const rightTag = g.mode === 'tunnel' ? 'YOUR APP' : g.mode === 'record' ? 'ORIGIN IP' : 'ORIGIN HOST';
   const nameSize = g.name.length > 30 ? 11 : g.name.length > 24 ? 12.5 : g.name.length > 18 ? 14 : 16;
   const origSize = g.defaultOrigin.length > 34 ? 8.5 : g.defaultOrigin.length > 26 ? 9.5 : 11;
   const fqdnSize = fqdn.length > 26 ? 10 : 11;
@@ -44,12 +48,12 @@ function renderRoutingSvg(g) {
     <text x="72" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">${rightTag}</text>
     <text x="132" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="${nameSize}" fill="#0B1310">${esc(g.name)}</text>
     <text x="132" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${origSize}" fill="#00995A">${esc(g.defaultOrigin)}</text>
-    <text x="132" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">Your server or PaaS</text>
+    <text x="132" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B6660">${g.mode === 'tunnel' ? 'Your own computer' : 'Your server or PaaS'}</text>
 
     <!-- Arrow 1 -->
     <line x1="258" y1="89" x2="322" y2="89" stroke="#0B1310" stroke-width="3" marker-end="url(#arr-guide)"/>
     <rect x="260" y="58" width="60" height="20" rx="5" fill="#E7F8EF"/>
-    <text x="290" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">${g.mode === 'record' ? 'DNS A' : g.mode === 'forward' ? '302/301' : 'PROXY'}</text>
+    <text x="290" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0B1310">${g.mode === 'tunnel' ? 'TUNNEL' : g.mode === 'record' ? 'DNS A' : g.mode === 'forward' ? '302/301' : 'PROXY'}</text>
 
     <!-- Node 2: AgentDomains Edge -->
     <rect x="330" y="18" width="242" height="136" rx="14" fill="#00CC74"/>
@@ -113,6 +117,10 @@ export function buildGuidePages() {
       a: 'Use edge proxy when your host gives you a public hostname like Fly.io or Railway. Use an A record plus Caddy when you own a bare IPv4 VPS.',
     },
     {
+      q: 'What if my app runs on my own computer?',
+      a: 'Use a tunnel. It connects the name to a port on your computer, with HTTPS and no open router port. See https://docs.agentdomains.co/tunnel.',
+    },
+    {
       q: 'Does AgentDomains host my app code or containers?',
       a: 'No. AgentDomains hosts no app code. It gives your server a real hostname with writable DNS, forwards, and an HTTPS edge proxy.',
     },
@@ -143,7 +151,7 @@ export function buildGuidePages() {
         (g) => `<a class="card" href="/guides/${esc(g.slug)}" data-cat="${esc(g.group.toLowerCase())}" data-search="${esc((g.name + ' ' + g.slug + ' ' + g.group + ' ' + g.mode).toLowerCase())}">
         <div class="card-top">
           <span class="kicker">${esc(g.group)}</span>
-          <span class="badge ${g.mode === 'proxy' ? 'free' : 'checking'}">${g.mode === 'record' ? 'A + TLS' : g.mode === 'forward' ? '302 FWD' : 'PROXY'}</span>
+          <span class="badge ${g.mode === 'proxy' || g.mode === 'tunnel' ? 'free' : 'checking'}">${g.mode === 'tunnel' ? 'TUNNEL' : g.mode === 'record' ? 'A + TLS' : g.mode === 'forward' ? '302 FWD' : 'PROXY'}</span>
         </div>
         <h3>${esc(g.name)}</h3>
         <p>${escInline(g.recommendation)}</p>
@@ -190,6 +198,8 @@ export function buildGuidePages() {
     const modeLabel =
       g.mode === 'record'
         ? 'A Record + DNS-01'
+        : g.mode === 'tunnel'
+          ? 'Tunnel'
         : g.mode === 'forward'
           ? 'Edge HTTPS Forward'
           : 'Edge HTTPS Proxy';
@@ -197,6 +207,11 @@ export function buildGuidePages() {
     const step3 =
       g.mode === 'record'
         ? `agentdomains record ${g.defaultLabel} --type A --content ${g.defaultOrigin}`
+        : g.mode === 'tunnel'
+          ? `# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/${g.defaultLabel}/tunnel \\
+  -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" -d '{"target":3000}'
+# the answer has the cloudflared command to run`
         : g.mode === 'forward'
           ? `agentdomains forward ${g.defaultLabel} https://${g.defaultOrigin}`
           : `agentdomains proxy ${g.defaultLabel} ${g.defaultOrigin}`;
@@ -211,7 +226,7 @@ export function buildGuidePages() {
 
     const faqs = [
       {
-        q: `Should I use edge proxy or an A record for ${g.name}?`,
+        q: g.mode === 'tunnel' ? 'How do I give an app on localhost a public HTTPS address?' : `Should I use edge proxy or an A record for ${g.name}?`,
         a: g.recommendation,
       },
       {
@@ -219,10 +234,39 @@ export function buildGuidePages() {
         a: `Open /tools/dns-ssl-checker or run dig @1.1.1.1 ${g.defaultLabel}.fa.fyi. Confirm both Cloudflare and Google return your record.`,
       },
       {
-        q: `Can an AI agent configure ${g.name} routing via MCP?`,
-        a: `Yes. Connect your client to https://mcp.agentdomains.co. Ask it to call claim_domain and ${g.mode === 'record' ? 'add_dns_record' : g.mode === 'forward' ? 'set_forward' : 'set_proxy'}.`,
+        q: g.mode === 'tunnel' ? 'Can an AI agent set up the tunnel?' : `Can an AI agent configure ${g.name} routing via MCP?`,
+        a: g.mode === 'tunnel' ? 'Yes. An agent that can run commands can send the API call and start cloudflared. A person confirms the email first.' : `Yes. Connect your client to https://mcp.agentdomains.co. Ask it to call claim_domain and ${g.mode === 'record' ? 'add_dns_record' : g.mode === 'forward' ? 'set_forward' : 'set_proxy'}.`,
       },
     ];
+
+    // A tunnel has its own first section: the proxy or A record choice is not the reader's choice here.
+    const tunnelCards = `
+      <h2>1. How It Works: <span class="g">One Call, One Command</span></h2>
+      <div class="decision-grid">
+        <div class="decision-card recommended">
+          <div class="decision-card-head">
+            <h3>Tunnel</h3>
+            <span class="badge free">RECOMMENDED</span>
+          </div>
+          <ul>
+            <li>Send the port of your app to our API.</li>
+            <li>Run the <code>cloudflared</code> command from the answer.</li>
+            <li>The name works while the command runs. A restart does not change it.</li>
+          </ul>
+        </div>
+        <div class="decision-card">
+          <div class="decision-card-head">
+            <h3>Dynamic DNS</h3>
+            <span class="badge checking">FOR HOME SERVERS</span>
+          </div>
+          <ul>
+            <li>For a home server with a public IP address that changes.</li>
+            <li>Your router or NAS sends the new address to us.</li>
+            <li>You open the ports and run your own certificate.</li>
+          </ul>
+        </div>
+      </div>
+      <p>Full steps: <a href="https://docs.agentdomains.co/tunnel">Tunnels</a> and <a href="https://docs.agentdomains.co/dynamic-dns">Dynamic DNS</a> in the docs.</p>`;
 
     const isProxyMode = g.mode === 'proxy' || g.mode === 'forward';
 
@@ -239,7 +283,7 @@ export function buildGuidePages() {
 
       ${renderRoutingSvg(g)}
 
-      <h2>1. Choose Mode: <span class="g">Edge Proxy vs DNS-01</span></h2>
+      ${g.mode === 'tunnel' ? tunnelCards : `<h2>1. Choose Mode: <span class="g">Edge Proxy vs DNS-01</span></h2>
       <div class="decision-grid">
         <div class="decision-card${isProxyMode ? ' recommended' : ''}">
           <div class="decision-card-head">
@@ -263,7 +307,7 @@ export function buildGuidePages() {
             <li>Works even when your firewall blocks port 80.</li>
           </ul>
         </div>
-      </div>
+      </div>`}
 
       ${codeBox(`${g.name} — 3-command AgentDomains setup`, cli3)}
 
@@ -288,8 +332,8 @@ export function buildGuidePages() {
             </select>
           </div>
           <div class="field">
-            <label for="gen-origin">${g.mode === 'record' ? 'Server IPv4 Address' : 'Origin Hostname'}</label>
-            <input id="gen-origin" type="text" data-field="origin" value="${esc(g.defaultOrigin)}" placeholder="${esc(g.originHint)}">
+            <label for="gen-origin">${g.mode === 'tunnel' ? 'Port of Your App' : g.mode === 'record' ? 'Server IPv4 Address' : 'Origin Hostname'}</label>
+            <input id="gen-origin" type="text" data-field="origin" value="${esc(g.mode === 'tunnel' ? '3000' : g.defaultOrigin)}" placeholder="${esc(g.originHint)}">
           </div>
           <div class="field">
             <label for="gen-email">Confirm Email (first claim)</label>
@@ -306,9 +350,10 @@ export function buildGuidePages() {
         </div>
       </div>
 
-      <h2>3. ${esc(g.name)} <span class="g">Origin Configuration</span></h2>
-      <p>Apply this config on ${esc(g.name)} so headers, TLS, and routing match your new hostname.</p>
-      ${codeBox(`${g.name} server / platform config`, g.serverSnippet)}
+      ${g.mode === 'tunnel' ? `<h2>3. Connect <span class="g">Your Computer</span></h2>
+      <p>Do these steps on the computer that runs your app.</p>` : `<h2>3. ${esc(g.name)} <span class="g">Origin Configuration</span></h2>
+      <p>Apply this config on ${esc(g.name)} so headers, TLS, and routing match your new hostname.</p>`}
+      ${codeBox(g.mode === 'tunnel' ? 'On your computer' : `${g.name} server / platform config`, g.serverSnippet)}
       <div class="panel warn">
         <h3>Operational Checklist</h3>
         <ul>

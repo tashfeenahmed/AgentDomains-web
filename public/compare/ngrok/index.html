@@ -321,7 +321,7 @@
             <span class="badge checking">ALTERNATIVE</span>
           </div>
           <ul>
-            <li>Your app is stuck behind corporate NAT/CGNAT on localhost and cannot accept inbound connections at all.</li>
+            <li>You need raw TCP tunnels or more than 10 tunnels at the same time.</li>
             <li>You need ngrok’s traffic inspector UI, OAuth edge policies, or request replay for local webhook debugging.</li>
           </ul>
         </div>
@@ -331,9 +331,9 @@
             <span class="badge free">AGENT-FIRST</span>
           </div>
           <ul>
-            <li>Your app runs on a VPS, Fly.io, Railway, Render, or Cloud Run. You need real DNS records.</li>
+            <li>You want one tool for both: a tunnel to an app on your laptop, and real DNS records for a VPS, Fly.io, Railway or Render.</li>
             <li>You want zero interstitial warning pages, writable A/AAAA/CNAME/TXT records, and up to 100 names for $10/yr.</li>
-            <li>You want an agent to claim and route hostnames via MCP without installing a persistent tunnel daemon.</li>
+            <li>You want an agent to claim and route hostnames via MCP.</li>
           </ul>
         </div>
       </div>
@@ -347,7 +347,10 @@
   </div>
   <pre><code>agentdomains signup
 agentdomains claim webhook-app --email you@example.com
-agentdomains proxy webhook-app webhook-app.up.railway.app</code></pre>
+# open the link in the confirmation email, then:
+curl -X PUT https://api.agentdomains.co/v1/subdomains/webhook-app/tunnel \
+  -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; -d &#39;{&quot;target&quot;:3000}&#39;
+# then run the cloudflared command from the answer</code></pre>
 </div>
 
       <div class="btn-row">
