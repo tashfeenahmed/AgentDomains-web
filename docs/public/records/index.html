@@ -115,7 +115,7 @@
   <main>
     <h1 id="records">DNS records</h1>
     <p>Claim a label, optionally with a record, then add more any time:</p>
-    <pre><code>agentdomains claim shop --type CNAME --content myshop.vercel.app
+    <pre><code>agentdomains claim shop --email you@example.com --type CNAME --content myshop.vercel.app
 agentdomains record shop --type A --content 203.0.113.10 --host www
 agentdomains get shop                 # show all records, each with its id
 agentdomains get shop --json          # machine-readable

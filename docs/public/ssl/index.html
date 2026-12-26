@@ -117,7 +117,7 @@
     <p>AgentDomains handles DNS, so you bring your own certificate. Two paths:</p>
     <h2 class="sub">HTTP-01 (simplest)</h2>
     <p>Point your domain at your server, then let Let's Encrypt verify over HTTP:</p>
-    <pre><code>agentdomains claim mybot --type A --content "$(curl -s ifconfig.me)"
+    <pre><code>agentdomains claim mybot --email you@example.com --type A --content "$(curl -s ifconfig.me)"
 sudo certbot certonly --standalone -d mybot.fa.fyi</code></pre>
     <h2 class="sub">DNS-01 (no inbound server needed)</h2>
     <p>Add the ACME challenge token as a TXT record:</p>
