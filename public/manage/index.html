@@ -142,6 +142,7 @@
   .fine a,.panel a{color:var(--energy-d);font-weight:600;text-decoration:none}
   .claim-err{color:var(--red);font-weight:600;margin-top:.55rem}
   .claim-err:empty{display:none}
+  .human{position:absolute}.human.on{position:static;margin:.7rem 0}
   .ok{color:var(--energy-d);font-weight:700}
 
   /* the three-choice picker from point.js */
@@ -331,6 +332,7 @@
         </div>
         <p class="fine" id="s-note"></p>
         <div id="mail-tools" hidden>
+          <div class="human" id="human"></div>
           <div class="mail-fix">
             <button type="button" class="mini-btn ghost small" id="mail-again">Send the link again</button>
             <button type="button" class="linkish" id="mail-change">Change email</button>
@@ -457,6 +459,7 @@
 
 <script src="/js/point.js"></script>
 <script src="/js/domain-picker.js"></script>
+<script src="/js/human.js"></script>
 <script>
   // The key lives in `key` below and nowhere else: never localStorage,
   // sessionStorage, a cookie or the URL. Reloading the page forgets it. An
@@ -667,6 +670,7 @@
       // comes from a confirmed address and may not change it, so keys only.
       const fixMail = !who.email_verified && !isSession(key);
       $('mail-tools').hidden = !fixMail;
+      if (fixMail) human.start();
       $('mail-again').hidden = !who.email;
       $('mail-change').textContent = who.email ? 'Change email' : 'Add your email';
       renderAdd();
@@ -680,18 +684,20 @@
       return isNaN(d) ? null : d;
     }
     // ---- the unconfirmed email ----
+    const human = ADHuman.attach($('human'));
     async function sendConfirm(email, btn){
       const err = $('mail-tools-err'), ok = $('mail-tools-ok'), label = btn.textContent;
       err.textContent = ''; ok.hidden = true;
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
-        await api('POST', '/v1/account/email', key, { email });
+        await api('POST', '/v1/account/email', key, { email, human_token: await human.token() });
         $('mail-new').hidden = true; $('mail-new-in').value = '';
         renderAccount(await api('GET', '/v1/whoami', key));
         ok.textContent = 'Sent to ' + email + '. Open the link in that email. This page updates when you come back to it.';
         ok.hidden = false;
         track('manage_confirm_sent');
       } catch (ex) { err.textContent = ex.message; }
+      human.reset();
       btn.disabled = false; btn.textContent = label;
     }
     // The link opens in another tab. Coming back here is the moment to look
