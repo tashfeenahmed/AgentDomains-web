@@ -13,9 +13,10 @@
 //
 // Auth is pure passthrough: the caller's `Authorization: Bearer adom_…` header
 // is forwarded to the API untouched. This Worker never stores, inspects, or
-// logs a key. CF-Connecting-IP is forwarded explicitly because /v1/signup is
-// rate-limited per IP at the origin — without it every signup on earth would
-// share this Worker's identity.
+// logs a key. The visitor's address goes along because /v1/signup is rate-limited
+// per IP at the origin. Cloudflare replaces a CF-Connecting-IP that a Worker sets
+// with one address for all Workers, so it travels in a header of our own, which
+// the API believes only with the EDGE_SECRET Worker secret beside it.
 
 const DEFAULT_API_BASE = "https://api.agentdomains.co";
 const PROTOCOL_VERSION = "2024-11-05";
@@ -554,8 +555,8 @@ const TOOL_BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
 
 /**
  * Call the AgentDomains API on the caller's behalf. The inbound Authorization
- * header goes straight through; CF-Connecting-IP is copied explicitly so the
- * origin's per-IP signup rate limiter sees the real client, not the Worker.
+ * header goes straight through; the visitor's address is named, with proof that
+ * we are the one naming it, so the origin's per-IP limits see the real client.
  * User-Agent names this Worker, with the caller's own string kept in
  * X-Forwarded-User-Agent.
  */
@@ -587,6 +588,10 @@ async function callApi(env, request, { method, path, body }, apiKey, needsAuth =
     headers["CF-Connecting-IP"] = ip;
     const xff = request.headers.get("X-Forwarded-For");
     headers["X-Forwarded-For"] = xff ? `${xff}, ${ip}` : ip;
+    if (env.EDGE_SECRET) {
+      headers["X-AgentDomains-Edge"] = env.EDGE_SECRET;
+      headers["X-AgentDomains-Visitor-IP"] = ip;
+    }
   }
 
   let res;
