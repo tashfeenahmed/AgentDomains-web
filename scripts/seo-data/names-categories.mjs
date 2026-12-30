@@ -41,7 +41,7 @@ export const NAME_CATEGORIES = [
   {
     slug: 'hackathons',
     name: 'Hackathons',
-    tagline: 'Judge-friendly short URLs you can put on slides and QR codes in 10 seconds.',
+    tagline: 'Judge-friendly short URLs you can put on slides and QR codes in minutes.',
     labels: ['hack-live','pitch-app','demo-day','hack-mvp','team-one','win-demo','hack-box','ship-24h','sprint-io','hack-hub','judge-try','live-hack','build-24','demo-run','hack-lab','final-app','hack-now','idea-live','quick-mvp','hack-app'],
   },
   {

@@ -272,7 +272,7 @@ export function buildComparePages() {
       </div>
 
       <h2>4. Quick <span class="g">Migration CLI Commands</span></h2>
-      <p>Test AgentDomains next to ${esc(r.name)} in 30 seconds with no credit card.</p>
+      <p>Test AgentDomains next to ${esc(r.name)} in a few minutes with no credit card.</p>
       ${codeBox(`Switch a project from ${r.name} to AgentDomains`, r.migrationSteps.join('\n'))}
 
       <div class="btn-row">

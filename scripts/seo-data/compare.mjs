@@ -734,7 +734,7 @@ export const COMPARE_RIVALS = [
       'You operate at reseller scale buying hundreds of real second-level domains on a pre-funded balance.',
     ],
     chooseUs: [
-      'You want to give AI agents instant working hostnames without pre-funding a registrar account or paying $15+/domain.',
+      'You want to give AI agents working hostnames in minutes without pre-funding a registrar account or paying $15+/domain.',
       'You need automatic edge HTTPS reverse proxying in addition to writable DNS records.',
     ],
     migrationSteps: [
