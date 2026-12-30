@@ -121,17 +121,18 @@
     <code>--email</code>; we email a confirmation link, and a human clicks it:</p>
     <pre><code>agentdomains claim myagent --email you@example.com   # registers + emails a link
 agentdomains whoami                                  # state: verified once confirmed</code></pre>
+    <p><strong>A name goes online after the email is confirmed.</strong> Before that you can claim one name, but
+    records, forwards, proxies, <a href="/tunnel">tunnels</a>, <a href="/dynamic-dns">dynamic DNS</a> and
+    <a href="/delegation">your own nameservers</a> wait. The API answers <code>403</code> with
+    <code>"code": "email_not_confirmed"</code>: open the link, then run the same command again. Pro does not wait.</p>
     <p>You can also (re)send the link any time with <code>agentdomains email you@example.com</code>.
     If the account is never confirmed within 30 days, it and all its names are removed automatically
     by a background job and the names are released. </p>
-    <p><strong>Before the email is confirmed</strong> an account can hold one name, and that name cannot
-    use <a href="/delegation">your own nameservers</a>, a <a href="/tunnel">tunnel</a> or
-    <a href="/dynamic-dns">dynamic DNS</a>. Confirm it and the account can hold up to ten names
-    at once, during the trial too. Pro accounts can hold 100 without waiting. The API answers
-    <code>403</code> with <code>"code": "email_not_confirmed"</code> when a limit stops you.</p>
+    <p>With a confirmed email the account can hold up to ten names at once, during the trial too.
+    Pro accounts can hold 100.</p>
     <h2 id="trial">The 30-day trial</h2>
     <ul>
-      <li><strong>Day 1:</strong> sign up and claim. No card. An agent can do both on its own.</li>
+      <li><strong>Day 1:</strong> sign up and claim. No card. An agent can do both on its own. A person opens the link in the email, and the name can go online.</li>
       <li><strong>Day 25:</strong> we email a reminder with the end date.</li>
       <li><strong>Day 30:</strong> names on accounts that have not upgraded stop working. We keep them for you for
       30 more days if your email is confirmed. Upgrade in that time and they work again with the same settings.</li>

@@ -223,7 +223,7 @@
 
       <h2>1. Engineering <span class="g">Breakdown</span></h2>
       <div class="panel accent">
-        <p style="margin:0">Good DNS APIs avoid half-broken state. <code>POST /v1/subdomains</code> is atomic: bad DNS input never claims the label. Re-claiming your own label returns <code>409 {&quot;owned&quot;:true}</code> so retries stay safe.</p>
+        <p style="margin:0">Good DNS APIs avoid half-broken state. <code>POST /v1/subdomains</code> is atomic: bad DNS input never claims the label. Re-claiming your own label returns <code>409 {&quot;owned&quot;:true}</code> so retries stay safe. Confirm the email of a new account first: names go online only after that.</p>
       </div>
       <div class="panel warn">
         <h3>Common Pitfalls</h3>
@@ -279,7 +279,7 @@
     <span>CLI command</span>
     <button type="button" class="copy-btn">COPY</button>
   </div>
-  <pre><code>agentdomains claim api-bot --email you@example.com --type A --content 203.0.113.10 --json</code></pre>
+  <pre><code>agentdomains claim api-bot --type A --content 203.0.113.10 --json</code></pre>
 </div>
         </div>
         <div class="tab-pane" role="tabpanel" data-pane="curl">
@@ -291,7 +291,7 @@
   <pre><code>curl -X POST https://api.agentdomains.co/v1/subdomains \
   -H &quot;Authorization: Bearer $AGENTDOMAINS_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#39;{&quot;label&quot;:&quot;api-bot&quot;,&quot;email&quot;:&quot;you@example.com&quot;,&quot;type&quot;:&quot;A&quot;,&quot;content&quot;:&quot;203.0.113.10&quot;}&#39;</code></pre>
+  -d &#39;{&quot;label&quot;:&quot;api-bot&quot;,&quot;type&quot;:&quot;A&quot;,&quot;content&quot;:&quot;203.0.113.10&quot;}&#39;</code></pre>
 </div>
         </div>
         <div class="tab-pane" role="tabpanel" data-pane="mcp">
@@ -359,7 +359,7 @@
     <div class="cta-band-copy">
       <span class="eyebrow">30 Days Free · No Card Required</span>
       <h2>Claim your <span class="g">agent domain</span> now</h2>
-      <p>Free for 30 days under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>: one name right away, up to 10 when you confirm your email. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
+      <p>Free for 30 days under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>: claim one name now, then confirm your email to put it online and hold up to 10. Upgrade to Pro for $10/year to keep up to 100 names with visitor stats.</p>
     </div>
     <div class="cta-band-actions">
       <a class="btn" href="/#domain-input" data-umami-event="seo_cta_claim" data-umami-event-location="/dns/programmatic-dns-api">Claim in Browser →</a>

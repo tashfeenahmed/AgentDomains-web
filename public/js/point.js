@@ -204,7 +204,8 @@
         ok.innerHTML = '<p class="fine"><span class="ok"></span></p>';
         ok.querySelector('.ok').textContent = '✓ ' + msg + '. Give it a minute to go live.';
       } catch (ex) {
-        err.textContent = ex.message;
+        // the API's own text is written for agents
+        err.textContent = ex.code === 'email_not_confirmed' ? 'Confirm your email first: open the link we sent you, then press this again.' : ex.message;
       }
       btn.disabled = false; input.disabled = false; btn.textContent = MODES[mode()].btn;
     });

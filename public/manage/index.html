@@ -660,7 +660,7 @@
       renderUsage();
       $('s-email').textContent = who.email ? who.email + (who.email_verified ? '' : ' (not confirmed yet)') : '-';
       let note = '';
-      if (who.email && !who.email_verified) note = 'Confirm the link we emailed you to hold more than one name. Without it, the account and its names are deleted.';
+      if (who.email && !who.email_verified) note = 'Open the link we emailed you to put your name online and to hold more than one. Without it, the account and its names are deleted.';
       if (who.expires_at && !who.email_verified) note += ' Deadline: ' + new Date(who.expires_at * 1000).toLocaleDateString() + '.';
       $('s-note').textContent = note.trim();
       // resend or correct the address while nobody has confirmed it. A session
@@ -705,7 +705,7 @@
         const w = await api('GET', '/v1/whoami', k);
         if (k === key && w.email_verified) {
           renderAccount(w); renderWaiting();
-          $('add-ok').textContent = 'Email confirmed. You can hold ' + cap() + ' names now.';
+          $('add-ok').textContent = 'Email confirmed. Your names can go online now, and you can hold ' + cap() + '.';
           $('add-ok').hidden = false;
         }
       } catch (ex) {}
@@ -758,7 +758,7 @@
       try {
         const r = await api('POST', '/v1/subdomains', key, { label, domain });
         inp.value = '';
-        ok.textContent = (r.fqdn || label + '.' + domain) + ' is yours. Point it somewhere below.';
+        ok.textContent = (r.fqdn || label + '.' + domain) + ' is yours. ' + (isPro() || who.email_verified ? 'Point it somewhere below.' : 'Confirm your email, then point it somewhere below.');
         ok.hidden = false;
         track('manage_name_added', { domain });
         renderAccount(await api('GET', '/v1/whoami', key));

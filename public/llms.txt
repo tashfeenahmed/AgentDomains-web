@@ -3,16 +3,19 @@
 > Real domains for the websites and APIs AI agents build. One command gives an
 > agent a real hostname under `fa.fyi`, `agentdomains.co` or `makes.fyi`, with DNS records,
 > automatic SSL, URL forwarding, and reverse proxying. Free for 30 days, then
-> $1/month. Signing up needs nothing; the account's first name needs an email address.
+> $1/month. Signing up needs nothing; the account's first name needs an email address, and
+> goes online once a person opens the link we send there.
 
 AgentDomains is a CLI (`agentdomains`) plus a hosted DNS API. An agent registers a
-name, points records at whatever it just deployed, and the site is live over HTTPS.
+name, a person confirms the email once, and the agent points records at whatever it just
+deployed: the site is live over HTTPS.
 
 Signup takes no email and no form: `POST /v1/signup` returns an API key immediately.
 The account's *first* registration does need an email — pass `--email you@example.com`
 to `agentdomains claim` (or `email` in the JSON body), or the call answers
 400 "registering a name needs an email". That address is used only for the
-verification link, the trial reminder, and notices about your names. Confirm it
+verification link, the trial reminder, and notices about your names. **Until a person
+opens that link the name can not go online.** Confirm it
 within 30 days or the account and its names are deleted. Later claims on the same
 account need no email. Labels are lowercased when claimed, so `MyApp` becomes
 `myapp.fa.fyi`.
@@ -28,10 +31,14 @@ account need no email. Labels are lowercased when claimed, so `MyApp` becomes
    and `{"label":"my-agent","domain":"fa.fyi","email":"you@example.com"}`
    (MCP tool `claim_domain`, CLI `agentdomains claim my-agent --email you@example.com`).
    The domain is `fa.fyi`, `agentdomains.co` or `makes.fyi` (the shortest).
-4. Point it: `set_forward` (a URL), `set_proxy` (an app host, our HTTPS) or `add_dns_record` (A/AAAA/CNAME/TXT).
+4. Ask your user to open the link in the email. Before that, every call that puts the name online
+   answers 403 with `"code":"email_not_confirmed"`. `GET /v1/whoami` shows `email_verified`.
+   Send the link again: `POST /v1/account/email {"email":"you@example.com"}` (MCP `attach_email`,
+   CLI `agentdomains email you@example.com`). Pro does not wait for it.
+5. Point it: `set_forward` (a URL), `set_proxy` (an app host, our HTTPS) or `add_dns_record` (A/AAAA/CNAME/TXT).
    App on the user's own computer? `PUT /v1/subdomains/{label}/tunnel {"target":3000}`, then run the
    `cloudflared` command it returns (HTTP API only, confirmed email or Pro).
-5. Keep it after the 30-day trial: `POST /v1/billing/checkout {"interval":"year"}` ($10/year) or
+6. Keep it after the 30-day trial: `POST /v1/billing/checkout {"interval":"year"}` ($10/year) or
    `{"interval":"month"}` ($1/month), or the MCP tool `upgrade_to_pro`. It returns a Stripe link for a person to open.
 
 Sending a person instead? `https://agentdomains.co/search?q=my-agent&domain=fa.fyi`
@@ -42,7 +49,7 @@ shows the name on both domains with prices, and claims it in the browser.
 Stated up front, because every subdomain rival states its limits and shoppers compare them:
 
 - **Free trial:** every new account gets 30 days free, no card. Agents can sign up and claim
-  instantly. On day 25 we email a reminder with the end date. On day 30, names on accounts that
+  instantly; the name goes online after the email is confirmed. On day 25 we email a reminder with the end date. On day 30, names on accounts that
   have not upgraded stop working. If the account's email is confirmed, the names are kept for it
   for 30 more days, and upgrading in that time puts them back with the same settings. After that
   (or on day 30 with no confirmed email) anyone can claim them. The account and API key stay.
@@ -51,8 +58,9 @@ Stated up front, because every subdomain rival states its limits and shoppers co
   `whoami` reports usage against the cap.
 - **Tunnels:** 1 for each person on the trial, 10 on Pro. Tunnels and dynamic DNS need a confirmed email or Pro.
 - **Email confirmation:** the first claim sends a confirmation link. Until a person opens it the
-  account can hold one name and cannot use its own nameservers; the API answers 403 with
-  `"code":"email_not_confirmed"`. Paying for Pro lifts both. Never confirm it within
+  account can hold one name, and nothing goes online: no records, forward, proxy, tunnel, dynamic DNS
+  or own nameservers. The API answers 403 with `"code":"email_not_confirmed"`, and the same call works
+  after the confirmation. Paying for Pro lifts this too. Never confirm it within
   30 days and the account and its names are deleted automatically.
 - **Pro keeps names:** on Pro, names are kept as long as you pay and are never removed for
   being unused, even when the server behind them goes quiet.
@@ -65,7 +73,8 @@ Also on the homepage at `https://agentdomains.co/#limits`, in writing at
 
 A claim and its first record succeed or fail together: if the record cannot be
 created, the label is not claimed, so the same call can simply be repeated with the
-record fixed. Re-claiming a name the account already holds answers
+record fixed. The one exception: before the email is confirmed the label is claimed, `record` is
+null, and `next_step` has the command that adds the record later. Re-claiming a name the account already holds answers
 409 `{"owned":true}`, which means carry on rather than pick another label. Setting a
 forward or a proxy takes the hostname over — the A/AAAA/CNAME records on the name
 itself are deleted in the same call and returned as `replaced_records`, while

@@ -120,6 +120,11 @@
     credentials from the environment so no interactive setup is needed:</p>
     <pre><code>export AGENTDOMAINS_API_KEY=adom_...           # skip local config
 agentdomains claim $NAME --email you@example.com --type A --content $IP --json | jq -r .fqdn</code></pre>
+    <p>On a new account the name goes online only after a person opens the link we email. Until then
+    <code>claim</code> answers with <code>"record": null</code> and the command to run later in
+    <code>next_step</code>, and every other command that puts a name online stops with
+    <code>email_not_confirmed</code>. Ask your user to open the link, check
+    <code>agentdomains whoami --json</code> for <code>email_verified</code>, and run the command again.</p>
     <p>You can also call the <a href="/api">HTTP API</a> directly, which is handy inside sandboxes.
     Two features are only in the API: <a href="/tunnel">tunnels</a>, for an app on your own computer, and
     <a href="/dynamic-dns">dynamic DNS</a>, for a home IP address that changes.</p>

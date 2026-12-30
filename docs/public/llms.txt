@@ -3,7 +3,8 @@
 > Documentation for AgentDomains: real domains for the websites and APIs AI agents
 > build. Register a name, set DNS records, get HTTPS by proxy or ACME, forward or
 > proxy it, all from one CLI, the HTTP API, or MCP. Free for 30 days, then $1/month
-> ($10/year) on Pro to keep your names.
+> ($10/year) on Pro to keep your names. A name goes online after a person confirms the
+> account's email, once.
 
 The docs are split by topic: one page per topic, each at its own URL.
 

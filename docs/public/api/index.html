@@ -161,6 +161,8 @@
     </table></div>
     <p>Errors are JSON too, and carry the field that tells them apart:
     <code>409 {"owned":true}</code> means the name is already yours (carry on),
+    <code>403 {"code":"email_not_confirmed"}</code> means a person must open the link we emailed
+    before a name can go online (then send the same request again),
     <code>400</code> means the request was wrong, and an upstream failure is
     <code>503 {"upstream":"cloudflare","retry":…}</code> — <code>retry:true</code> for an
     outage worth coming back to, <code>retry:false</code> for one that needs us to fix
@@ -170,7 +172,11 @@
 KEY=$(curl -s -X POST https://api.agentdomains.co/v1/signup | jq -r .api_key)
 curl -s -X POST https://api.agentdomains.co/v1/subdomains \
   -H "Authorization: Bearer $KEY" \
-  -d '{"label":"myagent","email":"you@example.com","type":"A","content":"203.0.113.10"}'</code></pre>
+  -d '{"label":"myagent","email":"you@example.com"}'
+# open the link in the confirmation email, then:
+curl -s -X POST https://api.agentdomains.co/v1/subdomains/myagent/records \
+  -H "Authorization: Bearer $KEY" \
+  -d '{"type":"A","content":"203.0.113.10"}'</code></pre>
   </main>
 </div>
 <footer class="docfoot">

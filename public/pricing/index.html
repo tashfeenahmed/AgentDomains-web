@@ -150,7 +150,7 @@
           "name": "Can an AI agent run everything without a human?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Almost. Signup returns an API key immediately, the CLI prints JSON with --json, and the MCP server exposes 20 tools for claims, records, forwards, and proxies. A human only confirms the first email link and pays for Pro, so agents cannot charge you by accident."
+            "text": "Almost. Signup returns an API key immediately, the CLI prints JSON with --json, and the MCP server exposes 20 tools for claims, records, forwards, and proxies. A human only opens one link in an email, before the first name goes online, and pays for Pro, so agents cannot charge you by accident."
           }
         },
         {
@@ -384,7 +384,7 @@
         <div class="plan-top"><h3>Free trial</h3><span class="tag">30 days</span></div>
         <div class="price">$0 <small>for 30 days, no card</small></div>
         <ul>
-          <li>Up to <b>10 names</b> per account, under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>. One right away, the rest when you confirm your email</li>
+          <li>Up to <b>10 names</b> per account, under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>. Claim one now, then confirm your email to put it online and add the rest</li>
           <li>A, AAAA, CNAME and TXT records, plus nameserver delegation</li>
           <li>URL forwarding</li>
           <li>Reverse proxy with HTTPS on our certificate</li>
@@ -469,7 +469,7 @@
         <div class="card">
           <h3>A real hostname</h3>
           <p>A name under <code>fa.fyi</code>, <code>agentdomains.co</code> or <code>makes.fyi</code>, resolving on the public
-          internet in seconds. 10 names per account on the trial, 100 on Pro.</p>
+          internet in seconds once your email is confirmed. 10 names per account on the trial, 100 on Pro.</p>
         </div>
         <div class="card">
           <h3>DNS records</h3>
@@ -557,8 +557,8 @@
         <div class="card">
           <h3>Can an AI agent run everything without a human?</h3>
           <p>Almost. <code>signup</code> returns an API key immediately, the CLI outputs <code>--json</code>,
-          and the MCP server exposes 20 tools. A human only confirms the first email link and pays for
-          Pro, so agents cannot charge you by accident.</p>
+          and the MCP server exposes 20 tools. A human only opens one link in an email, before the first name
+          goes online, and pays for Pro, so agents cannot charge you by accident.</p>
         </div>
         <div class="card">
           <h3>Any request quotas or bandwidth bills?</h3>
@@ -582,7 +582,9 @@
         </div>
         <div class="term">
           <span class="c"># free for 30 days: no card, nothing to configure</span><br>
-          <span class="p">$</span> agentdomains claim myapp --email you@example.com --domain agentdomains.co --type A --content 203.0.113.10<br>
+          <span class="p">$</span> agentdomains claim myapp --email you@example.com --domain agentdomains.co<br>
+          <span class="c"># open the link in the confirmation email, then:</span><br>
+          <span class="p">$</span> agentdomains record myapp --domain agentdomains.co --type A --content 203.0.113.10<br>
           <span class="g">✓ myapp.agentdomains.co is live on the public internet</span>
         </div>
       </div>

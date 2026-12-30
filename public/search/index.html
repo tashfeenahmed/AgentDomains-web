@@ -329,7 +329,7 @@
         <button class="btn go" type="submit" id="go" disabled>Add a name first</button>
         <div class="claim-err" id="claim-err" role="alert"></div>
       </form>
-      <p class="fine" id="go-fine">We email you a link to confirm. Already have an account? Add names in <a href="/manage">Manage</a>.</p>
+      <p class="fine" id="go-fine">We email you a link: open it to put your name online. Already have an account? Add names in <a href="/manage">Manage</a>.</p>
     </aside>
   </div>
 
@@ -359,10 +359,13 @@ npx -y agentdomains-mcp       (stdio)
 # returns {"api_key":"adom_..."}
 POST https://api.agentdomains.co/v1/subdomains
 Authorization: Bearer adom_...
-{"label":"my-agent","domain":"fa.fyi","email":"you@example.com"}</pre></div>
+{"label":"my-agent","domain":"fa.fyi","email":"you@example.com"}
+# online after a person opens the link in the email</pre></div>
         <div><p class="agents-h">4. CLI</p>
 <pre data-agent-snip="cli">agentdomains signup
-agentdomains claim my-agent --email you@example.com</pre></div>
+agentdomains claim my-agent --email you@example.com
+# a person opens the link in the email,
+# then the name can go online</pre></div>
       </div>
       <p class="fine">Pay with <code>POST /v1/billing/checkout {"interval":"year"}</code> or the <code>upgrade_to_pro</code> tool. A person opens the Stripe link it returns.</p>
     </div>
@@ -476,8 +479,8 @@ agentdomains claim my-agent --email you@example.com</pre></div>
   function fillAgentSnips(l, d) {
     const snip = k => document.querySelector(`[data-agent-snip="${k}"]`);
     snip('check').textContent = `GET https://api.agentdomains.co/v1/available?label=${l}&domain=${d}\n# {"reason":"available"} or {"reason":"taken"}`;
-    snip('http').textContent = `POST https://api.agentdomains.co/v1/signup\n# returns {"api_key":"adom_..."}\nPOST https://api.agentdomains.co/v1/subdomains\nAuthorization: Bearer adom_...\n{"label":"${l}","domain":"${d}","email":"you@example.com"}`;
-    snip('cli').textContent = `agentdomains signup\nagentdomains claim ${l} --email you@example.com` + (d === 'fa.fyi' ? '' : ` --domain ${d}`);
+    snip('http').textContent = `POST https://api.agentdomains.co/v1/signup\n# returns {"api_key":"adom_..."}\nPOST https://api.agentdomains.co/v1/subdomains\nAuthorization: Bearer adom_...\n{"label":"${l}","domain":"${d}","email":"you@example.com"}\n# online after a person opens the link in the email`;
+    snip('cli').textContent = `agentdomains signup\nagentdomains claim ${l} --email you@example.com` + (d === 'fa.fyi' ? '' : ` --domain ${d}`) + '\n# a person opens the link in the email,\n# then the name can go online';
   }
 
   // ---------- results ----------
@@ -582,11 +585,11 @@ agentdomains claim my-agent --email you@example.com</pre></div>
     const names = n === 1 ? '1 name' : n + ' names';
     go.textContent = n === 0 ? 'Add a name first' : t === 'trial' ? `Claim ${names} free` : `Claim ${names} and pay ${t === 'year' ? '$10' : '$1'}`;
     $('go-fine').innerHTML = t === 'trial'
-      ? 'No card needed. We email you a link to confirm. Already have an account? <a href="/manage" data-to-manage>Add the names there</a>.'
+      ? 'No card needed. We email you a link: open it to put your name online. Already have an account? <a href="/manage" data-to-manage>Add the names there</a>.'
       : 'We claim your names, show your API key, then you pay on Stripe. Already have an account? <a href="/manage" data-to-manage>Add the names there</a>.';
     const rest = n === 2 ? 'the other one' : `the other ${n - 1}`;
     $('cart-note').textContent = n < 2 ? 'One price covers every name on your account, up to 100.'
-      : t === 'trial' ? `You get the first name now, and ${rest} when you confirm your email.`
+      : t === 'trial' ? `You claim the first name now, and ${rest} when you confirm your email.`
       : `You get the first name now, and ${rest} right after you pay.`;
     const bar = $('cart-bar');
     bar.hidden = n === 0 || !$('done').hidden;
@@ -686,13 +689,13 @@ agentdomains claim my-agent --email you@example.com</pre></div>
 
       <div class="done-card">
         <h3><span class="num">${paid ? 3 : 2}</span>Check your inbox</h3>
-        <p>We sent a link to <b>${esc(email)}</b>. Confirm it within <b>${esc(days)} days</b>, or the names and the account are deleted.</p>
+        <p>We sent a link to <b>${esc(email)}</b>. ${paid ? '' : `Open it to put your ${n + w === 1 ? 'name' : 'names'} online. `}Confirm within <b>${esc(days)} days</b>, or the names and the account are deleted.</p>
         ${w && !paid ? `<p id="wait-note">Then we add your ${wNames}. Keep this page open, or open <a href="/manage">Manage</a> later.</p>` : ''}
       </div>
 
       <div class="done-card">
         <h3><span class="num">${paid ? 4 : 3}</span>Point ${n === 1 ? 'it' : 'a name'} somewhere</h3>
-        <p>Send it to a URL, your server's IP, or the host your app runs on.</p>
+        <p>${paid ? 'When you have paid' : 'When you have confirmed your email'}, send it to a URL, your server's IP, or the host your app runs on.</p>
         <label class="which" id="which-l"${n > 1 ? '' : ' hidden'}>Name: <select id="which">${whichOpts()}</select></label>
         <div id="point-slot"></div>
         <p class="fine">Change it later or see all your names in <a href="/manage">Manage</a> with your key. Or use the CLI:</p>

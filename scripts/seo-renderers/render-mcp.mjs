@@ -223,7 +223,7 @@ export function buildMcpPages() {
       },
       {
         q: `How much does it cost to claim domains from ${c.name}?`,
-        a: 'Start with a 30-day free trial, no card: one name right away, and up to 10 when you confirm your email. Pro costs $10/yr or $1/mo for up to 100 names.',
+        a: 'Start with a 30-day free trial, no card: claim one name now, then confirm your email to put it online and hold up to 10. Pro costs $10/yr or $1/mo for up to 100 names.',
       },
     ];
 
