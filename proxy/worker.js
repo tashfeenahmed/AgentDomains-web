@@ -17,7 +17,9 @@
 //
 // Origin lookup order: (1) pinned ORIGINS var, (2) the resolve endpoint on the
 // API (edge-cached). The pinned map lets a host be proxied before the API knows
-// about it (bootstrap/testing).
+// about it (bootstrap/testing). The lookup names a customer's own server, so the
+// API answers it only to us: the EDGE_SECRET Worker secret, the same value as
+// AGENTDOMAINS_EDGE_SECRET on the server, says that it is us asking.
 
 const API = "https://api.agentdomains.co";
 const RESOLVE_TTL = 60; // seconds to edge-cache a host's origin
@@ -25,6 +27,12 @@ const RESOLVE_TTL = 60; // seconds to edge-cache a host's origin
 // Sentinel for "we could not ask the API" (network error / non-404 failure).
 // Distinct from null, which is a CONFIRMED 404 from the API. Never cached.
 const UNRESOLVED = Symbol("unresolved");
+
+// Names that only mean something inside one network, and IP addresses. The API
+// refuses them as an origin; this is the second check, at the fetch. A name that
+// RESOLVES to a private address needs no check here: Cloudflare refuses that fetch
+// itself, with a 530 (developers.cloudflare.com/workers/runtime-apis/fetch).
+const LOCAL_NAME = /(^|\.)(localhost|local|internal)\.?$|^[\d.]+$|[:[]/i;
 
 // Headers that must not be forwarded verbatim between hops.
 const HOP_BY_HOP = new Set([
@@ -85,7 +93,7 @@ export default {
     if (origin === UNRESOLVED) {
       return upstreamUnavailable(host);
     }
-    if (!origin) {
+    if (!origin || LOCAL_NAME.test(origin)) {
       return notFound(host);
     }
 
@@ -157,11 +165,13 @@ async function resolveOrigin(host, env, ctx) {
     return body.__miss ? null : body.origin;
   }
 
+  const headers = { Accept: "application/json" };
+  if (env.EDGE_SECRET) headers["X-AgentDomains-Edge"] = env.EDGE_SECRET;
   let resp;
   try {
     resp = await fetch(
       `${API}/v1/proxy/resolve?host=${encodeURIComponent(host)}`,
-      { headers: { Accept: "application/json" } }
+      { headers }
     );
   } catch {
     return UNRESOLVED;

@@ -100,6 +100,15 @@ to bind a route to a script that is not there.
 (cd api-proxy && npx wrangler secret put ORIGIN)   # e.g. http://origin.example
 ```
 
+`proxy` and `mcp` prove to the API that they are ours with one shared value, the same
+as `AGENTDOMAINS_EDGE_SECRET` on the API server. Without it they work, but all
+visitors of the hosted MCP server share one sign-up limit:
+
+```bash
+(cd proxy && npx wrangler secret put EDGE_SECRET)
+(cd mcp   && npx wrangler secret put EDGE_SECRET)
+```
+
 ### Never answer with a bare 502 from the origin
 
 Cloudflare replaces an origin `502` with its own branded HTML error page. The body the

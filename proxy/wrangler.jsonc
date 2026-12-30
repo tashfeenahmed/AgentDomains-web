@@ -9,6 +9,8 @@
   // Cloudflare API when a reverse-proxy is set up, and removes it on teardown.
   // So this Worker only ever runs for hostnames that are genuinely proxies.
   "workers_dev": false,
+  // Needs the EDGE_SECRET Worker secret (wrangler secret put EDGE_SECRET), the same
+  // value as AGENTDOMAINS_EDGE_SECRET on the API server.
   // Pro visitor stats (see recordVisit in worker.js).
   "analytics_engine_datasets": [{ "binding": "VISITS", "dataset": "agentdomains_visits" }],
   "d1_databases": [{ "binding": "VISITS_DB", "database_name": "agentdomains-visits", "database_id": "af37105b-d922-4897-9627-cd48022ccbd7" }],

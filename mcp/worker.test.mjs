@@ -71,3 +71,41 @@ test("visits worker requires Bearer prefix on Authorization header", async () =>
   );
   assert.equal(res.status, 401);
 });
+
+async function signupHeaders(env, inbound) {
+  let sent;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => {
+    sent = new Headers(init.headers);
+    return new Response(JSON.stringify({ api_key: "adom_test" }), { status: 201 });
+  };
+  try {
+    await worker.fetch(
+      new Request("https://mcp.agentdomains.co/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...inbound },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "signup", arguments: {} } }),
+      }),
+      { API_BASE: "https://api.example.test", ...env },
+    );
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  return sent;
+}
+
+test("names the visitor to the API, with the secret that proves it is us", async () => {
+  // A visitor can not choose who they are: their own copies of the headers are dropped.
+  const inbound = {
+    "CF-Connecting-IP": "203.0.113.5",
+    "X-AgentDomains-Visitor-IP": "198.51.100.1",
+    "X-AgentDomains-Edge": "guess",
+  };
+  const sent = await signupHeaders({ EDGE_SECRET: "s3cret" }, inbound);
+  assert.equal(sent.get("X-AgentDomains-Edge"), "s3cret");
+  assert.equal(sent.get("X-AgentDomains-Visitor-IP"), "203.0.113.5");
+
+  const without = await signupHeaders({}, inbound);
+  assert.equal(without.has("X-AgentDomains-Edge"), false);
+  assert.equal(without.has("X-AgentDomains-Visitor-IP"), false);
+});
