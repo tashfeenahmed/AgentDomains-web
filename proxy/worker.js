@@ -29,10 +29,27 @@ const RESOLVE_TTL = 60; // seconds to edge-cache a host's origin
 const UNRESOLVED = Symbol("unresolved");
 
 // Names that only mean something inside one network, and IP addresses. The API
-// refuses them as an origin; this is the second check, at the fetch. A name that
-// RESOLVES to a private address needs no check here: Cloudflare refuses that fetch
-// itself, with a 530 (developers.cloudflare.com/workers/runtime-apis/fetch).
+// refuses them as an origin; this is the second check, at the fetch.
 const LOCAL_NAME = /(^|\.)(localhost|local|internal)\.?$|^[\d.]+$|[:[]/i;
+
+// The API also refuses a name that leads to a private address or to one of our own
+// servers and sites, but a name can change after it was saved. So we look it up
+// again here, before the fetch. Our own sites stop networks that send abuse, and a
+// request from this Worker has Cloudflare's address, which they never stop.
+//
+// Our servers and sites are in the OWN_TARGETS Worker secret, the same value as
+// AGENTDOMAINS_OWN_TARGETS on the API server: IP addresses, CIDR ranges and domain
+// names (each with everything below it), separated by commas.
+const DNS = "https://cloudflare-dns.com/dns-query";
+const DNS_TIMEOUT_MS = 3000;
+const CHECK_TTL = 60; // seconds that a good answer counts
+const NOT_PUBLIC = [
+  "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16", "172.16.0.0/12",
+  "192.168.0.0/16", "198.18.0.0/15", "224.0.0.0/3",
+  "2002::/16", // wraps an IPv4 address, which could be a private one
+].map(toRange);
+const MAPPED = toRange("::ffff:0:0/96"); // IPv4
+const PUBLIC_V6 = toRange("2000::/3");
 
 // Headers that must not be forwarded verbatim between hops.
 const HOP_BY_HOP = new Set([
@@ -96,6 +113,9 @@ export default {
     if (!origin || LOCAL_NAME.test(origin)) {
       return notFound(host);
     }
+    const leads = await whereItLeads(origin, env, ctx);
+    if (leads === "refused") return notFound(host);
+    if (leads !== "ok") return badGateway(host, origin);
 
     // Build the upstream URL: same path+query, but at the origin host over HTTPS.
     // Setting the hostname makes fetch() use the origin for both SNI and the Host
@@ -118,7 +138,7 @@ export default {
         method: request.method,
         headers: reqHeaders,
         body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
-        redirect: "manual",
+        redirect: "manual", // the visitor follows it, never this Worker: its target is not checked
       });
     } catch (e) {
       return badGateway(host, origin, e);
@@ -143,6 +163,89 @@ export default {
     });
   },
 };
+
+// whereItLeads looks origin up and returns "ok", "refused" (a private address, or one
+// of our own servers or sites) or "unknown" (no answer, so there is nothing to fetch).
+async function whereItLeads(origin, env, ctx) {
+  const own = ownTargets(env);
+  if (own.names.some((name) => isUnder(origin, name))) return "refused";
+  const cache = caches.default;
+  const cacheKey = new Request(`https://proxy-cache.agentdomains.internal/checked/${encodeURIComponent(origin)}`);
+  if (await cache.match(cacheKey)) return "ok";
+
+  let answers;
+  try {
+    answers = (await Promise.all([lookUp(origin, "A"), lookUp(origin, "AAAA")])).flat();
+  } catch {
+    return "unknown";
+  }
+  const ips = answers.filter((a) => a.type === 1 || a.type === 28).map((a) => toBits(a.data));
+  const names = answers.filter((a) => a.type === 5).map((a) => a.data); // CNAMEs on the way
+  if (!ips.length) return "unknown";
+  if (ips.some((ip) => !isPublic(ip) || own.ranges.some((r) => inRange(ip, r)))) return "refused";
+  if (names.some((n) => own.names.some((name) => isUnder(n, name)))) return "refused";
+  ctx.waitUntil(cache.put(cacheKey, new Response("ok", { headers: { "Cache-Control": `max-age=${CHECK_TTL}` } })));
+  return "ok";
+}
+
+async function lookUp(name, type) {
+  const resp = await fetch(`${DNS}?name=${encodeURIComponent(name)}&type=${type}`, {
+    headers: { Accept: "application/dns-json" },
+    signal: AbortSignal.timeout(DNS_TIMEOUT_MS),
+  });
+  if (!resp.ok) throw new Error(`DNS answered ${resp.status}`);
+  const { Status, Answer = [] } = await resp.json();
+  if (Status !== 0 && Status !== 3) throw new Error(`DNS status ${Status}`); // 3: no such name
+  return Answer;
+}
+
+function ownTargets(env) {
+  const own = { ranges: [], names: [] };
+  for (const item of (env.OWN_TARGETS || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean)) {
+    const range = toRange(item);
+    if (range) own.ranges.push(range);
+    else own.names.push(item);
+  }
+  return own;
+}
+
+const bare = (name) => name.toLowerCase().replace(/\.$/, "");
+const isUnder = (host, name) => bare(host) === bare(name) || bare(host).endsWith(`.${bare(name)}`);
+
+// toBits reads an IP address as one 128-bit number, IPv4 as ::ffff:a.b.c.d. Null: not an address.
+function toBits(text) {
+  let ip = String(text);
+  const v4 = /^(.*:)?(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
+  if (v4) {
+    const [a, b, c, d] = v4.slice(2).map(Number);
+    if (Math.max(a, b, c, d) > 255) return null;
+    ip = `${v4[1] || "::ffff:"}${(a * 256 + b).toString(16)}:${(c * 256 + d).toString(16)}`;
+  }
+  const halves = ip.split("::");
+  const [head, tail] = halves.map((half) => (half ? half.split(":") : []));
+  const missing = 8 - head.length - (tail ? tail.length : 0);
+  if (halves.length > 2 || (tail ? missing < 1 : missing !== 0)) return null;
+  const groups = tail ? [...head, ...Array(missing).fill("0"), ...tail] : head;
+  if (!groups.every((g) => /^[0-9a-f]{1,4}$/i.test(g))) return null;
+  return groups.reduce((bits, g) => (bits << 16n) | BigInt(`0x${g}`), 0n);
+}
+
+// toRange reads "address" or "address/length". Null: not a range.
+function toRange(text) {
+  const [ip, length] = text.split("/");
+  const bits = toBits(ip);
+  if (bits === null) return null;
+  const all = ip.includes(":") ? 128 : 32;
+  return { bits, drop: BigInt(all - (length === undefined ? all : Number(length))) };
+}
+
+function inRange(bits, range) {
+  return bits >> range.drop === range.bits >> range.drop;
+}
+
+function isPublic(bits) {
+  return bits !== null && (inRange(bits, MAPPED) || inRange(bits, PUBLIC_V6)) && !NOT_PUBLIC.some((r) => inRange(bits, r));
+}
 
 // resolveOrigin returns the backend hostname for a public host, or null.
 async function resolveOrigin(host, env, ctx) {

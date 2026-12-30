@@ -109,6 +109,14 @@ visitors of the hosted MCP server share one sign-up limit:
 (cd mcp   && npx wrangler secret put EDGE_SECRET)
 ```
 
+`proxy` never fetches one of our own servers or sites. They are in one more secret, the same
+value as `AGENTDOMAINS_OWN_TARGETS` on the API server. This repository is public, so the value
+does not belong in here:
+
+```bash
+(cd proxy && npx wrangler secret put OWN_TARGETS)   # e.g. 203.0.113.7,2001:db8:7::/64,our-site.example
+```
+
 ### Never answer with a bare 502 from the origin
 
 Cloudflare replaces an origin `502` with its own branded HTML error page. The body the
