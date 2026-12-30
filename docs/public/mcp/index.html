@@ -185,8 +185,8 @@ curl -s https://mcp.agentdomains.co \
       <tr><td><code>check_availability</code></td><td><code>GET /v1/available</code></td><td>Is a label free? No key required</td></tr>
       <tr><td><code>signup</code></td><td><code>POST /v1/signup</code></td><td>Create an account with a 30-day free trial; the key is shown once. No key required</td></tr>
       <tr><td><code>whoami</code></td><td><code>GET /v1/whoami</code></td><td>Account state, email, quota, usage, trial days left</td></tr>
-      <tr><td><code>attach_email</code></td><td><code>POST /v1/account/email</code></td><td>Attach an email and send its verification link</td></tr>
-      <tr><td><code>claim_domain</code></td><td><code>POST /v1/subdomains</code></td><td>Register a name, optionally with a first record. On the trial, names last until day 30 unless you upgrade</td></tr>
+      <tr><td><code>attach_email</code></td><td><code>POST /v1/account/email</code></td><td>Attach an email and send its verification link. A name goes online only after a person opens it</td></tr>
+      <tr><td><code>claim_domain</code></td><td><code>POST /v1/subdomains</code></td><td>Register a name, optionally with a first record (added once the email is confirmed). On the trial, names last until day 30 unless you upgrade</td></tr>
       <tr><td><code>list_domains</code></td><td><code>GET /v1/subdomains</code></td><td>List every name on the account</td></tr>
       <tr><td><code>get_domain</code></td><td><code>GET /v1/subdomains/{label}</code></td><td>One name, its records and forward/proxy state</td></tr>
       <tr><td><code>delete_domain</code></td><td><code>DELETE /v1/subdomains/{label}</code></td><td><span class="pill">destructive</span> Delete a name and all its records</td></tr>

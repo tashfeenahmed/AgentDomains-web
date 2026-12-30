@@ -208,8 +208,7 @@ export function buildGuidePages() {
       g.mode === 'record'
         ? `agentdomains record ${g.defaultLabel} --type A --content ${g.defaultOrigin}`
         : g.mode === 'tunnel'
-          ? `# open the link in the confirmation email, then:
-curl -X PUT https://api.agentdomains.co/v1/subdomains/${g.defaultLabel}/tunnel \\
+          ? `curl -X PUT https://api.agentdomains.co/v1/subdomains/${g.defaultLabel}/tunnel \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" -d '{"target":3000}'
 # the answer has the cloudflared command to run`
         : g.mode === 'forward'
@@ -219,6 +218,7 @@ curl -X PUT https://api.agentdomains.co/v1/subdomains/${g.defaultLabel}/tunnel \
     const cli3 = [
       'agentdomains signup',
       `agentdomains claim ${g.defaultLabel} --email you@example.com`,
+      '# open the link in the confirmation email, then:',
       step3,
     ].join('\n');
 
@@ -411,7 +411,7 @@ curl -X PUT https://api.agentdomains.co/v1/subdomains/${g.defaultLabel}/tunnel \
             name: `Point an AgentDomains hostname at ${g.name}`,
             step: [
               { '@type': 'HowToStep', name: 'Create account', text: 'Run agentdomains signup to get a free API key.' },
-              { '@type': 'HowToStep', name: 'Claim subdomain', text: `Run agentdomains claim ${g.defaultLabel} --email you@example.com.` },
+              { '@type': 'HowToStep', name: 'Claim subdomain', text: `Run agentdomains claim ${g.defaultLabel} --email you@example.com. Then open the link in the confirmation email.` },
               { '@type': 'HowToStep', name: `Connect ${g.name}`, text: `Run ${step3}.` },
             ],
           },

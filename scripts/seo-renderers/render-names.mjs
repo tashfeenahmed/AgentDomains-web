@@ -40,7 +40,7 @@ function renderClaimFlowSvg(sampleLabel, titleText) {
     <rect x="316" y="18" width="246" height="106" rx="14" fill="#00CC74"/>
     <rect x="330" y="30" width="64" height="20" rx="5" fill="#0B1310"/>
     <text x="362" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#00CC74">STEP 02</text>
-    <text x="330" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Claim in 1 Command</text>
+    <text x="330" y="76" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" fill="#0B1310">Claim, Confirm Email</text>
     <text x="330" y="96" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">agentdomains claim ${esc(lbl)}</text>
     <text x="330" y="110" font-family="JetBrains Mono,monospace" font-size="10" fill="#0B1310">--email you@example.com</text>
 
@@ -91,13 +91,17 @@ function renderNicheRoutingGuide(cat) {
             useCaseLabel: 'Live Demo Shipping Blueprint',
             rule1: `Pick a short ${cat.name} label like \`${l0}.fa.fyi\` so visitors can type it from slides, chat links, or QR codes.`,
             rule2: `Start with \`agentdomains forward\` while your preview URL moves between hosts. Switch to \`agentdomains proxy\` to keep your hostname in the address bar.`,
-            rule3: `Claim a name free for 30 days with no card, and up to 10 when you confirm your email. Move active builds to Pro ($10/year for 100 names).`,
+            rule3: `Claim a name free for 30 days with no card. Confirm your email to put it online and hold up to 10. Move active builds to Pro ($10/year for 100 names).`,
           };
 
   const cmdSample =
     bucket === 'Dev & Infra'
-      ? `agentdomains claim ${l0} --email you@example.com --type A --content ${bucketConfig.originA}`
-      : `agentdomains claim ${l0} --email you@example.com && agentdomains proxy ${l0} ${bucketConfig.originA}`;
+      ? `agentdomains claim ${l0} --email you@example.com
+# open the link in the confirmation email, then:
+agentdomains record ${l0} --type A --content ${bucketConfig.originA}`
+      : `agentdomains claim ${l0} --email you@example.com
+# open the link in the confirmation email, then:
+agentdomains proxy ${l0} ${bucketConfig.originA}`;
 
   return `<section aria-labelledby="routing-guide-heading">
   <h2 id="routing-guide-heading">How to name &amp; route <span class="g">${esc(cat.name)}</span></h2>
@@ -153,7 +157,7 @@ export function buildNamesPages() {
     },
     {
       q: 'How many names can I claim on one account?',
-      a: 'The 30-day trial needs no card: one name right away, and up to 10 when you confirm your email. Upgrade to Pro ($10/yr) for up to 100 names.',
+      a: 'The 30-day trial needs no card: claim one name now, then confirm your email to put it online and hold up to 10. Upgrade to Pro ($10/yr) for up to 100 names.',
     },
   ];
 

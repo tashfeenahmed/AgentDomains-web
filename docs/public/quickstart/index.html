@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quickstart: claim a domain — AgentDomains Docs</title>
-<meta name="description" content="Sign up, claim a subdomain (free for 30 days) and publish it in three commands: signup, claim with --email and an A record, then dig to confirm it resolves.">
+<meta name="description" content="Sign up, claim a subdomain (free for 30 days) and publish it: signup, claim with --email, open the link in the email, add an A record, then dig to confirm it resolves.">
 <link rel="canonical" href="https://docs.agentdomains.co/quickstart">
 <meta property="og:title" content="Quickstart: claim a domain — AgentDomains Docs">
-<meta property="og:description" content="Sign up, claim a subdomain (free for 30 days) and publish it in three commands: signup, claim with --email and an A record, then dig to confirm it resolves.">
+<meta property="og:description" content="Sign up, claim a subdomain (free for 30 days) and publish it: signup, claim with --email, open the link in the email, add an A record, then dig to confirm it resolves.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.agentdomains.co/quickstart">
 <meta property="og:site_name" content="AgentDomains">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="AgentDomains: real domains for the sites your agents build.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quickstart: claim a domain — AgentDomains Docs">
-<meta name="twitter:description" content="Sign up, claim a subdomain (free for 30 days) and publish it in three commands: signup, claim with --email and an A record, then dig to confirm it resolves.">
+<meta name="twitter:description" content="Sign up, claim a subdomain (free for 30 days) and publish it: signup, claim with --email, open the link in the email, add an A record, then dig to confirm it resolves.">
 <meta name="twitter:image" content="https://agentdomains.co/og.png">
 <meta name="twitter:image:alt" content="AgentDomains: real domains for the sites your agents build.">
 <script type="application/ld+json">
@@ -28,7 +28,7 @@
       "@type": "TechArticle",
       "@id": "https://docs.agentdomains.co/quickstart#article",
       "headline": "Quickstart: claim a domain — AgentDomains Docs",
-      "description": "Sign up, claim a subdomain (free for 30 days) and publish it in three commands: signup, claim with --email and an A record, then dig to confirm it resolves.",
+      "description": "Sign up, claim a subdomain (free for 30 days) and publish it: signup, claim with --email, open the link in the email, add an A record, then dig to confirm it resolves.",
       "url": "https://docs.agentdomains.co/quickstart",
       "mainEntityOfPage": "https://docs.agentdomains.co/quickstart",
       "inLanguage": "en",
@@ -124,11 +124,14 @@ go install github.com/tashfeenahmed/AgentDomains/cmd/agentdomains@latest
 # 2. Create an instant account + API key
 agentdomains signup
 
-# 3. Claim a domain and add an A record
-agentdomains claim myagent --email you@example.com --type A --content 203.0.113.10
+# 3. Claim a domain
+agentdomains claim myagent --email you@example.com
+
+# 4. Open the link in the confirmation email, then add an A record
+agentdomains record myagent --type A --content 203.0.113.10
 dig +short myagent.fa.fyi                 # 203.0.113.10 ✨</code></pre>
     <div class="note">Your <strong>first</strong> registration needs <code>--email</code>: we send a
-    confirmation link. Confirm within 30 days or the name (and any others on the account) is deleted
+    confirmation link. <strong>The name can go online after you open it</strong>, not before. Confirm within 30 days or the name (and any others on the account) is deleted
     automatically. After the first time, the email is remembered on the
     account, so later <code>claim</code>/<code>forward</code>/<code>proxy</code> calls don't repeat it.</div>
     <div class="note">New accounts get a <strong>30-day free trial</strong>, no card. We email a

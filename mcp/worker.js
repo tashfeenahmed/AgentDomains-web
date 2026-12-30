@@ -128,6 +128,11 @@ const ANNOTATIONS = {
   manage_billing: { title: "Get a billing portal link", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
 };
 
+// Said by every tool that puts a name online.
+const CONFIRM_FIRST =
+  " Needs a confirmed account email (or Pro): before that it answers 403 with code email_not_confirmed and " +
+  "changes nothing online. Ask the user to open the link in their inbox, then make the same call again.";
+
 // Tools that need no key never advertise api_key.
 const NO_KEY_TOOLS = new Set(["check_availability", "signup"]);
 const apiKeyProp = {
@@ -161,7 +166,8 @@ const TOOLS = [
       "immediately (save it to ~/.agentdomains/config.json or set AGENTDOMAINS_API_KEY) or the account is lost. " +
       "If this MCP connection has no Authorization header configured, pass the key as the 'api_key' argument " +
       "on every later tool call. " +
-      "The account is provisional: attach and confirm an email within 30 days (see the attach_email tool) or " +
+      "The account is provisional: it can claim one name at once, but the name goes online only after a human " +
+      "confirms the account's email. Attach and confirm an email within 30 days (see the attach_email tool) or " +
       "it is deleted along with its domains. Every new account gets a 30-day free trial with no card: on day 30, " +
       "names on an account that has not upgraded to Pro ($10/year or $1/month, see upgrade_to_pro) stop " +
       "working. With a confirmed email they are kept for the account for 30 more days, and an upgrade puts them " +
@@ -186,7 +192,8 @@ const TOOLS = [
     name: "attach_email",
     description:
       "Attach an email address to the account and send it a verification link. A human must click that link " +
-      "within 30 days or the provisional account and its domains are deleted. Use this right after signup.",
+      "before the account's name can go online, and within 30 days or the provisional account and its domains are " +
+      "deleted. Use this right after signup, and again to send the link once more.",
     inputSchema: {
       type: "object",
       properties: {
@@ -202,12 +209,13 @@ const TOOLS = [
       "Register a subdomain (label.fa.fyi, label.agentdomains.co or label.makes.fyi) on this account, optionally creating its " +
       "first DNS record in the same call. An email is required the first time an account registers a name: pass " +
       "'email' here or call attach_email first; the name is reaped if that email is not confirmed within 30 days. " +
-      "Until the email is confirmed (or the account is on Pro) an account can hold ONE name: a second claim answers " +
-      "403 with code email_not_confirmed. Then ask the user to open the link in their inbox, and claim again. " +
+      "Until the email is confirmed (or the account is on Pro) an account can hold ONE name and nothing goes " +
+      "online: the name is claimed, 'record' is null, and 'next_step' says what to do. A second claim answers " +
+      "403 with code email_not_confirmed. Ask the user to open the link in their inbox, then call again. " +
       "On the 30-day free trial, names last until the trial ends ('trial_ends_at' in the response) unless the " +
       "account upgrades to Pro; tell the user that date. " +
-      "Returns the fqdn and, when a record was requested, the created record. The claim and its first record " +
-      "succeed or fail together: if the record is malformed (400) or the provider refuses it (503) the label is " +
+      "Returns the fqdn and, when a record was requested, the created record. On a confirmed account the claim " +
+      "and its first record succeed or fail together: if the record is malformed (400) or the provider refuses it (503) the label is " +
       "NOT claimed, so fix the record and call again. Re-claiming a name this account already holds answers " +
       "409 with owned:true: that means carry on using it, not pick another label.",
     inputSchema: {
@@ -297,7 +305,8 @@ const TOOLS = [
       "point at another hostname, or TXT for verification strings. Adding a record does not replace existing " +
       "ones; use delete_record to remove a single one. Refused with a 409 while the label carries a forward or " +
       "a proxy (they own the hostname) — call remove_forward or remove_proxy first, or add the record on a " +
-      "sub-label via 'host', which is a different hostname and unaffected.",
+      "sub-label via 'host', which is a different hostname and unaffected." +
+      CONFIRM_FIRST,
     inputSchema: {
       type: "object",
       properties: {
@@ -353,7 +362,8 @@ const TOOLS = [
       "Publish a Let's Encrypt DNS-01 challenge: creates a TXT record at _acme-challenge.<label>.<domain> with " +
       "the token your ACME client printed. Use this to get a certificate without exposing port 80 (for example " +
       "for a wildcard cert, or a host behind NAT). DNS propagates within seconds, then tell your ACME client to " +
-      "continue. For a normal public web server, HTTP-01 validation needs no DNS record at all.",
+      "continue. For a normal public web server, HTTP-01 validation needs no DNS record at all." +
+      CONFIRM_FIRST,
     inputSchema: {
       type: "object",
       properties: {
@@ -381,7 +391,8 @@ const TOOLS = [
       "A forward TAKES OVER the hostname: any A/AAAA/CNAME record on the label itself is deleted as part of this " +
       "call and returned in 'replaced_records' — report those to the user, since the name no longer points where " +
       "it did. Records on a sub-label (www.myapp.makes.fyi) and TXT records are untouched. If the forward fails " +
-      "to come up the replaced records are restored, with new ids.",
+      "to come up the replaced records are restored, with new ids." +
+      CONFIRM_FIRST,
     inputSchema: {
       type: "object",
       properties: {
@@ -435,7 +446,8 @@ const TOOLS = [
       "the hostname: A/AAAA/CNAME records on the label itself are deleted and returned in 'replaced_records', " +
       "while sub-label and TXT records are untouched. A proxy and a forward are mutually exclusive on one label. " +
       "Caveat: apps that hardcode their own hostname (OAuth callbacks especially) may need your new hostname " +
-      "registered on their side.",
+      "registered on their side." +
+      CONFIRM_FIRST,
     inputSchema: {
       type: "object",
       properties: {

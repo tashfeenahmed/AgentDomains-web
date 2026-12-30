@@ -444,12 +444,12 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: '203.0.113.10',
     summary: 'Opening a hostname before claiming it caches NXDOMAIN. That can hide your new record for minutes.',
-    explanation: 'RFC 2308 lets resolvers cache NXDOMAIN ("not found") replies using the zone SOA timer. Claim your name and add records before opening the URL in a browser.',
-    cli: 'agentdomains claim myapp --email you@example.com --type A --content 203.0.113.10',
+    explanation: 'RFC 2308 lets resolvers cache NXDOMAIN ("not found") replies using the zone SOA timer. Claim your name, confirm your email and add records before opening the URL in a browser.',
+    cli: 'agentdomains claim myapp --email you@example.com\n# open the link in the confirmation email, then:\nagentdomains record myapp --type A --content 203.0.113.10',
     curl: `curl -X POST https://api.agentdomains.co/v1/subdomains \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"label":"myapp","email":"you@example.com","type":"A","content":"203.0.113.10"}'`,
+  -d '{"label":"myapp","type":"A","content":"203.0.113.10"}'`,
     mcpTool: 'claim_domain',
     mcpArgs: { label: 'myapp', email: 'you@example.com', type: 'A', content: '203.0.113.10' },
     pitfalls: [
@@ -526,12 +526,12 @@ export const DNS_TOPICS = [
     defaultHost: '@',
     defaultValue: '203.0.113.10',
     summary: 'Design patterns for idempotent agent DNS automation: atomic claim+record, 409 `owned:true` handling, and clean teardown.',
-    explanation: 'Good DNS APIs avoid half-broken state. `POST /v1/subdomains` is atomic: bad DNS input never claims the label. Re-claiming your own label returns `409 {"owned":true}` so retries stay safe.',
-    cli: 'agentdomains claim api-bot --email you@example.com --type A --content 203.0.113.10 --json',
+    explanation: 'Good DNS APIs avoid half-broken state. `POST /v1/subdomains` is atomic: bad DNS input never claims the label. Re-claiming your own label returns `409 {"owned":true}` so retries stay safe. Confirm the email of a new account first: names go online only after that.',
+    cli: 'agentdomains claim api-bot --type A --content 203.0.113.10 --json',
     curl: `curl -X POST https://api.agentdomains.co/v1/subdomains \\
   -H "Authorization: Bearer $AGENTDOMAINS_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"label":"api-bot","email":"you@example.com","type":"A","content":"203.0.113.10"}'`,
+  -d '{"label":"api-bot","type":"A","content":"203.0.113.10"}'`,
     mcpTool: 'claim_domain',
     mcpArgs: { label: 'api-bot', email: 'you@example.com', type: 'A', content: '203.0.113.10' },
     pitfalls: [

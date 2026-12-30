@@ -75,7 +75,7 @@
           "price": "0",
           "priceCurrency": "USD",
           "url": "https://agentdomains.co/pricing",
-          "description": "30-day free trial with all features and no card: one name right away, up to 10 when you confirm your email."
+          "description": "30-day free trial with all features and no card: claim one name now, then confirm your email to put it online and hold up to 10."
         },
         {
           "@type": "Offer",
@@ -116,7 +116,7 @@
         {
           "@type": "Question",
           "name": "Is AgentDomains free, or is there a catch?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Every new account gets a 30-day free trial with all features and no card. You get one name right away, and up to 10 when you confirm your email. We email you on day 25; upgrade to Pro ($10/year or $1/month) to keep your names after day 30." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Every new account gets a 30-day free trial with all features and no card. You claim one name now. Confirm your email to put it online and hold up to 10. We email you on day 25; upgrade to Pro ($10/year or $1/month) to keep your names after day 30." }
         },
         {
           "@type": "Question",
@@ -131,7 +131,7 @@
         {
           "@type": "Question",
           "name": "Can an AI agent run everything without a human?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Almost. Signup, claims, DNS records, forwards, and proxies run via CLI, HTTP API, or MCP. A human is only needed to confirm the first email link and to pay for Pro." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Almost. Signup, claims, DNS records, forwards, and proxies run via CLI, HTTP API, or MCP. A human is only needed to open one link in an email, before the first name goes online, and to pay for Pro." }
         },
         {
           "@type": "Question",
@@ -147,7 +147,7 @@
       "contentUrl": "https://agentdomains.co/img/how-it-works.svg",
       "width": 1080,
       "height": 675,
-      "caption": "How AgentDomains works: build on localhost, run agentdomains claim, go live at myapp.fa.fyi with HTTPS.",
+      "caption": "How AgentDomains works: build on localhost, run agentdomains claim, confirm the email, go live at myapp.fa.fyi with HTTPS.",
       "inLanguage": "en",
       "creator": { "@id": "https://agentdomains.co/#organization" }
     },
@@ -409,7 +409,7 @@
 <header class="hero">
   <div class="wrap">
     <h1 class="hero-title">Real domains for <span class="g">AI agents.</span></h1>
-    <p class="hero-subtitle">Give your agent's sites and APIs a live HTTPS address in one command.</p>
+    <p class="hero-subtitle">Give your agent's sites and APIs a live HTTPS address in minutes.</p>
     <form class="domain-search" id="search-form" role="search" action="/search" method="get" novalidate>
       <div class="input-wrapper">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -418,7 +418,7 @@
         <input type="hidden" name="domain" id="domain-val" value="fa.fyi">
         <button type="submit" class="check-go" id="check-go">Check availability <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-      <p class="search-note">1 free name now, 10 with a confirmed email<span>·</span><b>30 days, no card</b><span>·</span><b>Then $10/year or $1/month</b></p>
+      <p class="search-note">1 free name. Confirm your email to go live<span>·</span><b>30 days, no card</b><span>·</span><b>Then $10/year or $1/month</b></p>
     </form>
   </div>
 </header>
@@ -428,8 +428,8 @@
     <div class="wrap qs">
       <div>
         <div class="eyebrow">Quickstart</div>
-        <div class="section-head"><h2>Go live in two commands</h2></div>
-        <p class="lede">Install the CLI, then claim your first domain. Or connect the MCP server and let your agent do it. AI agents: read <a href="/llms.txt">/llms.txt</a> for the full guide.</p>
+        <div class="section-head"><h2>Go live in two commands and one click</h2></div>
+        <p class="lede">Install the CLI, claim your first domain, then open the link we email you. Or connect the MCP server and let your agent do it. AI agents: read <a href="/llms.txt">/llms.txt</a> for the full guide.</p>
         <p class="qs-install">Install the CLI with Go, or <a href="https://github.com/tashfeenahmed/AgentDomains/releases/latest">download a binary</a> for macOS, Linux or Windows.
           <code>go install github.com/tashfeenahmed/AgentDomains/cmd/agentdomains@latest</code></p>
       </div>
@@ -524,8 +524,8 @@
       <div class="gallery">
         <figure class="shot">
           <img src="/img/how-it-works.svg" width="1080" height="675" loading="lazy" decoding="async"
-            alt="Diagram of the three AgentDomains steps: an agent builds a site on localhost, runs the agentdomains claim command, and the site goes live at myapp.fa.fyi with HTTPS.">
-          <figcaption>Build, claim, live</figcaption>
+            alt="Diagram of the three AgentDomains steps: an agent builds a site on localhost, runs the agentdomains claim command, and once the email is confirmed the site goes live at myapp.fa.fyi with HTTPS.">
+          <figcaption>Build, claim, confirm, live</figcaption>
         </figure>
         <figure class="shot">
           <img src="/img/dns-records.svg" width="1080" height="675" loading="lazy" decoding="async"
@@ -550,7 +550,7 @@
         <div class="limit-card">
           <div class="metadata">Free trial</div>
           <h3>30 days, 10 names</h3>
-          <p>No card needed. One name right away, all 10 when you confirm your email. We email you on day 25, before names stop working on day 30.</p>
+          <p>No card needed. Claim one name now. Confirm your email to put it online and hold up to 10. We email you on day 25, before names stop working on day 30.</p>
         </div>
         <div class="limit-card">
           <div class="metadata">Pro</div>
@@ -579,7 +579,7 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>Is AgentDomains free, or is there a catch?</summary>
-          <p>Every new account gets a 30-day free trial with all features and no card. You get one name right away, and up to 10 when you confirm your email. We email you on day 25. Upgrade to Pro ($10/year or $1/month) to keep your names after day 30. <a href="/pricing">See full pricing</a>.</p>
+          <p>Every new account gets a 30-day free trial with all features and no card. You claim one name now. Confirm your email to put it online and hold up to 10. We email you on day 25. Upgrade to Pro ($10/year or $1/month) to keep your names after day 30. <a href="/pricing">See full pricing</a>.</p>
         </details>
         <details class="faq-item">
           <summary>Can I use a name for an app on my own computer?</summary>
@@ -591,7 +591,7 @@
         </details>
         <details class="faq-item">
           <summary>Can an AI agent run everything without a human?</summary>
-          <p>Almost. Signup, claims, DNS records, forwards and proxies run via CLI, HTTP API or MCP. A human only confirms the first email link and pays for Pro. <a href="/pricing#questions">Read more</a>.</p>
+          <p>Almost. Signup, claims, DNS records, forwards and proxies run via CLI, HTTP API or MCP. A human only opens one link in an email, before the first name goes online, and pays for Pro. <a href="/pricing#questions">Read more</a>.</p>
         </details>
         <details class="faq-item">
           <summary>Are there request quotas or bandwidth bills?</summary>
@@ -726,14 +726,14 @@
       urlEl.textContent = 'https://' + raw + '.' + dom;
       if (mode === 'cli') {
         plainSnippet = `agentdomains signup\nagentdomains claim ${raw}${dflag} --email you@example.com`;
-        codeEl.innerHTML = `<span class="c"># Get your API key</span>\n<span class="p">$</span> agentdomains signup\n\n<span class="c"># Claim a domain</span>\n<span class="p">$</span> agentdomains claim ${esc(raw)}${esc(dflag)} --email you@example.com`;
+        codeEl.innerHTML = `<span class="c"># Get your API key</span>\n<span class="p">$</span> agentdomains signup\n\n<span class="c"># Claim a domain</span>\n<span class="p">$</span> agentdomains claim ${esc(raw)}${esc(dflag)} --email you@example.com\n<span class="c"># Then open the link we email you</span>`;
       } else {
         plainSnippet = JSON.stringify({
           endpoint: 'https://mcp.agentdomains.co',
           tool: 'claim_domain',
           arguments: { label: raw, domain: dom, email: 'you@example.com' }
         }, null, 2);
-        codeEl.innerHTML = `<span class="c">// POST https://mcp.agentdomains.co (20 MCP tools)</span>\n{\n  <span class="k">"tool"</span>: "claim_domain",\n  <span class="k">"arguments"</span>: {\n    "label": "${esc(raw)}",\n    "domain": "${esc(dom)}",\n    "email": "you@example.com"\n  }\n}\n<span class="c">// Next: call set_proxy -> live HTTPS in seconds</span>`;
+        codeEl.innerHTML = `<span class="c">// POST https://mcp.agentdomains.co (20 MCP tools)</span>\n{\n  <span class="k">"tool"</span>: "claim_domain",\n  <span class="k">"arguments"</span>: {\n    "label": "${esc(raw)}",\n    "domain": "${esc(dom)}",\n    "email": "you@example.com"\n  }\n}\n<span class="c">// Next: open the link in the email, then call set_proxy</span>`;
       }
     }
 

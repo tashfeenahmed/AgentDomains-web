@@ -101,7 +101,7 @@ export const COMPARE_RIVALS = [
     ],
     chooseUs: [
       'You want a tunnel with a stable HTTPS name, and you do not want to buy a domain or open a Cloudflare account.',
-      'You want an agent to call one MCP tool and get a live name in seconds.',
+      'You want an agent to call one MCP tool and claim a name in seconds.',
       'You like `cloudflared`. Our tunnels run on it: one API call, one command, and the name stays the same after a restart.',
     ],
     migrationSteps: [
@@ -140,6 +140,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim my-demo --email you@example.com',
+      CONFIRM,
       'agentdomains proxy my-demo my-demo.vercel.app',
     ],
     sourceNote: 'Verified against Vercel docs: *.vercel.app URLs only serve Vercel deployments and expose no writable DNS.',
@@ -172,6 +173,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim docs-site --email you@example.com',
+      CONFIRM,
       'agentdomains proxy docs-site docs-site.netlify.app',
     ],
     sourceNote: 'Verified against Netlify domain docs: *.netlify.app names are bound to Netlify sites.',
@@ -203,6 +205,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim k8s-staging --email you@example.com',
+      CONFIRM,
       'agentdomains record k8s-staging --type A --content 203.0.113.10',
     ],
     sourceNote: 'Verified via live dig queries against nip.io: stateless IP-to-A resolver with no writable records.',
@@ -234,6 +237,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim preview-api --email you@example.com',
+      CONFIRM,
       'agentdomains record preview-api --type A --content 203.0.113.10',
     ],
     sourceNote: 'Based on sslip.io documentation: stateless DNS responder encoding IPv4/IPv6 in the hostname.',
@@ -265,6 +269,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim home-bot --email you@example.com',
+      CONFIRM,
       'agentdomains proxy home-bot box.tail9a2f1.ts.net',
     ],
     sourceNote: 'Based on Tailscale Funnel docs: exposes machine.tailnet.ts.net on ports 443/8443/10000; pairs well behind AgentDomains proxy.',
@@ -296,6 +301,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim agent-demo --email you@example.com',
+      CONFIRM,
       'agentdomains proxy agent-demo agent-demo.fly.dev',
     ],
     sourceNote: 'Porkbun public .com renewal pricing (~$11.08/yr). Use Porkbun when you need true TLD ownership; use AgentDomains for instant managed subdomains.',
@@ -326,6 +332,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim staging-app --email you@example.com',
+      CONFIRM,
       'agentdomains record staging-app --type A --content 203.0.113.10',
     ],
     sourceNote: 'Namecheap API docs require account qualification (20 domains, $50 balance, or $50 recent spend) plus static IP whitelisting.',
@@ -356,6 +363,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim launch-demo --email you@example.com',
+      CONFIRM,
       'agentdomains proxy launch-demo launch-demo.up.railway.app',
     ],
     sourceNote: 'Instant Domain Search specializes in TLD availability lookup; AgentDomains provisions live subdomains, DNS, and HTTPS proxies.',
@@ -387,6 +395,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim bot-preview --email you@example.com',
+      CONFIRM,
       'agentdomains proxy bot-preview bot-preview.fly.dev',
     ],
     sourceNote: 'Pricing read from agentdomain.app homepage (verified 2026-09-29): example USDC 25.00 checkout, $3.90/yr fee, Starter $59/yr.',
@@ -418,6 +427,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim preview-v1 --email you@example.com',
+      CONFIRM,
       'agentdomains proxy preview-v1 preview-v1.onrender.com',
     ],
     sourceNote: 'Pricing read 2026-09-29 from MCPDomain public docs: wholesale + flat margin via Stripe; exact TLD price table unpublished.',
@@ -448,6 +458,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim project-docs --email you@example.com',
+      CONFIRM,
       'agentdomains forward project-docs https://username.github.io/project-docs',
     ],
     sourceNote: 'Verified against GitHub Pages docs: static files only, 1 apex user site per account, no writable DNS.',
@@ -542,6 +553,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim lab-node --email you@example.com',
+      CONFIRM,
       'agentdomains record lab-node --type A --content 203.0.113.10',
     ],
     sourceNote: 'FreeDNS caps free accounts at 5 subdomains on shared zones. It has no MCP or HTTPS proxy.',
@@ -697,6 +709,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim quick-proto --email you@example.com',
+      CONFIRM,
       'agentdomains proxy quick-proto quick-proto.fly.dev',
     ],
     sourceNote: 'Cloudflare sells wholesale TLDs with a card. AgentDomains gives managed subdomains with a 30-day free trial.',
@@ -727,6 +740,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim api-sandbox --email you@example.com',
+      CONFIRM,
       'agentdomains proxy api-sandbox api-sandbox.up.railway.app',
     ],
     sourceNote: 'Name.com is a full ICANN registrar; AgentDomains provides managed subdomains with zero upfront fee.',
@@ -757,6 +771,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim proto-hub --email you@example.com',
+      CONFIRM,
       'agentdomains proxy proto-hub proto-hub.fly.dev',
     ],
     sourceNote: 'Spaceship offers competitive ICANN TLD registrations; AgentDomains offers managed subdomains for rapid agent workflows.',
@@ -787,6 +802,7 @@ export const COMPARE_RIVALS = [
     migrationSteps: [
       'agentdomains signup',
       'agentdomains claim dev-portal --email you@example.com',
+      CONFIRM,
       'agentdomains proxy dev-portal dev-portal.onrender.com',
     ],
     sourceNote: 'GoDaddy limits DNS API access to accounts with 10+ domains. AgentDomains includes full API and MCP for everyone.',
