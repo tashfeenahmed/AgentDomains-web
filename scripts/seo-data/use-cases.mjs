@@ -22,7 +22,7 @@ export const USE_CASES = [
     domain: 'fa.fyi',
     origin: 'vibe-app.up.railway.app',
     mode: 'proxy',
-    summary: 'Turn any Cursor, Windsurf, or Bolt.new build into a short `*.fa.fyi` URL in 15 seconds.',
+    summary: 'Turn any Cursor, Windsurf, or Bolt.new build into a short `*.fa.fyi` URL in minutes.',
     whyMatters: 'Sharing `my-project-production-a8f3.up.railway.app` kills demo momentum. Giving your editor’s MCP agent `agentdomains` turns every weekend build into a crisp, HTTPS-secured URL.',
     teardownNote: 'Keep favorite demos alive on Pro ($10/yr for 100 names) or delete throwaways in one command.',
   },
