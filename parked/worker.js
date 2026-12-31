@@ -1,6 +1,7 @@
 // The parked page: what a visitor sees at a name nobody has set up yet.
 //
-// Routes (wrangler.jsonc) send `*.makes.fyi/*` and `*.fa.fyi/*` here. Cloudflare
+// Routes (wrangler.jsonc) send `*.makes.fyi/*`, `*.fa.fyi/*` and
+// `*.agentdomains.co/*` here. Cloudflare
 // picks the MOST SPECIFIC route, so every claimed name with a forward or proxy
 // (its own `label.domain/*` route) still goes to the forward/proxy Worker, and
 // names with their own A/AAAA/CNAME records are DNS-only and never reach
@@ -8,8 +9,9 @@
 // nothing set yet, and `www.` typos. Before this Worker they all got a bare
 // Cloudflare 522.
 //
-// Not on agentdomains.co: api., docs., mcp. and www. there are Worker custom
-// domains, and a catch-all route on that zone once took them down.
+// On agentdomains.co, api., docs., mcp. and www. are Worker custom domains, and
+// a catch-all route beats those. Each has a route of its own in its
+// wrangler.jsonc, which is more specific than the catch-all and wins.
 // Hosts that are proxied to a real origin (the i99 tunnel names on makes.fyi)
 // are excluded with their own Worker-less routes, created by
 // scripts/parked-routes.sh before this Worker's routes go live.
@@ -29,8 +31,10 @@ export default {
     if (left === "www") return Response.redirect(SITE, 301);
     const label = left.split(".").pop(); // sub-labels (a.b.makes.fyi) belong to b
 
-    // robots.txt and favicon: answer cheaply, no lookup
-    if (url.pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
+    // robots.txt and favicon: answer cheaply, no lookup. No robots.txt (404)
+    // means "crawl freely": a search engine must be able to fetch the 404 below
+    // to forget a name, and a Disallow would hide that answer from it.
+    if (url.pathname === "/robots.txt") return new Response("", { status: 404, headers: { "content-type": "text/plain", "cache-control": "public, max-age=3600" } });
     if (url.pathname === "/favicon.ico") return new Response(null, { status: 204 });
 
     const state = await lookup(label, domain, ctx);
@@ -90,7 +94,7 @@ function page(fqdn, label, domain, state) {
     eyebrow = "Available";
     title = `<span class="g">${esc(fqdn)}</span> is free`;
     text = "Claim it and point it at your site, app or API. Free for 30 days, no card needed.";
-    primary = `<a class="btn" href="${claim}">Claim ${esc(fqdn)}</a>`;
+    primary = `<a class="btn" href="${claim}" rel="nofollow">Claim ${esc(fqdn)}</a>`;
     secondary = `<a class="btn ghost" href="${SITE}">How it works</a>`;
   } else if (state === "claimed") {
     eyebrow = "Not set up yet";
@@ -102,7 +106,7 @@ function page(fqdn, label, domain, state) {
     eyebrow = "Nothing here yet";
     title = `${esc(fqdn)} is not set up`;
     text = "This name is not pointing anywhere. Get a real HTTPS address for your agent's site or API in one command.";
-    primary = `<a class="btn" href="${claim}">Check this name</a>`;
+    primary = `<a class="btn" href="${claim}" rel="nofollow">Check this name</a>`;
     secondary = `<a class="btn ghost" href="${SITE}">agentdomains.co</a>`;
   }
   return `<!doctype html>

@@ -39,6 +39,10 @@
     // Bound only so it can 301 to the apex (worker.js). Custom domains create
     // their own proxied DNS record; "www" is a reserved label, so no claim can
     // collide with it.
-    { "pattern": "www.agentdomains.co", "custom_domain": true }
+    { "pattern": "www.agentdomains.co", "custom_domain": true },
+    // Its own route as well as the custom domain: the parked page has a route on
+    // *.agentdomains.co/*, a route wins over a custom domain, and only a more
+    // specific route keeps the parked page off this host. Do not remove it.
+    { "pattern": "www.agentdomains.co/*", "zone_name": "agentdomains.co" }
   ]
 }
