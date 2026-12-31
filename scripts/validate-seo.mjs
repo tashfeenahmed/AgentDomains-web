@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { LASTMOD } from './seo-lib/layout.mjs';
+import { readLedger, textBlocks } from './seo-lib/page-dates.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -150,6 +150,7 @@ if (childSitemaps.length !== 8) {
 }
 
 const sitemapUrls = new Set();
+const pageDates = readLedger();
 for (const sm of childSitemaps) {
   const smPath = path.join(PUBLIC_DIR, sm);
   if (!fs.existsSync(smPath)) {
@@ -163,7 +164,7 @@ for (const sm of childSitemaps) {
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   const lastmods = [...xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
   if (locs.length === 0) errors.push(`${sm}: Contains 0 URLs`);
-  if (lastmods.some((d) => d !== LASTMOD)) errors.push(`${sm}: Found lastmod != ${LASTMOD}`);
+  if (lastmods.length !== locs.length) errors.push(`${sm}: every URL needs a lastmod`);
   for (const loc of locs) {
     if (!loc.startsWith('https://agentdomains.co/')) errors.push(`${sm}: Invalid host in ${loc}`);
     if (sitemapUrls.has(loc)) errors.push(`${sm}: Duplicate sitemap URL ${loc}`);
@@ -172,6 +173,10 @@ for (const sm of childSitemaps) {
     const diskPath = p === '/' ? path.join(PUBLIC_DIR, 'index.html') : path.join(PUBLIC_DIR, p.replace(/^\/+/, ''), 'index.html');
     if (!fs.existsSync(diskPath)) {
       errors.push(`${sm}: URL ${loc} does not map to ${diskPath}`);
+    } else {
+      const known = pageDates[p];
+      if (known?.blocks.join() !== textBlocks(fs.readFileSync(diskPath, 'utf8')).join()) errors.push(`${loc}: the words changed since the page dates were made. Run node scripts/build-seo.mjs`);
+      else if (lastmods[locs.indexOf(loc)] !== known.date) errors.push(`${sm}: ${loc} has lastmod ${lastmods[locs.indexOf(loc)]}, the page dates say ${known.date}`);
     }
   }
 }

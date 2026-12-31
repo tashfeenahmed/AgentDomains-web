@@ -2,7 +2,6 @@
 import { crossLinksFor } from '../seo-data/cross-links.mjs';
 
 export const SITE = 'https://agentdomains.co';
-export const LASTMOD = '2026-12-25';
 
 export function esc(str) {
   return String(str ?? '')

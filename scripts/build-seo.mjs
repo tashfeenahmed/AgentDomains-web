@@ -14,6 +14,7 @@ import { buildDnsPages } from './seo-renderers/render-dns.mjs';
 import { buildNamesPages } from './seo-renderers/render-names.mjs';
 import { buildToolPages } from './seo-renderers/render-tools.mjs';
 import { writeUrlSet, writeSitemapIndex } from './seo-lib/sitemap.mjs';
+import { htmlPath, LEDGER, ledgerJson, readLedger, updateLedger } from './seo-lib/page-dates.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -64,26 +65,32 @@ const coreUrls = [
   { path: '/pricing', changefreq: 'monthly', priority: '0.8' },
 ];
 
-writeUrlSet(PUBLIC_DIR, 'sitemap-core.xml', coreUrls);
-writeUrlSet(PUBLIC_DIR, 'sitemap-mcp.xml', clusters.mcp);
-writeUrlSet(PUBLIC_DIR, 'sitemap-guides.xml', clusters.guides);
-writeUrlSet(PUBLIC_DIR, 'sitemap-compare.xml', clusters.compare);
-writeUrlSet(PUBLIC_DIR, 'sitemap-use-cases.xml', clusters['use-cases']);
-writeUrlSet(PUBLIC_DIR, 'sitemap-dns.xml', clusters.dns);
-writeUrlSet(PUBLIC_DIR, 'sitemap-names.xml', clusters.names);
-writeUrlSet(PUBLIC_DIR, 'sitemap-tools.xml', clusters.tools);
+const sitemaps = {
+  'sitemap-core.xml': coreUrls,
+  'sitemap-mcp.xml': clusters.mcp,
+  'sitemap-guides.xml': clusters.guides,
+  'sitemap-compare.xml': clusters.compare,
+  'sitemap-use-cases.xml': clusters['use-cases'],
+  'sitemap-dns.xml': clusters.dns,
+  'sitemap-names.xml': clusters.names,
+  'sitemap-tools.xml': clusters.tools,
+};
+const sitemapFiles = Object.keys(sitemaps);
 
-const sitemapFiles = [
-  'sitemap-core.xml',
-  'sitemap-mcp.xml',
-  'sitemap-guides.xml',
-  'sitemap-compare.xml',
-  'sitemap-use-cases.xml',
-  'sitemap-dns.xml',
-  'sitemap-names.xml',
-  'sitemap-tools.xml',
-];
-writeSitemapIndex(PUBLIC_DIR, sitemapFiles);
+// Each page keeps its date until its words change: see seo-lib/page-dates.mjs.
+const before = readLedger();
+const dates = updateLedger(
+  before,
+  Object.values(sitemaps).flat().map((e) => [e.path, fs.readFileSync(htmlPath(PUBLIC_DIR, e.path), 'utf8')]),
+  new Date().toISOString().slice(0, 10),
+);
+fs.writeFileSync(LEDGER, ledgerJson(dates), 'utf8');
+console.log(`[build-seo] ${Object.keys(dates).filter((p) => dates[p].date !== before[p]?.date).length} pages have a new date`);
+
+writeSitemapIndex(
+  PUBLIC_DIR,
+  Object.fromEntries(sitemapFiles.map((f) => [f, writeUrlSet(PUBLIC_DIR, f, sitemaps[f], dates)])),
+);
 
 const totalGenerated = Object.values(clusters).reduce((sum, arr) => sum + arr.length, 0);
 const totalIndexed = totalGenerated + coreUrls.length;
