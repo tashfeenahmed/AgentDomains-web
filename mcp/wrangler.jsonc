@@ -14,6 +14,10 @@
   // Without it all visitors share one sign-up limit.
   "routes": [
     { "pattern": "mcp.agentdomains.co", "custom_domain": true },
+    // Its own route as well as the custom domain: the parked page has a route on
+    // *.agentdomains.co/*, a route wins over a custom domain, and only a more
+    // specific route keeps the parked page off this host. Do not remove it.
+    { "pattern": "mcp.agentdomains.co/*", "zone_name": "agentdomains.co" },
     { "pattern": "mcp.makes.fyi", "custom_domain": true }
   ]
 }

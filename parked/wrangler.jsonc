@@ -3,8 +3,12 @@
 // DEPLOY ORDER MATTERS: run ../scripts/parked-routes.sh first. It adds
 // Worker-less routes for hosts on these zones that are proxied to a real origin
 // (the i99 tunnel names), so this catch-all never captures them.
-// Never add an agentdomains.co catch-all here: api./docs./mcp./www. there are
-// Worker custom domains and a `*.agentdomains.co/*` route once took them down.
+// On agentdomains.co the hosts api., docs., mcp. and www. are Worker custom
+// domains, and a catch-all wins over those: on 13 Nov 2026 it took them down.
+// Each of the four now has its own `<host>.agentdomains.co/*` route in its own
+// wrangler.jsonc. Deploy those four first, then this one, and never add a new
+// custom domain on agentdomains.co without such a route
+// (parked/routes.test.mjs checks it).
 {
   "name": "agentdns-parked",
   "main": "worker.js",
@@ -12,6 +16,7 @@
   "workers_dev": false,
   "routes": [
     { "pattern": "*.makes.fyi/*", "zone_name": "makes.fyi" },
-    { "pattern": "*.fa.fyi/*", "zone_name": "fa.fyi" }
+    { "pattern": "*.fa.fyi/*", "zone_name": "fa.fyi" },
+    { "pattern": "*.agentdomains.co/*", "zone_name": "agentdomains.co" }
   ]
 }
