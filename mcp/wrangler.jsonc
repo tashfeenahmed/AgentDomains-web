@@ -15,9 +15,11 @@
   "routes": [
     { "pattern": "mcp.agentdomains.co", "custom_domain": true },
     // Its own route as well as the custom domain: the parked page has a route on
-    // *.agentdomains.co/*, a route wins over a custom domain, and only a more
-    // specific route keeps the parked page off this host. Do not remove it.
+    // *.agentdomains.co/* and *.makes.fyi/*, a route wins over a custom domain,
+    // and only a more specific route keeps the parked page off these hosts. Do
+    // not remove them.
     { "pattern": "mcp.agentdomains.co/*", "zone_name": "agentdomains.co" },
+    { "pattern": "mcp.makes.fyi/*", "zone_name": "makes.fyi" },
     { "pattern": "mcp.makes.fyi", "custom_domain": true }
   ]
 }
