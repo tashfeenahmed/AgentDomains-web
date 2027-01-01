@@ -3,6 +3,11 @@ import { crossLinksFor } from '../seo-data/cross-links.mjs';
 
 export const SITE = 'https://agentdomains.co';
 
+// The copyright years in the footer. The end year is the year of the build.
+const FIRST_YEAR = 2026;
+const THIS_YEAR = new Date().getUTCFullYear();
+export const COPYRIGHT_YEARS = THIS_YEAR > FIRST_YEAR ? `${FIRST_YEAR}–${THIS_YEAR}` : `${FIRST_YEAR}`;
+
 export function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -250,7 +255,7 @@ ${jsonLdStr}
   <div class="footer-inner">
     <div class="foot-brand-col">
       <p class="foot-brand">Real domains<br>for the sites<br><span class="g">agents build.</span></p>
-      <p class="foot-mono">© 2026 AGENTDOMAINS.CO // MAKES.FYI · FSL-1.1<br>Free 30-day trial (10 names, no card) · Pro $10/yr or $1/mo</p>
+      <p class="foot-mono">© ${COPYRIGHT_YEARS} AGENTDOMAINS.CO // MAKES.FYI · FSL-1.1<br>Free 30-day trial (10 names, no card) · Pro $10/yr or $1/mo</p>
     </div>
     <div class="foot-col">
       <h4>Product &amp; Docs</h4>

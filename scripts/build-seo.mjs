@@ -13,6 +13,7 @@ import { buildUseCasePages } from './seo-renderers/render-use-cases.mjs';
 import { buildDnsPages } from './seo-renderers/render-dns.mjs';
 import { buildNamesPages } from './seo-renderers/render-names.mjs';
 import { buildToolPages } from './seo-renderers/render-tools.mjs';
+import { COPYRIGHT_YEARS } from './seo-lib/layout.mjs';
 import { writeUrlSet, writeSitemapIndex } from './seo-lib/sitemap.mjs';
 import { htmlPath, LEDGER, ledgerJson, readLedger, updateLedger } from './seo-lib/page-dates.mjs';
 
@@ -55,6 +56,14 @@ const clusters = {
 for (const [name, pages] of Object.entries(clusters)) {
   writePages(pages);
   console.log(`[build-seo] ${name.padEnd(10)} -> ${String(pages.length).padStart(3)} HTML pages written`);
+}
+
+// The hand-authored pages get the same copyright years as the generated ones.
+for (const rel of fs.readdirSync(PUBLIC_DIR, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+  const file = path.join(PUBLIC_DIR, rel);
+  const html = fs.readFileSync(file, 'utf8');
+  const stamped = html.replace(/© \d{4}(?:–\d{4})?(?= AGENTDOMAINS\.CO)/g, `© ${COPYRIGHT_YEARS}`);
+  if (stamped !== html) fs.writeFileSync(file, stamped, 'utf8');
 }
 
 // Write 8 segmented XML sitemaps + sitemapindex
